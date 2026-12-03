@@ -379,8 +379,8 @@ ul.essb{margin:.25em 0 .2em;padding-left:1.25em}ul.essb li{margin:.55em 0;line-h
   /* margin notes: floats in the right column, stacked by clear so none overlaps */
   .sn,.gln{display:block;float:right;clear:right;position:static;transform:none;width:46mm;margin:0 -52mm 6px 0;
     background:transparent;border-radius:0;padding:0 0 0 7px;font-size:7.6pt;line-height:1.55;font-weight:400;text-align:left}
-  .sn{border-left:1.5px solid #d3dccd;color:#5f665c}
-  .gln{border-left:1.5px solid #3d7a5a;color:#1b1f1c}
+  .sn{border-left:1.5px solid var(--rule);color:var(--muted)}
+  .gln{border-left:1.5px solid var(--accent-2);color:var(--ink)}
   .gln .glh{font-size:8pt} .gln .glh::before{font-size:6.5pt} .gln .glt{font-size:7pt}
   .box .sn,.box .gln,.activity .sn,.activity .gln,.example .sn,.example .gln,.conj .sn,.conj .gln{margin-right:calc(-52mm - 18px)}
   .box.prop .sn,.box.prop .gln{margin-right:calc(-52mm - 16px)}
@@ -402,11 +402,11 @@ ul.essb{margin:.25em 0 .2em;padding-left:1.25em}ul.essb li{margin:.55em 0;line-h
   a.xref,a.goto,a.lref,a.eqref,a.cref{text-decoration:none}
   .k{padding:0 6px;font-size:8pt}
   /* hidden red on paper: the same grey slot as on screen, with a darker dashed line to write on */
-  body.hide .rd:not(.shown){background:repeating-linear-gradient(90deg,#8f9a8c 0 6px,transparent 6px 10px) bottom/100% 1.5px no-repeat, #e8ece6}
-  body.hide .katex .rd:not(.shown)>*{background:#e8ece6}
+  html body.hide .rd:not(.shown){background:repeating-linear-gradient(90deg,var(--muted) 0 6px,transparent 6px 10px) bottom/100% 1.5px no-repeat, rgba(var(--tint),.09)}
+  html body.hide .katex .rd:not(.shown)>*{background:transparent}
   body.hide .ans>.rd:not(.shown){height:2.6em;flex-basis:20em;width:20em}
 }
-/* night mode (screen only): the reader's choice, stored per browser; printing always uses the day colours.
+/* night mode (screen only): the reader's choice, stored per browser; printing always uses the light variant of the chosen theme.
    Figures keep their meaning: the one-green-many-shades rule is inverted so the strongest line is still the brightest. */
 @media screen{
   html.night{
@@ -443,47 +443,34 @@ html.se-period .se::before{content:"."}
 .bar button.nt[aria-pressed="true"]::before{background:linear-gradient(90deg,#1b1f1c 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px #1b1f1c}
 .bar button[aria-pressed="true"]{color:#1b1f1c}
 
-/* ===== colour themes (screen only; print keeps the green day colours) =====
+/* ===== colour themes (screen and print; print always uses the light variant of the chosen theme) =====
    Each theme sets the same variables. Roles: --accent (main), --c-step, --c-tag, --c-ref (pure themes: all = accent;
    no yellow anywhere: references and code function names take the theme colour), --tint (rgb of the light washes),
    --fig-light / --fig-mid (the light and mid shades that figures hard-code), --bar (toolbar). */
-@media screen{
+@media screen,print{
 :root{--c-step:var(--accent);--c-tag:var(--accent);--c-ref:var(--accent);--c-ok:var(--accent);
   --tint:31,90,61;--fig-light:#9cc3ad;--fig-mid:#4f8a69;--bar:rgba(20,34,26,.92);--frame:#cbd5c5}
 
 /* 1 green (current) */
 html[data-theme="green"]{}
-html.night[data-theme="green"]{--tint:143,208,169;--fig-light:#3c6a52;--fig-mid:#5f9c7b;--frame:#26302a}
 
 /* 2 blue */
 html[data-theme="blue"]{--s2:#4b43a6;--s3:#7a3a9e;--paper:#f5f8fc;--desk:#dde5f0;--ink:#1a1e26;--muted:#5b6473;--rule:#d0d9e6;
   --accent:#1d4f91;--accent-2:#3d6fae;--box:#eef3fa;--box-2:#f3f7fc;--box-c:#f0f5fb;
   --tint:29,79,145;--fig-light:#a3bde0;--fig-mid:#4f78b0;--bar:rgba(18,28,44,.92);--frame:#c6d1e0}
-html.night[data-theme="blue"]{--s2:#aaa4f2;--s3:#cf9ee9;--paper:#141a23;--desk:#0b0f16;--ink:#e2e8f1;--muted:#9eabbd;--rule:#313c4d;
-  --accent:#8fb8ec;--accent-2:#6e98cf;--box:#19202b;--box-2:#171e28;--box-c:#18202a;
-  --tint:143,184,236;--fig-light:#3a5778;--fig-mid:#5f86b8;--frame:#262f3d}
 
 /* 3 purple */
 html[data-theme="purple"]{--s2:#8c2a78;--s3:#ab2f52;--paper:#f9f6fb;--desk:#e7e0ed;--ink:#1f1b23;--muted:#655d6d;--rule:#ddd3e5;
   --accent:#5b2d82;--accent-2:#7a52a0;--box:#f4eef8;--box-2:#f7f3fa;--box-c:#f5f0f9;
   --tint:91,45,130;--fig-light:#c6b0da;--fig-mid:#8462a8;--bar:rgba(34,22,44,.92);--frame:#d6cbe0}
-html.night[data-theme="purple"]{--s2:#e79cd3;--s3:#f39aa8;--paper:#1a1620;--desk:#0f0c13;--ink:#ebe4f1;--muted:#ada2b9;--rule:#3d3449;
-  --accent:#c7a6ea;--accent-2:#a585c9;--box:#211b29;--box-2:#1e1926;--box-c:#201a28;
-  --tint:199,166,234;--fig-light:#5a4473;--fig-mid:#8a6bb0;--frame:#2f2738}
 
 /* 4-6 plain themes (สีเรียบ): neutral grey paper, the theme hue as main colour and for references */
 html[data-theme^="vs"]{--paper:#ffffff;--desk:#f0f0f0;--ink:#1f1f1f;--muted:#6e6e6e;--rule:#e2e2e2;
   --box:#f7f7f7;--box-2:#f8f8f8;--box-c:#f5f7f8;--bar:rgba(31,31,31,.94);--frame:#dadada;
   --c-ref:var(--accent)}
-html.night[data-theme^="vs"]{--paper:#1f1f1f;--desk:#181818;--ink:#d4d4d4;--muted:#9d9d9d;--rule:#3c3c3c;
-  --box:#252526;--box-2:#232323;--box-c:#242628;--frame:#2b2b2b;
-  --c-ref:var(--accent)}
 html[data-theme="vsgreen"]{--s2:#00807a;--s3:#0a5fb8;--accent:#008000;--accent-2:#3a9a3a;--tint:0,128,0;--fig-light:#a6d4a6;--fig-mid:#4d9e4d}
-html.night[data-theme="vsgreen"]{--s2:#4ec9b0;--s3:#569cd6;--accent:#6a9955;--accent-2:#88b373;--tint:106,153,85;--fig-light:#3f5a33;--fig-mid:#6a9955;--c-ok:#4e7a3c}
 html[data-theme="vsblue"]{--s2:#4b3fc0;--s3:#8a2bc2;--accent:#0451a5;--accent-2:#3a74b8;--tint:4,81,165;--fig-light:#a7c3e3;--fig-mid:#4d7fbf}
-html.night[data-theme="vsblue"]{--s2:#9a9af2;--s3:#c586c0;--accent:#569cd6;--accent-2:#7fb3e0;--tint:86,156,214;--fig-light:#2f5476;--fig-mid:#569cd6;--c-ok:#2f6ea5}
 html[data-theme="vspurple"]{--s2:#c4127a;--s3:#c8243c;--accent:#af00db;--accent-2:#b94fd6;--tint:175,0,219;--fig-light:#e2b3ef;--fig-mid:#c050e0}
-html.night[data-theme="vspurple"]{--s2:#e48ab8;--s3:#f07c86;--accent:#c586c0;--accent-2:#d3a2cf;--tint:197,134,192;--fig-light:#5e3f5b;--fig-mid:#c586c0;--c-ok:#8e5a89}
 
 /* roles */
 .stephd .lab,.rail i.on{color:var(--c-step)} .rail i.on{background:var(--c-step)}
@@ -491,9 +478,6 @@ html.night[data-theme="vspurple"]{--s2:#e48ab8;--s3:#f07c86;--accent:#c586c0;--a
 .cite,.glref,.gln .glh,ul.glist .e,.fnref,.fmt,a.goto,.goto{color:var(--c-ref)}
 .glref,.fmt{border-color:var(--c-ref)}
 .vd.ok{background:var(--c-ok);color:var(--paper)}
-html.night .vd.ok{color:#fff}
-.page{box-shadow:0 0 0 1px var(--frame),0 18px 50px -30px rgba(0,0,0,.45)}
-.bar,#pmenu{background:var(--bar)}
 body.hide .rd:not(.shown),html.night body.hide .rd:not(.shown){background:repeating-linear-gradient(90deg,var(--rule) 0 6px,transparent 6px 10px) bottom/100% 1.5px no-repeat, rgba(var(--tint),.08)}
 body.hide rect.slot,html.night body.hide rect.slot{fill:rgba(var(--tint),.10)}
 .figtap,html.night .figtap{background:rgba(var(--tint),.10)}
@@ -508,6 +492,25 @@ html[data-theme] svg.fig [style*="fill:#1f5a3d"]{fill:var(--accent)!important}
 html[data-theme] svg.fig [style*="fill:rgba(31,90,61,.07)"]{fill:rgba(var(--tint),.07)!important}
 html[data-theme] svg.fig [style*="fill:rgba(31,90,61,.1"]{fill:rgba(var(--tint),.12)!important}
 html[data-theme] svg.fig [style*="fill:rgba(31,90,61,.30)"]{fill:rgba(var(--tint),.30)!important}
+}
+/* night variants and screen-only chrome: never applied to print */
+@media screen{
+html.night[data-theme="green"]{--tint:143,208,169;--fig-light:#3c6a52;--fig-mid:#5f9c7b;--frame:#26302a}
+html.night[data-theme="blue"]{--s2:#aaa4f2;--s3:#cf9ee9;--paper:#141a23;--desk:#0b0f16;--ink:#e2e8f1;--muted:#9eabbd;--rule:#313c4d;
+  --accent:#8fb8ec;--accent-2:#6e98cf;--box:#19202b;--box-2:#171e28;--box-c:#18202a;
+  --tint:143,184,236;--fig-light:#3a5778;--fig-mid:#5f86b8;--frame:#262f3d}
+html.night[data-theme="purple"]{--s2:#e79cd3;--s3:#f39aa8;--paper:#1a1620;--desk:#0f0c13;--ink:#ebe4f1;--muted:#ada2b9;--rule:#3d3449;
+  --accent:#c7a6ea;--accent-2:#a585c9;--box:#211b29;--box-2:#1e1926;--box-c:#201a28;
+  --tint:199,166,234;--fig-light:#5a4473;--fig-mid:#8a6bb0;--frame:#2f2738}
+html.night[data-theme^="vs"]{--paper:#1f1f1f;--desk:#181818;--ink:#d4d4d4;--muted:#9d9d9d;--rule:#3c3c3c;
+  --box:#252526;--box-2:#232323;--box-c:#242628;--frame:#2b2b2b;
+  --c-ref:var(--accent)}
+html.night[data-theme="vsgreen"]{--s2:#4ec9b0;--s3:#569cd6;--accent:#6a9955;--accent-2:#88b373;--tint:106,153,85;--fig-light:#3f5a33;--fig-mid:#6a9955;--c-ok:#4e7a3c}
+html.night[data-theme="vsblue"]{--s2:#9a9af2;--s3:#c586c0;--accent:#569cd6;--accent-2:#7fb3e0;--tint:86,156,214;--fig-light:#2f5476;--fig-mid:#569cd6;--c-ok:#2f6ea5}
+html.night[data-theme="vspurple"]{--s2:#e48ab8;--s3:#f07c86;--accent:#c586c0;--accent-2:#d3a2cf;--tint:197,134,192;--fig-light:#5e3f5b;--fig-mid:#c586c0;--c-ok:#8e5a89}
+html.night .vd.ok{color:#fff}
+.page{box-shadow:0 0 0 1px var(--frame),0 18px 50px -30px rgba(0,0,0,.45)}
+.bar,#pmenu{background:var(--bar)}
 }
 
 /* chapter: the ◐ button becomes the theme button; its menu sits above the bar like the print menu */
@@ -534,18 +537,18 @@ html.night #tmenu button{color:var(--ink)}
 /* inline code, VS Code style (Light Modern / Dark Modern token colours) */
 code.ic{font:500 .86em/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:#f3f3f3;border:1px solid #e3e3e3;border-radius:5px;padding:.12em .38em;color:#1f1f1f;word-break:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 code.ic .ns{color:#267f99} code.ic .fn{color:var(--accent)}
-html.night code.ic{background:#1e1e1e;border-color:#3c3c3c;color:#d4d4d4}
-html.night code.ic .ns{color:#4ec9b0} html.night code.ic .fn{color:var(--accent)}
+@media screen{html.night code.ic{background:#1e1e1e;border-color:#3c3c3c;color:#d4d4d4}}
+@media screen{html.night code.ic .ns{color:#4ec9b0} html.night code.ic .fn{color:var(--accent)}}
 @media print{code.ic{background:none;border-color:#ccc}}
 /* Python tokens in code blocks and inline code (VS Code Light Modern / Dark Modern) */
 pre.py{background:#fbfdfa;border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin:8px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:#1f1f1f}
 pre.py .py-c,code.ic .py-c{color:#008000} pre.py .py-s,code.ic .py-s{color:#a31515} pre.py .py-n,code.ic .py-n{color:#098658}
 pre.py .py-k,code.ic .py-k{color:#af00db} pre.py .py-b,code.ic .py-b{color:#0000ff} pre.py .py-f,code.ic .py-f{color:var(--accent)}
 pre.py .py-v,code.ic .py-v,pre.py .py-p,code.ic .py-p{color:#001080} pre.py .py-m,code.ic .py-m{color:#267f99}
-html.night pre.py{background:#1e1e1e;border-color:#3c3c3c;color:#d4d4d4}
-html.night pre.py .py-c,html.night code.ic .py-c{color:#6a9955} html.night pre.py .py-s,html.night code.ic .py-s{color:#ce9178} html.night pre.py .py-n,html.night code.ic .py-n{color:#b5cea8}
-html.night pre.py .py-k,html.night code.ic .py-k{color:#c586c0} html.night pre.py .py-b,html.night code.ic .py-b{color:#569cd6} html.night pre.py .py-f,html.night code.ic .py-f{color:var(--accent)}
-html.night pre.py .py-v,html.night code.ic .py-v,html.night pre.py .py-p,html.night code.ic .py-p{color:#9cdcfe} html.night pre.py .py-m,html.night code.ic .py-m{color:#4ec9b0}
+@media screen{html.night pre.py{background:#1e1e1e;border-color:#3c3c3c;color:#d4d4d4}}
+@media screen{html.night pre.py .py-c,html.night code.ic .py-c{color:#6a9955} html.night pre.py .py-s,html.night code.ic .py-s{color:#ce9178} html.night pre.py .py-n,html.night code.ic .py-n{color:#b5cea8}}
+@media screen{html.night pre.py .py-k,html.night code.ic .py-k{color:#c586c0} html.night pre.py .py-b,html.night code.ic .py-b{color:#569cd6} html.night pre.py .py-f,html.night code.ic .py-f{color:var(--accent)}}
+@media screen{html.night pre.py .py-v,html.night code.ic .py-v,html.night pre.py .py-p,html.night code.ic .py-p{color:#9cdcfe} html.night pre.py .py-m,html.night code.ic .py-m{color:#4ec9b0}}
 </style>
 <script>(function(){var r=document.documentElement,t=null,n=null;try{t=localStorage.getItem("theme");n=localStorage.getItem("night")}catch(e){}
 r.setAttribute("data-theme",t||"green");var on=n?n==="1":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);if(on)r.classList.add("night");})();</script>
