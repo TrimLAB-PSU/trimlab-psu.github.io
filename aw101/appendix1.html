@@ -7,8 +7,8 @@
 <title>Appendix 1 · Word lists</title>
 <meta name="claude:search" content="Appendix 1 of Academic Writing 101: reference word lists for Unit 1. It holds word endings, 50 academic word families, -ed and -ing adjective pairs, uncountable nouns with countable alternatives, irregular plurals, quantity words, place names with and without the, and Thai การ/ความ words with their English nouns. It reads like the glossary pages at the back of a textbook.">
 <meta name="description" content="{{DESC}}">
-<script>(function(){var r=document.documentElement,t=null,n=null;try{t=localStorage.getItem("theme");n=localStorage.getItem("night")}catch(e){}
-r.setAttribute("data-theme",/^(eye-(green|blue|purple|brown)|vs(green|blue|purple|brown))$/.test(t)?t:(t==="eye"?"eye-green":"eye-brown"));var on=n?n==="1":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);if(on)r.classList.add("night");})();</script>
+<script>(function(){var r=document.documentElement,t=null,n=null;try{t=localStorage.getItem("theme");n=localStorage.getItem("night")}catch(e){}if(t==null){try{var w=JSON.parse(window.name||"{}");t=w.theme||null;n=w.night||null}catch(e){}}
+r.setAttribute("data-theme",/^(eye-(green|blue|purple|brown)|vs(green|blue|purple|brown))$/.test(t)?t:(t==="eye"?"eye-green":"eye-brown"));var on=n==="1";if(on)r.classList.add("night");})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Serif+Thai:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
@@ -344,6 +344,29 @@ body.hide figure.hasred:not(.shown) .figtap{display:block}
 .qfn button.qsub{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 .qfn button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 .tok:disabled,.qfn button:disabled{opacity:.5;cursor:default}
+.qpts{float:right;font-weight:600;letter-spacing:0;color:var(--red)}.qpts.full{color:var(--accent)}
+/* paper forms of the quiz items: shown only in print */
+.pform,.ponly{display:none}
+body.xpage #bHide,body.xpage #bPrint,body.xpage #pmenu{display:none!important}
+@media print{
+  .ponly{display:inline}.sonly{display:none}
+  .pform{display:block;margin:4px 0 6px}
+  .qb .qline,.qb .qkeys,.qb .pkb,.qb .pset,.qb .qfn{display:none!important}
+  .qb{break-inside:avoid;page-break-inside:avoid}
+  .qb .qn .qtop{display:none}
+  body.hide .qb .qwhy{display:none}
+  .pform .pline{font-size:10.5pt;line-height:2.1;margin:2px 0 4px}
+  .pgap{display:inline-block;width:26mm;border-bottom:.8px solid #1f1c18;vertical-align:baseline}
+  .pgap.wide{width:60mm}
+  .pb{border-bottom:.8px solid #1f1c18;padding:0 1px;margin:0 2px}
+  .pbank{margin:0;font-size:8.6pt;line-height:1.6;color:#3a352e;font-family:var(--sans)}
+  .popts,.pcorr{margin:2px 0 0;font-size:9.5pt}
+  .qb .qfb{margin-top:4px;padding:4px 8px}
+  body.xpage *{display:none!important}
+  body.xpage::before{content:"Milestones cannot be printed.";display:block;font:12pt sans-serif;margin:30mm 0}
+}
+.tgt{font-weight:700;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.refs{font-size:14.5px;line-height:1.55}.refs li{margin:.35em 0;padding-left:1.6em;text-indent:-1.6em;list-style:none}.refs{padding:0}
 .exwhy{display:block;margin:3px 0 2px;padding-left:10px;border-left:2px solid var(--rule);font-size:.94em;color:var(--muted)}
 .exam[data-view="front"] .xrun{display:none}
 .exam:not([data-view="front"]) .xfront{display:none}
@@ -475,6 +498,10 @@ table.grid.score td:last-child{background:transparent}
   font-family:var(--sans);font-size:15px}
 .pnav a{color:var(--accent);text-decoration:none;padding:8px 0}
 .mk{font-family:var(--sans);font-weight:600;font-style:normal}
+.pblk{border-bottom:2.5px solid var(--accent);padding:0 2px;font-weight:600}
+.pblk.fixed{color:var(--accent)}.pblk.fixed::after{content:" ✓";font:13px var(--sans)}
+.pblk.nofix s{color:var(--muted)}
+.pw .mk{color:#b07a1c}
 .xw .mk{color:var(--muted)} .vr .mk{color:var(--accent)}
 ul.pairs{list-style:none;padding:0;margin:.2em 0 .9em} ul.pairs li{margin-bottom:.5em}
 .box.rule{border-left:4px solid var(--accent)}
@@ -562,7 +589,7 @@ html.night .k{color:var(--paper)}
 </style>
 </head>
 <body>
-<div class="page"><nav class="topnav"><a class="home" href="index.html">Academic Writing 101</a><a href="register.html">Register</a><a href="unit1.html">Unit 1</a><a href="unit1-exam.html">Milestone 1</a><a aria-current="page" href="appendix1.html">Appendix 1</a><a href="certificate.html">Certificate</a></nav><div class="col">
+<div class="page"><nav class="topnav"><a class="home" href="index.html">Academic Writing 101</a></nav><div class="col">
 <header class="opener">
   <div class="part">Reference</div>
   <div class="secno">A1</div>
@@ -848,7 +875,7 @@ html.night .k{color:var(--paper)}
 <tr><td lang="th">ได้รับความนิยม</td><td>receive the popularity</td><td>be popular</td></tr>
 </tbody></table></div>
 
-<nav class="pnav"><a href="unit1-exam.html">← Milestone 1</a><a href="certificate.html">Certificate →</a></nav>
+<nav class="pnav"><a href="unit1-exam.html">← Milestone 1</a><a href="unit2.html">Unit 2 →</a></nav>
 </div></div>
 
 <div class="bar" role="toolbar">
@@ -872,7 +899,9 @@ html.night .k{color:var(--paper)}
          ['vspurple','Purple','#af00db','#c586c0'],['vsbrown','Brown','#7b4f2a','#d7b88a']];
   var DEF='eye-brown';
   var r=document.documentElement;
-  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  // saved in localStorage; also kept in window.name, which survives page changes in the same tab when storage is blocked
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}
+    try{var w={};try{w=JSON.parse(window.name||'{}')||{}}catch(e){} if(typeof w!=='object')w={}; w[k]=v; window.name=JSON.stringify(w)}catch(e){}}
   function cur(){return r.getAttribute('data-theme')||DEF}
   function night(){return r.classList.contains('night')}
   function fam(k){return k.indexOf('vs')===0?'plain':'eye-friendly'}
@@ -1067,7 +1096,7 @@ html.night .k{color:var(--paper)}
     function start(){ deck=shuffle(all.slice()); done=0; next(); }
     function next(){ cur=deck.shift(); side='front';
       if(!cur){ card.innerHTML='<div class="fdone">All '+all.length+' cards done.</div>'; btns.innerHTML='<button type="button" class="fagain">Start again</button>'; cnt.textContent=''; return; }
-      fi=cur.f[Math.floor(Math.random()*cur.f.length)]; draw(); }
+      if(cur.o){ var o=cur.o[Math.floor(Math.random()*cur.o.length)]; fi=o.f; cur.q=o.q; } else fi=cur.f[Math.floor(Math.random()*cur.f.length)]; draw(); }
     function draw(){
       cnt.textContent=(deck.length+1)+' left';
       if(side==='front'){
@@ -1096,7 +1125,7 @@ html.night .k{color:var(--paper)}
     var mode=q.classList.contains('qc')?'qc':q.classList.contains('exam')?'exam':'task';
     var tpage=q.dataset.topics||'', akey='attempts-'+q.id, hist=q.querySelector('.qhist');
     function live(){ return Array.prototype.slice.call(q.querySelectorAll('.qb')).filter(function(it){return !it.hidden}); }
-    function renum(){ live().forEach(function(it,i){ var n=it.querySelector('.qn'); n.textContent=n.textContent.replace(/^Item \d+/,'Item '+(i+1)); }); }
+    function renum(){ live().forEach(function(it,i){ var t=it.querySelector('.qn').firstChild; if(t&&t.nodeType===3) t.nodeValue=t.nodeValue.replace(/^Item \d+/,'Item '+(i+1)); }); }
     function attempts(){ try{ return JSON.parse(load(akey))||[]; }catch(e){ return []; } }
     function bandOf(p){ return gradeOf(p); }
     function fmtD(t){ return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
@@ -1145,7 +1174,12 @@ html.night .k{color:var(--paper)}
           var xc=q.querySelector('.xcert'); if(xc) xc.hidden=false; } }
       else store('score-'+q.id, score+'/'+max);
     }
-    function done1(it){ if(mode==='qc') it.querySelector('.qretry').hidden=false; else total(); }
+    function done1(it){ if(mode==='qc'){ it.querySelector('.qretry').hidden=false; return; }
+      // scored modes: show this item's points next to its number, e.g. "1 / 2 points"
+      var qn=it.querySelector('.qn'), b=qn.querySelector('.qpts'), r=it._res;
+      if(!b){ b=document.createElement('span'); b.className='qpts'; qn.appendChild(b); }
+      b.textContent=r.score+' / '+r.max+(r.max===1?' point':' points'); b.classList.toggle('full',r.score===r.max);
+      total(); }
     items.filter(function(it){return it.classList.contains('qfix')}).forEach(function(it){
       // type B: tap the block with the error, then choose its fix. A tap on a correct block costs 1 point.
       var blks=Array.prototype.slice.call(it.querySelectorAll('.blk')), sets=it.querySelectorAll('.fset');
@@ -1185,6 +1219,21 @@ html.night .k{color:var(--paper)}
           var o=sets[e].querySelectorAll('.fo')[x.p[e]]; if(o) o.click(); });
         finish(); };
       start();
+    });
+    items.filter(function(it){return it.classList.contains('qpref')}).forEach(function(it){
+      // type B with prior: the underlined word will be changed; choose its preferred alternative (1 point)
+      var blk=it.querySelector('.pblk'), opts=Array.prototype.slice.call(it.querySelectorAll('.po')), set=it.querySelector('.pset'), pick=-1;
+      blk.dataset.t=blk.innerHTML;
+      function finish(){ if(it.classList.contains('checked')) return;
+        set.hidden=true; it._res={score:pick>=0&&opts[pick].dataset.ok?1:0,max:1,blank:pick<0?1:0};
+        it.classList.add('checked'); it.querySelectorAll('.rd').forEach(function(r){r.classList.add('shown')}); done1(it); }
+      opts.forEach(function(o,i){ o.addEventListener('click',function(){ if(it.classList.contains('checked')) return;
+        pick=i; if(o.dataset.ok){ blk.classList.add('fixed'); blk.innerHTML=o.innerHTML; } else { blk.classList.add('nofix'); blk.innerHTML='<s>'+o.innerHTML+'</s>'; }
+        finish(); }); });
+      it._reset=function(){ pick=-1; it._res=null; it.classList.remove('checked'); blk.className='pblk'; blk.innerHTML=blk.dataset.t; set.hidden=false;
+        it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); };
+      it._state=function(){ return {p:pick}; };
+      it._restore=function(x){ if(x&&x.p>=0&&opts[x.p]) opts[x.p].click(); else finish(); };
     });
     items.filter(function(it){return it.classList.contains('qpara')}).forEach(function(it){
       // type C: a paragraph; each gap has its own keyboard; '–' means no word
@@ -1230,7 +1279,7 @@ html.night .k{color:var(--paper)}
         it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); render(); };
       render();
     });
-    items.filter(function(it){return !it.classList.contains('qfix')&&!it.classList.contains('qpara')}).forEach(function(it){
+    items.filter(function(it){return !it.classList.contains('qfix')&&!it.classList.contains('qpara')&&!it.classList.contains('qpref')}).forEach(function(it){
       var slots=Array.prototype.slice.call(it.querySelectorAll('.slot'));
       var keys=it.querySelector('.qkeys'), bCap=it.querySelector('.qcap');
       var fill, hist, shift=false;
@@ -1282,7 +1331,7 @@ html.night .k{color:var(--paper)}
       var b=document.createElement('button'); b.type='button'; b.className='qretry'; b.textContent='Try again'; b.hidden=true;
       b.addEventListener('click',function(){ it._reset(); b.hidden=true; }); it.appendChild(b); });
     var rs=q.querySelector('.qreset');
-    if(rs) rs.addEventListener('click',function(){ items.forEach(function(it){it._reset()}); q._rec=false; total(); });
+    if(rs) rs.addEventListener('click',function(){ items.forEach(function(it){ it._reset(); var b=it.querySelector('.qpts'); if(b) b.remove(); }); q._rec=false; total(); });
     if(mode==='exam'){
       // front page (attempt records) -> new attempt (per items from each task, one per topic) or review of a saved attempt
       var per=+q.dataset.per||6, tasks=Array.prototype.slice.call(q.querySelectorAll('.xtask')), head=q.querySelector('.xhead');
@@ -1302,11 +1351,15 @@ html.night .k{color:var(--paper)}
       var draw=function(usedIds){ var pick=[], topics={}, credit={};
         var fresh=function(list){ var u=list.filter(function(it){ return !usedIds[it.dataset.id]; }), o=list.filter(function(it){ return usedIds[it.dataset.id]; });
           return shuffle(u).concat(shuffle(o)); };
-        var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
+        var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara')&&!t.querySelector('.qpref'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
+        var pTask=tasks.filter(function(t){ return t.querySelector('.qpref'); })[0], nPrefs=+q.dataset.prefs||2;
         items.forEach(function(it){ topics[it.dataset.topic]=1; });
         Object.keys(topics).forEach(function(tp){ credit[tp]=perSkill; });
         if(cTask&&nParas) fresh(Array.prototype.slice.call(cTask.querySelectorAll('.qpara'))).slice(0,nParas).forEach(function(it){
           pick.push(it); credit[it.dataset.topic]-=(+it.dataset.weight||2); });
+        if(pTask) Object.keys(topics).forEach(function(tp){
+          fresh(Array.prototype.filter.call(pTask.querySelectorAll('.qpref'),function(it){ return it.dataset.topic===tp; })).slice(0,nPrefs).forEach(function(it){
+            pick.push(it); credit[tp]-=(+it.dataset.weight||1); }); });
         Object.keys(topics).forEach(function(tp){
           var pools=abTasks.map(function(t){ return fresh(Array.prototype.filter.call(t.querySelectorAll('.qb'),function(it){ return it.dataset.topic===tp; })); });
           var got=0, k=0, guard=0;
@@ -1341,7 +1394,7 @@ html.night .k{color:var(--paper)}
         list.forEach(function(it){ var x=r.st&&r.st[it.dataset.id];
           if(x) it._restore(x);
           else if(r.done===false) it.classList.add('unans');   // not answered in an unfinished attempt: show no answer
-          else it._restore(it.classList.contains('qfix')?{}:[]); });
+          else it._restore(it.classList.contains('qfix')||it.classList.contains('qpref')?{}:[]); });
         head.innerHTML='<b>Round '+(r.round||1)+' · attempt '+k+'</b>'+(r.done===false?' (not finished)':'')+(r.who?' · '+esc(r.who.name):'')+' · '+fmt(r.t)+' · '+r.s+' / '+r.m+' ('+Math.round(r.s/r.m*100)+'%) · Grade <b class="grade">'+bandOf(r.s/r.m)[0]+'</b>'+
           (list.length<r.items.length?'<br>Some items of this attempt have since been changed and are not shown.':''); };
       hist.addEventListener('click',function(e){ var tr=e.target.closest('tr.xrow'); if(tr) review(+tr.dataset.i); });
