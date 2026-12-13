@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Check formats</title>
+<meta name="claude:search" content="A try-out page for the two scored check formats in Academic Writing 101: type A, sentence building with a keyboard of word keys and prefix keys, and type B, error identification, where the student taps the block with the error and chooses its fix. The items use Unit 1 language.">
+<meta name="description" content="{{DESC}}">
+<script>(function(){var r=document.documentElement,t=null,n=null;try{t=localStorage.getItem("theme");n=localStorage.getItem("night")}catch(e){}
+r.setAttribute("data-theme",/^(eye-(green|blue|purple|brown)|vs(green|blue|purple|brown))$/.test(t)?t:(t==="eye"?"eye-green":"eye-brown"));var on=n?n==="1":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);if(on)r.classList.add("night");})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Serif+Thai:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Base = green day theme (also used for print). Other themes and night mode: tools/theme.css. */
+:root{
+  --paper:#f7faf4; --desk:#eef2ea; --ink:#1b1f1c; --muted:#5f665c; --rule:#d3dccd;
+  --accent:#1f5a3d; --accent-2:#3d7a5a; --hover:#e8f0e3;
+  --box:#f0f5ec; --box-2:#f3f7f0;
+  --red:#fa4f28;
+  --serif:"Literata","Noto Serif Thai","Noto Serif","Loma","Times New Roman",serif;
+  --sans:"IBM Plex Sans Thai","Noto Sans Thai","Loma",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--desk)}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.75;
+  -webkit-text-size-adjust:100%;}
+.page{background:var(--paper);max-width:1080px;margin:0 auto;padding:40px 20px 120px;
+  box-shadow:0 0 0 1px #d6cfbf, 0 18px 50px -30px rgba(40,30,10,.45);min-height:100vh}
+.col{max-width:640px;margin:0 auto;position:relative}
+@media (min-width:1100px){
+  .page{padding:64px 56px 140px}
+  .col{margin-left:20px;margin-right:auto}
+}
+p{margin:0 0 1em}
+b{font-weight:700}
+em{font-style:normal;font-weight:600;color:var(--accent)}
+
+/* math */
+mjx, .mi svg{vertical-align:middle}
+.mi{white-space:nowrap}
+.md{margin:.6em 0 1.1em;overflow-x:auto;overflow-y:hidden;text-align:center;padding:2px 0}
+.md svg{max-width:100%;height:auto}
+g.rd{fill:var(--red);stroke:var(--red)}
+.rd{color:var(--red);font-weight:600}
+.rd b{font-weight:700}
+
+/* opener */
+.opener{padding:8px 0 28px;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.part{font-family:var(--sans);font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.secno{font-family:var(--sans);font-weight:600;font-size:72px;line-height:1;color:var(--accent);
+  margin:14px 0 8px;display:flex;align-items:flex-start;gap:14px}
+.core{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--paper);background:var(--accent);
+  border-radius:3px;padding:3px 8px 2px;margin-top:10px;line-height:1.6}
+h1{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.45;margin:6px 0 4px}
+.opener .en{font-family:var(--sans);font-size:14px;color:var(--muted);font-style:italic}
+.q{margin:26px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--accent);font-size:19px;line-height:1.7;
+  color:var(--accent)}
+
+/* before-you-read */
+.before{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;
+  background:var(--box);border-radius:6px;padding:18px 20px 8px;margin:0 0 40px;font-size:15px;line-height:1.7}
+.before h4,.ahead h4{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--accent);margin:0 0 6px}
+.before ul{margin:0 0 12px;padding-left:1.1em}
+.before li{margin:0 0 2px}
+.before .howto{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px}
+.before .howto p{margin:0 0 .6em}
+@media (max-width:560px){.before{grid-template-columns:minmax(0,1fr)}}
+
+/* step headings */
+.stephd{margin:56px 0 18px;scroll-margin-top:20px}
+.rail{display:flex;gap:6px;margin-bottom:10px}
+.rail i{width:22px;height:4px;border-radius:2px;background:var(--rule)}
+.rail i.done{background:var(--accent-2);opacity:.45}
+.rail i.on{background:var(--accent)}
+.stephd .lab{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.stephd h2{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.4;margin:2px 0 0}
+.stephd .en{font-family:var(--sans);font-size:13px;color:var(--muted);font-style:italic}
+
+/* pause badge */
+.k{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:600;line-height:1.5;color:var(--paper);
+  background:var(--accent);border-radius:20px;padding:1px 8px 0;margin:0 3px;vertical-align:2px;white-space:nowrap}
+
+/* boxes */
+.box{border-radius:6px;padding:16px 18px 6px;margin:22px 0;background:var(--box);position:relative}
+.box .bt{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:6px;color:var(--accent)}
+.box.def{border-left:4px solid var(--accent)}
+.box.thm{border-left:4px solid var(--ink);background:var(--box-2);box-shadow:inset 0 0 0 1px var(--rule)}
+.box.thm .bt{color:var(--ink)}
+.box.prop{background:transparent;box-shadow:inset 0 0 0 1px var(--rule);padding:12px 16px 2px}
+.box.cor{background:transparent;border-left:2px solid var(--rule);border-radius:0;padding:4px 0 2px 18px}
+.box.cor .bt{display:none}
+.proof{margin:4px 0 24px;padding-left:18px;border-left:1px dotted var(--muted)}
+.proof .pt{font-family:var(--sans);font-size:13px;font-weight:600;font-style:italic;color:var(--muted);margin-bottom:4px}
+.qed{float:right;font-size:15px;color:var(--ink);margin-left:8px}
+.pause{background:var(--box);padding:12px 16px;border-radius:6px}
+.lesson{font-weight:600;color:var(--accent);padding:2px 0 2px 16px;border-left:3px solid var(--accent)}
+.activity,.example,.conj{border:1px solid var(--rule);border-radius:6px;padding:14px 18px 6px;margin:24px 0}
+.conj{border-style:dashed;border-color:var(--muted)}
+.tag{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--accent);margin-bottom:6px}
+.ahead{margin:28px 0;padding:14px 18px 4px;background:transparent;border-top:2px solid var(--accent);border-bottom:1px solid var(--rule);font-size:15.5px}
+
+dl.crit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0 0 1.2em;font-size:16px}
+dl.crit dt{margin:0}
+dl.crit dd{margin:0}
+ul.weigh{padding-left:1.1em}
+ul.weigh li{margin-bottom:.55em}
+ol.steps{padding-left:1.2em}
+ol.steps li{margin-bottom:.6em}
+
+/* tables */
+.tw{overflow-x:auto;margin:6px 0 12px}
+table.grid{border-collapse:collapse;font-family:var(--sans);font-size:15px;min-width:100%}
+table.grid th,table.grid td{border-bottom:1px solid var(--rule);padding:6px 10px;text-align:center;white-space:nowrap}
+table.grid th{font-weight:600;color:var(--muted);font-size:13px;border-bottom:1.5px solid var(--ink)}
+table.grid td:first-child,table.grid th:first-child{text-align:left}
+table.grid td:last-child{background:var(--box)}
+table.grid.slim td:last-child{background:transparent}
+
+/* figures */
+figure{margin:26px 0}
+.fig2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+@media (max-width:560px){.fig2{grid-template-columns:minmax(0,1fr);gap:18px}}
+svg.fig{width:100%;height:auto;display:block;font-family:var(--sans)}
+svg.fig .pt{font-size:13px;font-weight:600;fill:var(--accent)}
+svg.fig .tk{font-size:11.5px;fill:var(--muted)}
+svg.fig .it{font-style:italic;font-family:var(--serif);font-size:14px}
+svg.fig .gr{stroke:var(--rule);stroke-width:1}
+svg.fig .ax{stroke:var(--muted);stroke-width:1}
+svg.fig .crv{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+svg.fig .rug{fill:var(--accent)}
+svg.fig .mn{stroke:var(--muted);stroke-dasharray:3 3}
+svg.fig .mdot{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+svg.fig .rdt{fill:var(--red);font-size:13px;font-weight:600}
+svg.fig .rdt.sm{font-size:11px}
+svg.fig .beam{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+svg.fig .fulc{fill:var(--accent)}
+svg.fig .wt{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+svg.fig.narrow{max-width:460px;margin:0 auto}
+svg.fig.sq{max-width:380px;margin:0 auto}
+svg.fig .ahk{fill:var(--ink)} svg.fig .ahm{fill:var(--muted)}
+svg.fig .eig{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:6 4;opacity:.7}
+svg.fig .uc{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3}
+svg.fig .ell{fill:rgba(29,75,90,.06);stroke:var(--ink);stroke-width:2}
+svg.fig .vm{stroke:var(--muted);stroke-width:1.8}
+svg.fig .ve{stroke:var(--ink);stroke-width:2.4}
+svg.fig .faint{opacity:.5}
+svg.fig .par1{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+svg.fig .par2{fill:rgba(29,75,90,.06);stroke:var(--accent);stroke-dasharray:3 3}
+svg.fig .lim{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:6 4}
+svg.fig .dev{stroke:var(--muted);stroke-width:1.2}
+svg.fig .dv{font-size:11px}
+svg.fig .pdot{fill:var(--ink)}
+.traps li{margin-bottom:.45em}
+figcaption{font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--muted);margin-top:8px}
+
+/* exercises */
+section.ex{margin-top:20px}
+.exnote{font-size:15px;color:var(--muted)}
+ol.exl{padding-left:1.4em}
+ol.exl>li{margin-bottom:1.3em;padding-left:4px}
+ol.exl>li::marker{font-family:var(--sans);font-weight:600;color:var(--accent)}
+.fmt{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--accent);
+  border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:2px}
+.bx{display:inline-block;min-width:1.5em;text-align:center;border:1.5px solid var(--ink);border-radius:2px;
+  font-family:var(--sans);font-weight:500;font-size:14px;line-height:1.5;margin:0 1px}
+ol.tf,ol.mc{margin:.4em 0 .2em;padding-left:1.6em}
+ol.tf{list-style:thai}
+ol.tf li,ol.mc li{margin-bottom:.25em}
+.ans{display:block;font-family:var(--sans);font-size:15px;margin-top:4px}
+ol.tf .ans{display:inline;margin-left:6px}
+.ans .al{font-size:11.5px;font-weight:600;letter-spacing:.05em;color:var(--muted);margin-right:6px}
+ul.next{padding-left:1.1em}
+ul.next li{margin-bottom:.6em}
+.goto{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--accent);white-space:nowrap}
+.ledger{font-family:var(--sans);font-size:13.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;margin-top:30px}
+
+/* sidenotes: margin on wide screens, tap-to-open below the line on narrow ones */
+.fnref{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--accent);vertical-align:super;line-height:0;
+  cursor:pointer;padding:0 2px;border:0;background:none}
+.sn{display:none;font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--ink);font-weight:400;
+  background:var(--box);border-radius:5px;padding:8px 12px;margin:6px 0;white-space:normal;text-align:left}
+.sn.open{display:block}
+.sn .n{font-weight:600;color:var(--accent);margin-right:6px}
+@media (min-width:1100px){
+  .sn{display:block;position:absolute;right:-280px;width:240px;margin:0;background:transparent;padding:0;
+      border-left:2px solid var(--rule);padding-left:12px;color:var(--muted);transform:translateY(-1.4em)}
+  .fnref{cursor:default}
+}
+
+/* hide mode: red becomes a slot you tap to reveal */
+body.hide .rd:not(.shown){color:transparent;background:repeating-linear-gradient(90deg,var(--rule) 0 6px,transparent 6px 10px) bottom/100% 1.5px no-repeat, rgba(29,75,90,.06);
+  border-radius:3px;cursor:pointer;-webkit-text-fill-color:transparent}
+body.hide .rd:not(.shown) *{visibility:hidden}
+body.hide g.rd:not(.shown){fill-opacity:0;stroke-opacity:0;cursor:pointer}
+body.hide svg.fig .rdt:not(.shown){fill-opacity:0}
+rect.slot{display:none}
+body.hide rect.slot{display:inline;fill:rgba(29,75,90,.08);stroke:var(--accent-2);stroke-width:30;stroke-dasharray:90 70;cursor:pointer}
+body.hide rect.slot.gone{display:none}
+
+
+
+/* toolbar */
+.bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;
+  display:flex;gap:6px;background:rgba(31,28,24,.92);border-radius:24px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.bar button{font-family:var(--sans);font-size:13.5px;font-weight:500;color:#f4efe4;background:transparent;border:0;
+  border-radius:20px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.bar button[aria-pressed="true"]{background:#f4efe4;color:#1f1c18}
+.bar button.sw::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#ff1400;margin-right:7px;vertical-align:0}
+
+
+/* cross references */
+a.xref,a.goto{color:inherit;text-decoration:underline dotted var(--accent-2);text-underline-offset:3px}
+a.goto{color:var(--accent)}
+a.xref:hover,a.goto:hover{text-decoration-style:solid}
+
+/* English glossary notes: right margin on wide screens, EN chip below the line on narrow ones */
+.glref{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--accent);
+  border:1px solid var(--accent-2);border-radius:3px;background:none;padding:0 3px;margin:0 2px;line-height:1.3;
+  vertical-align:2px;cursor:pointer}
+.gln{display:none;font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--ink);font-weight:400;
+  background:var(--box);border-radius:5px;padding:8px 12px;margin:6px 0;white-space:normal;text-align:left}
+.gln.open{display:block}
+.gln .glh{display:block;font-weight:600;color:var(--accent);font-size:13.5px}
+.gln .glh::before{content:"";font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+.gln .glt{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+@media (min-width:1100px){
+  .glref{display:none}
+  .gln{display:block;position:absolute;right:-280px;width:240px;margin:0;background:var(--box);
+      border-left:2px solid var(--accent-2);border-radius:0 4px 4px 0;padding:6px 10px;transform:translateY(-1.4em)}
+}
+section.glossary{margin-top:34px;border-top:1px solid var(--rule);padding-top:14px}
+section.glossary h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--accent);margin:0 0 8px}
+ul.glist{list-style:none;padding:0;margin:0;columns:2 260px;column-gap:28px;font-size:15px}
+ul.glist li{break-inside:avoid;margin-bottom:.3em}
+ul.glist .e{font-family:var(--sans);font-size:14px;color:var(--accent)}
+
+/* figures with red parts: hidden in hide mode until the figure is tapped */
+figure.hasred{position:relative}
+body.hide figure.hasred:not(.shown) svg.fig [style*="--red"]{stroke-opacity:0;fill-opacity:0}
+body.hide figure.hasred:not(.shown) svg.fig .rdt{fill-opacity:0}
+body.hide figure.hasred:not(.shown) svg.fig{cursor:pointer}
+.figtap{display:none;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--accent);
+  background:rgba(29,75,90,.08);border-radius:12px;padding:2px 10px;margin:4px 0 0;width:max-content;cursor:pointer}
+body.hide figure.hasred:not(.shown) .figtap{display:block}
+
+/* print menu */
+#pmenu{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);z-index:31;
+  display:none;flex-direction:column;gap:4px;background:rgba(31,28,24,.95);border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#pmenu.open{display:flex}
+#pmenu button{font-family:var(--sans);font-size:14px;color:#f4efe4;background:transparent;border:0;border-radius:10px;
+  padding:9px 16px;text-align:left;cursor:pointer;white-space:nowrap}
+#pmenu button:hover{background:rgba(244,239,228,.12)}
+#pmenu .pn{display:block;font-size:11.5px;color:#bdb4a4}
+
+@media (max-width:560px){
+  body{font-size:16.5px}
+  table.grid{font-size:14px} table.grid th,table.grid td{padding:6px 6px}
+  .page{padding:28px 18px 110px}
+  .secno{font-size:58px}
+  h1{font-size:25px}
+  .q{font-size:17.5px}
+}
+@media print{
+  /* A4: a 132 mm text column and a 46 mm notes column on the right, the same proportion as on screen */
+  @page{size:A4;margin:16mm 12mm 17mm 14mm;
+    @top-right{content:"Academic Writing 101 · Check formats";font-family:"IBM Plex Sans Thai",sans-serif;font-size:7.5pt;color:#6a6258}
+    @bottom-center{content:counter(page);font-family:"IBM Plex Sans Thai",sans-serif;font-size:8.5pt;color:#6a6258}}
+  @page:first{@top-right{content:none}}
+  html,body{background:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10pt;line-height:1.78}
+  .page{box-shadow:none;max-width:none;padding:0;min-height:0;background:#fff}
+  .col{width:132mm;max-width:none;margin:0}
+  .bar,#pmenu,.glref,.figtap,.qbar,.qfn,.fset{display:none!important}
+
+  /* margin notes: floats in the right column, stacked by clear so none overlaps */
+  .sn,.gln{display:block;float:right;clear:right;position:static;transform:none;width:46mm;margin:0 -52mm 6px 0;
+    background:transparent;border-radius:0;padding:0 0 0 7px;font-size:7.6pt;line-height:1.55;font-weight:400;text-align:left}
+  .sn{border-left:1.5px solid #ddd5c5;color:#6a6258}
+  .gln{border-left:1.5px solid #3c6e7d;color:#1f1c18}
+  .gln .glh{font-size:8pt} .gln .glh::before{font-size:6.5pt} .gln .glt{font-size:7pt}
+  .box .sn,.box .gln,.activity .sn,.activity .gln,.example .sn,.example .gln,.conj .sn,.conj .gln{margin-right:calc(-52mm - 18px)}
+  .box.prop .sn,.box.prop .gln{margin-right:calc(-52mm - 16px)}
+  .box.cor .sn,.box.cor .gln{margin-right:-52mm}
+  ol.exl .sn,ol.exl .gln{margin-right:-52mm}
+
+  .md,.tw{overflow:visible}
+  .opener{padding:0 0 14px;margin-bottom:16px}
+  .secno{font-size:50px} h1{font-size:21pt}
+  .q{font-size:12pt}
+  /* page 1: the opener and the whole summary box; the chapter proper starts on page 2 */
+  aside.before{break-inside:avoid;break-after:page;margin-bottom:0;font-size:9.6pt}
+  .stephd{margin:24px 0 10px;break-inside:avoid;break-after:avoid}
+  .stephd h2{font-size:15.5pt}
+  h1,h2,h3,h4,.tag,.bt,.pt,.lab{break-after:avoid}
+  .box,figure,.conj,.activity,.tw,table,.pause,.lesson,.ahead,ol.tf>li,ol.mc>li,ol.exl>li,ul.weigh>li,.md{break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  section.ex{break-before:page}
+  a.xref,a.goto{text-decoration:none}
+  .k{padding:0 6px;font-size:8pt}
+  /* hidden red on paper: the same gray slot as on screen, with a darker dashed line to write on */
+  body.hide .rd:not(.shown){background:repeating-linear-gradient(90deg,#9a9184 0 6px,transparent 6px 10px) bottom/100% 1.5px no-repeat, #eceae6}
+  body.hide .katex .rd:not(.shown)>*{background:#eceae6}
+}
+
+/* ---- Academic Writing 101 additions (colors only from the variables) ---- */
+.before .bcol:only-child{grid-column:1/-1}
+.skill{font-family:var(--sans);font-size:15px;line-height:1.6;background:var(--box);border-radius:6px;padding:9px 14px;margin:4px 0 18px}
+.skill b{color:var(--accent);font-weight:600;margin-right:4px}
+.quiz{margin:14px 0}
+.qb{border-top:1px solid var(--rule);padding:16px 0 8px;break-inside:avoid}
+.qb .qn{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--accent)}
+.qb .qth{font-size:18px;margin:.15em 0 .3em}
+.qline{font-size:18px;line-height:2.3;margin:.2em 0 .4em}
+.slot{display:inline-block;min-width:4.5em;min-height:1.6em;vertical-align:bottom;border-bottom:2px solid var(--accent-2);margin:0 3px;
+  padding:0 6px;text-align:center;cursor:pointer;color:var(--accent);font-weight:600;line-height:1.5}
+.slot.cur{background:var(--hover);border-radius:4px 4px 0 0}
+.qb.checked .slot.ok{border-bottom-color:var(--accent)}
+.qb.checked .slot.ok::after{content:" ✓";font-family:var(--sans);font-size:13px}
+.qb.checked .slot.no{color:var(--muted);text-decoration:line-through;border-bottom-style:dashed}
+.qkeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:440px;margin:12px auto 8px}
+.tok{font-family:var(--sans);font-size:14.5px;line-height:1.2;min-height:42px;padding:4px 3px;border-radius:8px;
+  border:1px solid var(--rule);background:var(--box);color:var(--ink);cursor:pointer;text-align:center;
+  box-shadow:0 1px 0 var(--rule);overflow-wrap:normal;word-break:normal}
+@media (max-width:430px){.qkeys{gap:5px} .tok{font-size:12.5px;padding:4px 2px;letter-spacing:-.01em}}
+.tok:hover:not(:disabled){border-color:var(--accent-2)}
+.tok:active:not(:disabled){transform:translateY(1px);box-shadow:none;background:var(--hover)}
+.tok.pad{visibility:hidden}
+.tok.aux{background:transparent;border-style:dashed;color:var(--accent);font-style:italic}
+.slot.pending{color:var(--muted);font-weight:500}
+.qkeys.shift .tok::first-letter{text-transform:uppercase}
+.qfn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:440px;margin:0 auto 10px}
+.qfn button{font:600 13.5px var(--sans);min-height:40px;border-radius:8px;border:1px solid var(--rule);background:transparent;color:var(--accent);cursor:pointer}
+.qfn button.qsub{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.qfn button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.tok:disabled,.qfn button:disabled{opacity:.5;cursor:default}
+.fline{font-size:18px;line-height:2.2}
+.blk{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid var(--accent);border-radius:0;padding:0 2px;margin:0 1px;cursor:pointer}
+.blk:disabled{cursor:default;color:inherit}
+.blk.open{background:var(--rule)}
+.blk.bad{border-bottom-color:var(--red);color:var(--muted)}
+.blk.fixed{color:var(--accent);font-weight:600}.blk.fixed::after{content:" ✓";font:13px var(--sans)}
+.blk.nofix s{color:var(--muted)}
+.qb.checked .blk.missed{border-bottom:2px dashed var(--red)}
+.fset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:440px;margin:4px auto 10px}
+.fset[hidden]{display:none}
+.qfn.one .qsub{grid-column:4}
+.qfb{margin:10px 0 2px;padding:10px 12px;border-left:3px solid var(--red);background:rgba(250,79,40,.05);border-radius:0 6px 6px 0}
+.qfa{margin:0 0 4px}.qfa .al{font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qwhy{margin:0;padding-left:1.2em;font-size:15px;line-height:1.55}.qwhy li{margin:.2em 0}.qwhy .rd{font-weight:400}.qwhy .rd b{font-weight:700}
+@media screen{.qb:not(.checked) .qfb{display:none}}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
+.qbar button{font:600 15px var(--sans);min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--accent);
+  background:var(--accent);color:var(--paper);cursor:pointer}
+.qbar button.qreset{background:transparent;color:var(--accent)}
+.qscore{font-family:var(--sans);font-size:15.5px;line-height:1.6;margin:8px 0 0}
+.qscore b{font-size:22px;color:var(--accent);margin-right:6px}
+table.grid.score td:last-child{background:transparent}
+#tmenu{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);z-index:31;
+  display:none;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-family:var(--sans);color:#f4efe4}
+#tmenu.open{display:block}
+.bar .sm{display:none}
+@media (max-width:560px){.bar .lg{display:none} .bar .sm{display:inline} .bar button{padding:8px 11px}}
+.tpick{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-family:var(--sans)}
+.tpick .tgrp{display:flex;align-items:center;gap:2px}
+.tpick .tgl{font-size:11px;color:var(--muted);margin:0 3px 0 0}
+.tpick button{border:0;background:transparent;cursor:pointer;border-radius:999px;padding:4px;color:var(--ink);font:500 12.5px var(--sans)}
+.tpick button[data-t]{width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.tpick .tdot{display:block;width:18px;height:18px;border-radius:50%}
+.tpick button[data-t][aria-checked="true"]{box-shadow:0 0 0 2px var(--accent)}
+.tpick .tdn{border:1px solid var(--rule);border-radius:999px;padding:2px;gap:0}
+.tpick .tdn button{padding:4px 12px}
+.tpick .tdn button[aria-checked="true"]{background:var(--accent);color:var(--paper)}
+#tmenu .tpick button{color:#f4efe4} #tmenu .tgl{color:#bdb4a4} #tmenu .tpick button[data-t][aria-checked="true"]{box-shadow:0 0 0 2px #f4efe4}
+#tmenu .tpick .tdn{border-color:#5d574e} #tmenu .tpick .tdn button[aria-checked="true"]{background:#f4efe4;color:#1f1c18}
+#tmenu .tname{display:block;font-size:11.5px;color:#bdb4a4;margin-top:6px}
+.topnav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;font-family:var(--sans);font-size:14px;
+  max-width:640px;margin:0 auto 26px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+@media (min-width:1100px){.topnav{margin-left:20px}}
+.topnav a{color:var(--accent);text-decoration:none;padding:8px 0}
+.topnav .home{font-weight:600;color:var(--ink);margin-right:auto}
+.topnav a[aria-current]{color:var(--ink);font-weight:600}
+.pnav{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);
+  font-family:var(--sans);font-size:15px}
+.pnav a{color:var(--accent);text-decoration:none;padding:8px 0}
+.mk{font-family:var(--sans);font-weight:600;font-style:normal}
+.xw .mk{color:var(--muted)} .vr .mk{color:var(--accent)}
+ul.pairs{list-style:none;padding:0;margin:.2em 0 .9em} ul.pairs li{margin-bottom:.5em}
+.box.rule{border-left:4px solid var(--accent)}
+.box.rule ol,.box.rule ul{padding-left:1.2em;margin:.2em 0 .8em}
+.thaic{background:var(--box);border-radius:6px;padding:14px 18px 6px;margin:24px 0}
+.practice{margin:28px 0 10px;padding:12px 0 4px;border-top:2px solid var(--accent)}
+.practice .do{font-family:var(--sans);font-size:14.5px;color:var(--muted);margin:.2em 0 .5em}
+ol.exl.short>li{margin-bottom:.55em}
+ol.exl.short .ans{display:inline;margin-left:8px}
+@media (min-width:700px){ol.exl.two{columns:2;column-gap:36px} ol.exl.two>li{break-inside:avoid}}
+table.grid.wrap th,table.grid.wrap td{white-space:normal;text-align:left;vertical-align:top}
+table.grid.wrap td:last-child{background:transparent}
+table.grid.fill td:last-child{background:transparent}
+@media (max-width:560px){table.grid.wrap{font-size:13.5px} table.grid.wrap th,table.grid.wrap td{padding:6px 4px} table.grid.dense th,table.grid.dense td{padding:6px 2px}}
+p.para{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;line-height:2.1}
+/* contents page */
+.lead{font-size:18.5px;line-height:1.7}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;margin:8px 0 18px}
+@media (max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.grid3 h4{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--accent);margin:0 0 2px}
+.grid3 p{font-size:15.5px;line-height:1.65}
+ul.units{list-style:none;padding:0;margin:0}
+ul.units>li{padding:14px 0 12px;border-bottom:1px solid var(--rule)}
+ul.units .un{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--accent)}
+ul.units h3{font-family:var(--serif);font-size:21px;line-height:1.35;margin:2px 0 6px}
+ul.units h3 a{color:inherit;text-decoration:underline dotted var(--accent-2);text-underline-offset:4px}
+ul.units ol{margin:0;padding:0;list-style:none;font-size:15.5px}
+ul.units ol li{display:flex;gap:10px;padding:1px 0}
+ul.units ol li span:first-child{font-family:var(--sans);color:var(--accent);font-weight:600;width:2.3em;flex:none}
+ul.units ol li span:last-child{margin-left:auto;color:var(--muted);font-family:var(--sans);font-size:13.5px;flex:none;padding-left:8px}
+.soon{font-family:var(--sans);font-size:13px;color:var(--muted)}
+@media print{.topnav,.pnav,#tmenu{display:none!important} ol.exl.two{columns:auto} .practice{break-inside:auto} .practice .tag,.practice .do{break-after:avoid}}
+
+/* ===== color themes, shared by the contents page and every unit page =====
+   Two families x four hues: eye-* (warm cream paper, soft ink) and vs* (plain white paper).
+   Default: eye-brown. Screen only: print keeps the green day colors of the base :root.
+   Roles: --accent (main), --c-step, --c-tag, --c-ref, --tint (rgb of light washes),
+   --fig-light / --fig-mid (shades used in figures), --bar (toolbar). Answer red (#fa4f28) never changes. */
+@media screen{
+:root{--c-step:var(--accent);--c-tag:var(--accent);--c-ref:var(--accent);--c-ok:var(--accent);
+  --tint:31,90,61;--fig-light:#9cc3ad;--fig-mid:#4f8a69;--bar:rgba(20,34,26,.92);--frame:#cbd5c5}
+
+/* Eye-friendly family: warm cream paper and soft ink by day; warm, dim brown-black by night */
+html[data-theme^="eye"]{--paper:#f8f2e4;--desk:#ece4d2;--ink:#2e2a24;--muted:#6b6357;--rule:#e0d6c2;
+  --box:#f3ebda;--box-2:#f5eedf;--box-c:#f4ecdc;--bar:rgba(46,42,36,.92);--frame:#ddd2bc}
+html.night[data-theme^="eye"]{--paper:#1f1c18;--desk:#161411;--ink:#d8cebd;--muted:#a19682;--rule:#3a342c;
+  --box:#26221d;--box-2:#23201b;--box-c:#24211c;--bar:rgba(18,16,13,.94);--frame:#2e2923}
+html[data-theme="eye-green"]{--accent:#466a5b;--accent-2:#6a8a7c;--tint:70,106,91;--fig-light:#b5cabf;--fig-mid:#6a8a7c}
+html.night[data-theme="eye-green"]{--accent:#a3c2b2;--accent-2:#88a897;--tint:163,194,178;--fig-light:#46574e;--fig-mid:#7d9c8c}
+html[data-theme="eye-blue"]{--accent:#3f5f80;--accent-2:#617f9e;--tint:63,95,128;--fig-light:#b4c4d6;--fig-mid:#617f9e}
+html.night[data-theme="eye-blue"]{--accent:#a7bdd6;--accent-2:#8aa3bf;--tint:167,189,214;--fig-light:#43505f;--fig-mid:#7c93ad}
+html[data-theme="eye-purple"]{--accent:#65507a;--accent-2:#836f97;--tint:101,80,122;--fig-light:#c9bcd6;--fig-mid:#836f97}
+html.night[data-theme="eye-purple"]{--accent:#c3b1d6;--accent-2:#a996bd;--tint:195,177,214;--fig-light:#4f4559;--fig-mid:#9583aa}
+html[data-theme="eye-brown"]{--accent:#74563a;--accent-2:#92745a;--tint:116,86,58;--fig-light:#d3c2ac;--fig-mid:#92745a}
+html.night[data-theme="eye-brown"]{--accent:#d2b896;--accent-2:#b89d7c;--tint:210,184,150;--fig-light:#584a39;--fig-mid:#a58c6c}
+
+/* Plain family: neutral white paper by day, neutral dark by night, the hue as main color */
+html[data-theme^="vs"]{--paper:#ffffff;--desk:#f0f0f0;--ink:#1f1f1f;--muted:#6e6e6e;--rule:#e2e2e2;
+  --box:#f7f7f7;--box-2:#f8f8f8;--box-c:#f5f7f8;--bar:rgba(31,31,31,.94);--frame:#dadada}
+html.night[data-theme^="vs"]{--paper:#1f1f1f;--desk:#181818;--ink:#d4d4d4;--muted:#9d9d9d;--rule:#3c3c3c;
+  --box:#252526;--box-2:#232323;--box-c:#242628;--frame:#2b2b2b}
+html[data-theme="vsgreen"]{--accent:#008000;--accent-2:#3a9a3a;--tint:0,128,0;--fig-light:#a6d4a6;--fig-mid:#4d9e4d}
+html.night[data-theme="vsgreen"]{--accent:#6a9955;--accent-2:#88b373;--tint:106,153,85;--fig-light:#3f5a33;--fig-mid:#6a9955;--c-ok:#4e7a3c}
+html[data-theme="vsblue"]{--accent:#0451a5;--accent-2:#3a74b8;--tint:4,81,165;--fig-light:#a7c3e3;--fig-mid:#4d7fbf}
+html.night[data-theme="vsblue"]{--accent:#569cd6;--accent-2:#7fb3e0;--tint:86,156,214;--fig-light:#2f5476;--fig-mid:#569cd6;--c-ok:#2f6ea5}
+html[data-theme="vspurple"]{--accent:#af00db;--accent-2:#b94fd6;--tint:175,0,219;--fig-light:#e2b3ef;--fig-mid:#c050e0}
+html.night[data-theme="vspurple"]{--accent:#c586c0;--accent-2:#d3a2cf;--tint:197,134,192;--fig-light:#5e3f5b;--fig-mid:#c586c0;--c-ok:#8e5a89}
+html[data-theme="vsbrown"]{--accent:#7b4f2a;--accent-2:#9a6d46;--tint:123,79,42;--fig-light:#dcc3a8;--fig-mid:#9a6d46}
+html.night[data-theme="vsbrown"]{--accent:#d7b88a;--accent-2:#c4a272;--tint:215,184,138;--fig-light:#5a4a33;--fig-mid:#b0915f;--c-ok:#8a6d44}
+
+/* roles */
+.stephd .lab,.rail i.on{color:var(--c-step)} .rail i.on{background:var(--c-step)}
+.tag,.before h4,.ahead h4{color:var(--c-tag)}
+.glref,.gln .glh,ul.glist .e,.fnref,.fmt,a.goto,.goto{color:var(--c-ref)}
+.glref,.fmt{border-color:var(--c-ref)}
+.page{box-shadow:0 0 0 1px var(--frame),0 18px 50px -30px rgba(0,0,0,.45)}
+div.bar[role="toolbar"],#pmenu,#tmenu{background:var(--bar)}
+body.hide .rd:not(.shown),html.night body.hide .rd:not(.shown){background:repeating-linear-gradient(90deg,var(--rule) 0 6px,transparent 6px 10px) bottom/100% 1.5px no-repeat, rgba(var(--tint),.08)}
+body.hide rect.slot,html.night body.hide rect.slot{fill:rgba(var(--tint),.10)}
+.figtap,html.night .figtap{background:rgba(var(--tint),.10)}
+html[data-theme]{--hover:rgba(var(--tint),.09)}
+html.night .k{color:var(--paper)}
+}
+
+</style>
+</head>
+<body>
+<div class="page"><nav class="topnav"><a class="home" href="index.html">Academic Writing 101</a><a href="unit1.html">Unit 1</a><a href="appendix1.html">Appendix 1</a></nav><div class="col">
+<header class="opener">
+  <div class="part">For authors</div>
+  <div class="secno">B</div>
+  <h1>Check formats: type B</h1>
+  <div class="en" lang="th">รูปแบบแบบทดสอบ · แบบ B หาจุดผิด</div>
+</header>
+
+<aside class="before">
+  <div class="howto">
+    <h4>Two scored formats</h4>
+    <p><b>Type A, sentence building:</b> the keyboard check used in the <a class="xref" href="unit1.html">Unit 1</a> Task.</p>
+    <p><b>Type B, error identification:</b> this page. It uses <a class="xref" href="unit1.html">Unit 1</a> language and will appear in later units.</p>
+  </div>
+</aside>
+
+<div class="stephd" id="b"><div class="lab">Modified MCQ type B</div><h2>Find the error and fix it</h2></div>
+
+<p>Each sentence has one or more errors; the item tells you how many. The underlined blocks can be tapped. Words that are not underlined are correct.</p>
+<ul>
+<li>Tap the block with the error. Four choices appear; tap the correct one.</li>
+<li>If you tap a block that is already correct, its underline turns red and you lose 1 point. No choices appear.</li>
+<li>Each error is worth 2 points: 1 for finding it and 1 for fixing it. An item never scores below 0.</li>
+<li>The item ends when you have fixed every error, or when you press <b>Submit</b>. Then the correct sentence and one note for each error appear.</li>
+</ul>
+
+<div class="quiz" id="fmtB">
+<div class="qb qfix" data-topic="1.1" data-max="2"><div class="qn noref">Item 1 · Topic 1.1 · Find 1 error</div><p class="qth" lang="th">การพัฒนาการท่องเที่ยวสร้างงานจำนวนมาก</p><p class="qline fline"><button type="button" class="blk" data-i="0" data-e="0">The develop</button> <button type="button" class="blk" data-i="1">of tourism</button> <button type="button" class="blk" data-i="2">created</button> <button type="button" class="blk" data-i="3">many</button> jobs.</p><div class="fset" data-e="0" hidden><button type="button" class="tok fo" data-ok="1">The development</button><button type="button" class="tok fo">The developing</button><button type="button" class="tok fo">The developed</button><button type="button" class="tok fo">A develop</button></div><div class="qfn one"><button type="button" class="qsub">Submit</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd"><b>The development</b> of tourism created many jobs.</span></p><ul class="qwhy"><li><span class="rd"><b>The develop → The development</b>: After <i>The</i> comes a noun; <i>development</i> is the noun of <i>develop</i>.</span></li></ul></div></div>
+
+<div class="qb qfix" data-topic="1.4" data-max="4"><div class="qn noref">Item 2 · Topic 1.4 · Find 2 errors</div><p class="qth" lang="th">นักศึกษาหลายคนให้ข้อมูลที่เป็นประโยชน์</p><p class="qline fline"><button type="button" class="blk" data-i="0" data-e="0">Many student</button> <button type="button" class="blk" data-i="1">gave</button> <button type="button" class="blk" data-i="2">useful</button> <button type="button" class="blk" data-i="3" data-e="1">informations</button>.</p><div class="fset" data-e="0" hidden><button type="button" class="tok fo" data-ok="1">Many students</button><button type="button" class="tok fo">Much student</button><button type="button" class="tok fo">Many student's</button><button type="button" class="tok fo">A many students</button></div><div class="fset" data-e="1" hidden><button type="button" class="tok fo" data-ok="1">information</button><button type="button" class="tok fo">an information</button><button type="button" class="tok fo">informative</button><button type="button" class="tok fo">the informations</button></div><div class="qfn one"><button type="button" class="qsub">Submit</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd"><b>Many students</b> gave useful <b>information</b>.</span></p><ul class="qwhy"><li><span class="rd"><b>Many student → Many students</b>: <i>Many</i> needs a plural noun.</span></li><li><span class="rd"><b>informations → information</b>: <i>Information</i> is uncountable: no <i>-s</i> and no <i>an</i>.</span></li></ul></div></div>
+
+<div class="qb qfix" data-topic="1.3" data-max="2"><div class="qn noref">Item 3 · Topic 1.3 · Find 1 error</div><p class="qth" lang="th">นักศึกษาสนใจหัวข้อนี้มาก</p><p class="qline fline"><button type="button" class="blk" data-i="0">The students</button> <button type="button" class="blk" data-i="1">were</button> <button type="button" class="blk" data-i="2" data-e="0">very interesting</button> <button type="button" class="blk" data-i="3">in this topic</button>.</p><div class="fset" data-e="0" hidden><button type="button" class="tok fo" data-ok="1">very interested</button><button type="button" class="tok fo">very interest</button><button type="button" class="tok fo">interestingly</button><button type="button" class="tok fo">very interests</button></div><div class="qfn one"><button type="button" class="qsub">Submit</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd">The students were <b>very interested</b> in this topic.</span></p><ul class="qwhy"><li><span class="rd"><b>very interesting → very interested</b>: <i>-ed</i> describes how people feel; <i>-ing</i> describes the topic.</span></li></ul></div></div>
+
+<div class="qb qfix" data-topic="1.5" data-max="2"><div class="qn noref">Item 4 · Topic 1.5 · Find 1 error</div><p class="qth" lang="th">รัฐบาลควรสร้างโรงพยาบาลแห่งใหม่ในจังหวัดน่าน</p><p class="qline fline"><button type="button" class="blk" data-i="0">The government</button> <button type="button" class="blk" data-i="1">should build</button> <button type="button" class="blk" data-i="2" data-e="0">new hospital</button> in Nan Province.</p><div class="fset" data-e="0" hidden><button type="button" class="tok fo" data-ok="1">a new hospital</button><button type="button" class="tok fo">an new hospital</button><button type="button" class="tok fo">new hospital's</button><button type="button" class="tok fo">a newly hospital</button></div><div class="qfn one"><button type="button" class="qsub">Submit</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd">The government should build <b>a new hospital</b> in Nan Province.</span></p><ul class="qwhy"><li><span class="rd"><b>new hospital → a new hospital</b>: A singular countable noun needs an article; it is new to the reader, so <i>a</i>.</span></li></ul></div></div>
+
+<div class="qb qfix" data-topic="1.1" data-max="2"><div class="qn noref">Item 5 · Topic 1.1 · Find 1 error</div><p class="qline fline"><button type="button" class="blk" data-i="0">There was</button> <button type="button" class="blk" data-i="1" data-e="0">a significantly increase</button> <button type="button" class="blk" data-i="2">in prices</button> in 2024.</p><div class="fset" data-e="0" hidden><button type="button" class="tok fo" data-ok="1">a significant increase</button><button type="button" class="tok fo">a significance increase</button><button type="button" class="tok fo">significantly increase</button><button type="button" class="tok fo">an significant increase</button></div><div class="qfn one"><button type="button" class="qsub">Submit</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd">There was <b>a significant increase</b> in prices in 2024.</span></p><ul class="qwhy"><li><span class="rd"><b>a significantly increase → a significant increase</b>: An adjective, not an adverb, comes before the noun <i>increase</i>.</span></li></ul></div></div>
+
+<div class="qb qfix" data-topic="1.6" data-max="2"><div class="qn noref">Item 6 · Topic 1.6 · Find 1 error</div><p class="qth" lang="th">บริษัทได้ทำการปรับปรุงเว็บไซต์เมื่อปีที่แล้ว</p><p class="qline fline"><button type="button" class="blk" data-i="0">The company</button> <button type="button" class="blk" data-i="1" data-e="0">did an improvement of</button> <button type="button" class="blk" data-i="2">its website</button> last year.</p><div class="fset" data-e="0" hidden><button type="button" class="tok fo" data-ok="1">improved</button><button type="button" class="tok fo">did improve of</button><button type="button" class="tok fo">improving</button><button type="button" class="tok fo">did an improved</button></div><div class="qfn one"><button type="button" class="qsub">Submit</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd">The company <b>improved</b> its website last year.</span></p><ul class="qwhy"><li><span class="rd"><b>did an improvement of → improved</b>: <span lang="th">ได้ทำการปรับปรุง</span> becomes one past verb.</span></li></ul></div></div>
+
+<div class="qb qfix" data-topic="1.3" data-max="2"><div class="qn noref">Item 7 · Topic 1.3 · Find 1 error</div><p class="qline fline"><button type="button" class="blk" data-i="0">This is</button> <button type="button" class="blk" data-i="1" data-e="0">a three-years study</button> <button type="button" class="blk" data-i="2">of</button> <button type="button" class="blk" data-i="3">rural schools</button>.</p><div class="fset" data-e="0" hidden><button type="button" class="tok fo" data-ok="1">a three-year study</button><button type="button" class="tok fo">a three years study</button><button type="button" class="tok fo">a three-year's study</button><button type="button" class="tok fo">three-years studies</button></div><div class="qfn one"><button type="button" class="qsub">Submit</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd">This is <b>a three-year study</b> of rural schools.</span></p><ul class="qwhy"><li><span class="rd"><b>a three-years study → a three-year study</b>: A number + noun used as an adjective stays singular and takes a hyphen.</span></li></ul></div></div>
+<div class="qbar"><button type="button" class="qreset">Try again (all items)</button></div>
+<p class="qscore" aria-live="polite"></p>
+</div>
+
+<nav class="pnav"><span></span><span></span></nav>
+</div></div>
+
+<div class="bar" role="toolbar">
+  <button id="bHide" aria-pressed="true"><span class="lg">Hide answers · tap to reveal</span><span class="sm">Answers</span></button>
+  <button id="bPrint" aria-haspopup="true" aria-expanded="false">Print</button>
+  <button id="bTheme" aria-haspopup="true" aria-expanded="false">Theme</button>
+</div>
+<div id="tmenu" role="menu"><div class="tpick" id="tp"></div><span class="tname"></span></div>
+<div id="pmenu" role="menu">
+  <button role="menuitem" data-red="0">Print without answers<span class="pn">Answers become blank slots to write in</span></button>
+  <button role="menuitem" data-red="1">Print with answers<span class="pn">The whole page with red answers</span></button>
+</div>
+
+<script>
+/* Theme picker shared by the contents page and unit pages. Stores "theme" and "night" in localStorage. */
+(function(){
+  // [key, hue name, day swatch, night swatch]
+  var T=[['eye-green','Green','#466a5b','#a3c2b2'],['eye-blue','Blue','#3f5f80','#a7bdd6'],
+         ['eye-purple','Purple','#65507a','#c3b1d6'],['eye-brown','Brown','#74563a','#d2b896'],
+         ['vsgreen','Green','#008000','#6a9955'],['vsblue','Blue','#0451a5','#569cd6'],
+         ['vspurple','Purple','#af00db','#c586c0'],['vsbrown','Brown','#7b4f2a','#d7b88a']];
+  var DEF='eye-brown';
+  var r=document.documentElement;
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function cur(){return r.getAttribute('data-theme')||DEF}
+  function night(){return r.classList.contains('night')}
+  function fam(k){return k.indexOf('vs')===0?'plain':'eye-friendly'}
+  function paint(){
+    var t=cur(),n=night();
+    document.querySelectorAll('[data-t]').forEach(function(b){b.setAttribute('aria-checked',b.dataset.t===t)});
+    document.querySelectorAll('[data-n]').forEach(function(b){b.setAttribute('aria-checked',(b.dataset.n==='1')===n)});
+    var row=T.filter(function(x){return x[0]===t})[0]||T[3];
+    document.querySelectorAll('.tname').forEach(function(e){e.textContent=row[1]+' '+fam(row[0])+(n?' · night':' · day')});
+  }
+  function build(el){
+    var h='';
+    [['Eye-friendly',0],['Plain',4]].forEach(function(g){
+      h+='<div class="tgrp"><span class="tgl">'+g[0]+'</span>';
+      for(var i=g[1];i<g[1]+4;i++){var x=T[i];
+        h+='<button role="menuitemradio" data-t="'+x[0]+'" title="'+x[1]+' '+fam(x[0])+'"><i class="tdot" style="background:'+x[2]+'"></i></button>';}
+      h+='</div>';});
+    h+='<div class="tgrp tdn"><button role="menuitemradio" data-n="0">Day</button><button role="menuitemradio" data-n="1">Night</button></div>';
+    el.innerHTML=h;
+    el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();
+      if(b.dataset.t){r.setAttribute('data-theme',b.dataset.t);store('theme',b.dataset.t);}
+      if(b.dataset.n){var on=b.dataset.n==='1';r.classList.toggle('night',on);store('night',on?'1':'0');}
+      paint();});
+  }
+  window.themePicker={build:build,paint:paint};
+})();
+
+(function(){
+  var body=document.body;
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+  // sidenotes and EN notes: tap marker to open on narrow screens
+  document.querySelectorAll('.fnref,.glref').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(window.matchMedia('(min-width:1100px)').matches) return;
+      var n=document.getElementById(b.getAttribute('aria-controls'));
+      n.classList.toggle('open'); b.setAttribute('aria-expanded',n.classList.contains('open'));
+    });
+  });
+
+  // slots behind red math so hidden answers keep their place
+  var slotsMade=false;
+  function makeSlots(){
+    if(slotsMade) return; slotsMade=true;
+    document.querySelectorAll('g.rd').forEach(function(g){
+      try{
+        var bb=g.getBBox(); var r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+        var pad=60;
+        r.setAttribute('x',bb.x-pad); r.setAttribute('y',bb.y-pad);
+        r.setAttribute('width',bb.width+2*pad); r.setAttribute('height',bb.height+2*pad);
+        r.setAttribute('rx',60); r.setAttribute('class','slot');
+        var t=g.getAttribute('transform'); if(t) r.setAttribute('transform',t);
+        g.parentNode.insertBefore(r,g);
+        r.addEventListener('click',function(){g.classList.add('shown'); r.classList.add('gone');});
+        g.addEventListener('click',function(){g.classList.add('shown'); r.classList.add('gone');});
+      }catch(e){}
+    });
+  }
+  document.querySelectorAll('.rd:not(g), svg.fig .rdt').forEach(function(el){
+    el.addEventListener('click',function(ev){ if(body.classList.contains('hide')){el.classList.add('shown'); ev.stopPropagation();} });
+  });
+
+  // figures with red parts reveal as a whole
+  document.querySelectorAll('figure.hasred').forEach(function(f){
+    f.addEventListener('click',function(){ if(body.classList.contains('hide')) f.classList.add('shown'); });
+  });
+
+  var bHide=document.getElementById('bHide');
+  function setHide(on){
+    if(on) makeSlots();
+    body.classList.toggle('hide',on); bHide.setAttribute('aria-pressed',on);
+    if(on){ document.querySelectorAll('.shown').forEach(function(e){e.classList.remove('shown')});
+            document.querySelectorAll('rect.slot.gone').forEach(function(e){e.classList.remove('gone')}); }
+  }
+  bHide.addEventListener('click',function(){setHide(!body.classList.contains('hide'))});
+
+  // print: two versions, then restore what the reader had on screen
+  var bPrint=document.getElementById('bPrint'), pmenu=document.getElementById('pmenu');
+  function menu(on){ pmenu.classList.toggle('open',on); bPrint.setAttribute('aria-expanded',on); }
+  bPrint.addEventListener('click',function(e){ e.stopPropagation(); menu(!pmenu.classList.contains('open')); });
+  document.addEventListener('click',function(e){ if(!pmenu.contains(e.target)) menu(false); });
+  var prState=null;
+  function restore(){
+    if(!prState) return;
+    body.classList.toggle('hide',prState.hide); bHide.setAttribute('aria-pressed',prState.hide);
+    prState.shown.forEach(function(e){e.classList.add('shown')});
+    prState=null;
+  }
+  window.addEventListener('afterprint',restore);
+  pmenu.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      menu(false);
+      var red=b.getAttribute('data-red')==='1';
+      prState={hide:body.classList.contains('hide'),
+             shown:Array.prototype.slice.call(document.querySelectorAll('.shown'))};
+      if(red){ body.classList.remove('hide'); }
+      else { prState.shown.forEach(function(e){e.classList.remove('shown')}); makeSlots(); body.classList.add('hide'); }
+      setTimeout(function(){ window.print(); },60);
+    });
+  });
+
+
+  // wide screens: stack margin notes so none overlaps the one above
+  function layout(){
+    var notes=Array.prototype.slice.call(document.querySelectorAll('.sn,.gln'));
+    notes.forEach(function(n){n.style.marginTop=''});
+    if(!window.matchMedia('(min-width:1100px)').matches) return;
+    var last=-1e9;
+    notes.forEach(function(n){
+      var r=n.getBoundingClientRect(); if(!r.height) return;
+      var top=r.top+window.scrollY;
+      if(top<last+10){ n.style.marginTop=(last+10-top)+'px'; top=last+10; }
+      last=top+r.height;
+    });
+  }
+  layout(); window.addEventListener('resize',layout);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
+  window.addEventListener('load',layout);
+
+  // pages with no answers (contents, word lists) keep only the print button
+  if(!document.querySelector('.rd')){ bHide.style.display='none'; }
+  // theme menu
+  var bTheme=document.getElementById('bTheme'), tmenu=document.getElementById('tmenu');
+  themePicker.build(document.getElementById('tp')); themePicker.paint();
+  function tmen(on){ tmenu.classList.toggle('open',on); bTheme.setAttribute('aria-expanded',on); }
+  bTheme.addEventListener('click',function(e){ e.stopPropagation(); menu(false); tmen(!tmenu.classList.contains('open')); });
+  document.addEventListener('click',function(e){ if(!tmenu.contains(e.target)) tmen(false); });
+  // scored check: build the sentence with the keyboard; Submit marks blanks and shows the answer with one note per blank
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var out=q.querySelector('.qscore');
+    var items=Array.prototype.slice.call(q.querySelectorAll('.qb'));
+    function cap(v){ return v.charAt(0).toUpperCase()+v.slice(1); }
+    function total(){
+      var score=0,max=0,done=0,review={},blank=0;
+      items.forEach(function(it){ max+=+it.dataset.max; if(it._res){ done++; score+=it._res.score; blank+=it._res.blank; if(it._res.score<it._res.max) review[it.dataset.topic]=1; } });
+      if(!done){ out.textContent=''; return; }
+      if(done<items.length){ out.innerHTML='<b>'+score+'</b> '+(score===1?'point':'points')+' so far · '+done+' of '+items.length+' items submitted'; return; }
+      var pct=score/max, band=pct>=0.9?'Ready for the next unit.':pct>=0.65?'Good. Review the topics below, then go on.':'Go back to the topics below, then try again.';
+      var topics=Object.keys(review).sort();
+      out.innerHTML='<b>'+score+' / '+max+'</b> '+band+(blank?' ('+blank+' blanks left empty.)':'')+
+        (topics.length?'<br>Review: '+topics.map(function(t){return '<a class="xref" href="#t'+t+'">Topic '+t+'</a>'}).join(', '):'');
+      store('score-'+q.id, score+'/'+max);
+    }
+    items.filter(function(it){return it.classList.contains('qfix')}).forEach(function(it){
+      // type B: tap the block with the error, then choose its fix. A tap on a correct block costs 1 point.
+      var blks=Array.prototype.slice.call(it.querySelectorAll('.blk')), sets=it.querySelectorAll('.fset');
+      var nE=sets.length, st;
+      blks.forEach(function(b){ b.dataset.t=b.innerHTML; });
+      function start(){ st={found:{},fixed:{},handled:0,pen:0,open:-1}; }
+      function finish(){
+        if(it.classList.contains('checked')) return;
+        blks.forEach(function(b){ if(b.dataset.e!==undefined && !(b.dataset.e in st.found)) b.classList.add('missed'); b.disabled=true; });
+        sets.forEach(function(f){ f.hidden=true; });
+        var got=0; for(var e=0;e<nE;e++){ if(st.found[e]) got++; if(st.fixed[e]) got++; }
+        it._res={score:Math.max(0,got-st.pen),max:2*nE,blank:0};
+        it.classList.add('checked'); it.querySelector('.qsub').disabled=true;
+        it.querySelectorAll('.rd').forEach(function(r){r.classList.add('shown')});
+        total();
+      }
+      blks.forEach(function(b){ b.addEventListener('click',function(){
+        if(it.classList.contains('checked')||st.open>=0||b.classList.contains('bad')) return;
+        if(b.dataset.e===undefined){ b.classList.add('bad'); b.disabled=true; st.pen++; return; }
+        var e=+b.dataset.e; if(e in st.found) return;
+        st.found[e]=1; st.open=e; b.classList.add('open'); sets[e].hidden=false;
+      }); });
+      it.querySelectorAll('.fo').forEach(function(o){ o.addEventListener('click',function(){
+        var e=+o.parentNode.dataset.e, b=it.querySelector('.blk[data-e="'+e+'"]'), ok=!!o.dataset.ok;
+        st.fixed[e]=ok?1:0; st.open=-1; st.handled++; sets[e].hidden=true;
+        b.classList.remove('open'); b.disabled=true;
+        if(ok){ b.classList.add('fixed'); b.innerHTML=o.innerHTML; } else { b.classList.add('nofix'); b.innerHTML='<s>'+o.innerHTML+'</s>'; }
+        if(st.handled===nE) finish();
+      }); });
+      it.querySelector('.qsub').addEventListener('click',finish);
+      it._reset=function(){ start(); it._res=null; it.classList.remove('checked'); it.querySelector('.qsub').disabled=false;
+        blks.forEach(function(b){ b.innerHTML=b.dataset.t; b.disabled=false; b.className='blk'; });
+        sets.forEach(function(f){ f.hidden=true; });
+        it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); };
+      start();
+    });
+    items.filter(function(it){return !it.classList.contains('qfix')}).forEach(function(it){
+      var slots=Array.prototype.slice.call(it.querySelectorAll('.slot'));
+      var keys=it.querySelector('.qkeys'), bCap=it.querySelector('.qcap');
+      var fill, hist, shift=false;
+      function empty(){ fill=slots.map(function(){return {aux:[],w:null}}); hist=[]; }
+      function text(f){ return f.aux.concat(f.w===null?[]:[f.w]).join(' '); }
+      function cur(){ for(var k=0;k<fill.length;k++) if(fill[k].w===null) return k; return -1; }
+      function setShift(on){ shift=on; keys.classList.toggle('shift',on); bCap.setAttribute('aria-pressed',on); }
+      function done(){ return it.classList.contains('checked'); }
+      function render(){
+        var next=cur(), d=done();
+        slots.forEach(function(s,i){ var f=fill[i]; s.textContent=text(f); s.classList.toggle('filled',f.w!==null);
+          s.classList.toggle('pending',f.w===null&&f.aux.length>0); s.classList.toggle('cur',i===next&&!d); });
+        it.querySelectorAll('.tok,.qfn button').forEach(function(b){ b.disabled=d; });
+      }
+      empty();
+      it.querySelectorAll('.tok:not(.pad)').forEach(function(t){ t.addEventListener('click',function(){
+        if(done()) return;
+        var k=cur(); if(k<0) return;
+        var v=shift?cap(t.dataset.v):t.dataset.v;
+        if(t.classList.contains('aux')) fill[k].aux.push(v); else fill[k].w=v;
+        hist.push(k); setShift(false); render(); }); });
+      slots.forEach(function(s,i){ s.addEventListener('click',function(){ if(done()) return;
+        fill[i]={aux:[],w:null}; hist=hist.filter(function(k){return k!==i}); render(); }); });
+      bCap.addEventListener('click',function(){ setShift(!shift); });
+      it.querySelector('.qundo').addEventListener('click',function(){
+        var k=hist.pop(); if(k!==undefined){ if(fill[k].w!==null) fill[k].w=null; else fill[k].aux.pop(); }
+        setShift(false); render(); });
+      it.querySelector('.qclear').addEventListener('click',function(){ empty(); setShift(false); render(); });
+      it.querySelector('.qsub').addEventListener('click',function(){
+        if(done()) return;
+        var got=fill.map(function(f){return f.w===null?null:text(f)}), alts=JSON.parse(it.dataset.ans), best=alts[0], bestN=-1;
+        alts.forEach(function(a){ var n=a.filter(function(w,i){return got[i]===w}).length; if(n>bestN){bestN=n;best=a;} });
+        var res={score:0,max:best.length,blank:0};
+        best.forEach(function(w,i){ var ok=got[i]===w; if(ok) res.score++; else if(got[i]===null) res.blank++;
+          slots[i].classList.toggle('ok',ok); slots[i].classList.toggle('no',!ok); });
+        it._res=res; it.classList.add('checked'); setShift(false);
+        it.querySelectorAll('.rd').forEach(function(r){r.classList.add('shown')});
+        render(); total();
+      });
+      it._reset=function(){ it._res=null; it.classList.remove('checked'); empty(); setShift(false);
+        slots.forEach(function(s){s.classList.remove('ok','no')});
+        it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); render(); };
+      render();
+    });
+    q.querySelector('.qreset').addEventListener('click',function(){ items.forEach(function(it){it._reset()}); total(); });
+  });
+  // answers start hidden
+  setHide(true);
+})();
+</script>
+</body>
+</html>
