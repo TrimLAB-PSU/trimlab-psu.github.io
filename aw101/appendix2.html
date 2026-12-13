@@ -97,6 +97,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.45;marg
 .proof .pt{font-family:var(--sans);font-size:13px;font-weight:600;font-style:italic;color:var(--muted);margin-bottom:4px}
 .qed{float:right;font-size:15px;color:var(--ink);margin-left:8px}
 .pause{background:var(--box);padding:12px 16px;border-radius:6px}
+h3.subpart{font-family:var(--sans);font-size:15.5px;font-weight:600;letter-spacing:.02em;color:var(--accent);margin:30px 0 10px;padding-top:12px;border-top:1px solid var(--rule)}
 .lesson{font-weight:600;color:var(--accent);padding:2px 0 2px 16px;border-left:3px solid var(--accent)}
 .activity,.example,.conj{border:1px solid var(--rule);border-radius:6px;padding:14px 18px 6px;margin:24px 0}
 .conj{border-style:dashed;border-color:var(--muted)}
@@ -353,6 +354,7 @@ body.xpage #bHide,body.xpage #bPrint,body.xpage #pmenu{display:none!important}
   .pform{display:block;margin:4px 0 6px}
   .qb .qline,.qb .qkeys,.qb .pkb,.qb .pset,.qb .qfn{display:none!important}
   .qb{break-inside:avoid;page-break-inside:avoid}
+  .qb.qbrk{break-inside:auto;page-break-inside:auto}.qbrk>.pform,.qbrk>.qtask,.qbrk .qstep,.qbrk>.qfb,.qbrk .qfb{break-inside:avoid;page-break-inside:avoid}.qbrk>.qtask,.qbrk>.pform{break-after:avoid}
   .qb .qn .qtop{display:none}
   body.hide .qb .qwhy{display:none}
   .pform .pline{font-size:10.5pt;line-height:2.1;margin:2px 0 4px}
@@ -366,7 +368,7 @@ body.xpage #bHide,body.xpage #bPrint,body.xpage #pmenu{display:none!important}
   body.xpage::before{content:"Milestones cannot be printed.";display:block;font:12pt sans-serif;margin:30mm 0}
 }
 .tgt{font-weight:700;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
-.refs{font-size:14.5px;line-height:1.55}.refs li{margin:.35em 0;padding-left:1.6em;text-indent:-1.6em;list-style:none}.refs{padding:0}
+.refs{font-size:14.5px;line-height:1.55}.refs li{margin:.35em 0;padding-left:1.6em;text-indent:-1.6em;list-style:none;overflow-wrap:anywhere}.refs{padding:0}
 .exwhy{display:block;margin:3px 0 2px;padding-left:10px;border-left:2px solid var(--rule);font-size:.94em;color:var(--muted)}
 .exam[data-view="front"] .xrun{display:none}
 .exam:not([data-view="front"]) .xfront{display:none}
@@ -435,6 +437,7 @@ b.grade{font-family:var(--sans);color:var(--accent)}
 .fbtns{display:flex;justify-content:center;gap:10px;margin:4px 0 8px}
 .fbtns button{font:600 15px var(--sans);min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
 .fbtns .fgot,.fbtns .fflip,.fbtns .fagain{background:var(--accent);color:var(--paper)}
+.srcnote{font:13.5px/1.5 var(--sans);color:var(--muted)}
 .fapp{margin:6px 0 0;justify-content:center}.fapl{font:13px var(--sans);color:var(--muted)}
 @media print{.flash{display:none!important}}
 .qretry{display:block;margin:8px 0 0 auto;font:600 13.5px var(--sans);min-height:40px;padding:0 18px;border-radius:20px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
@@ -462,7 +465,16 @@ a.btnlink:hover{filter:brightness(1.08)}a.btnlink.sec:hover{background:var(--hov
 .qfb{margin:10px 0 2px;padding:10px 12px;border-left:3px solid var(--red);background:rgba(250,79,40,.05);border-radius:0 6px 6px 0}
 .qfa{margin:0 0 4px}.qfa .al{font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .qwhy{margin:0;padding-left:1.2em;font-size:15px;line-height:1.55}.qwhy li{margin:.2em 0}.qwhy .rd{font-weight:400}.qwhy .rd b{font-weight:700}
-@media screen{.qb:not(.checked) .qfb{display:none}}
+@media screen{.qb:not(.checked)>.qfb{display:none}.qbrk:not(.vchk) .bsteps{display:none}}
+.bv.on{background:var(--rule);font-weight:600}
+.qb .bv.ok{color:var(--accent);font-weight:600}.qb .bv.ok::after{content:" ✓";font:13px var(--sans)}
+.qb .bv.no{color:var(--muted);text-decoration:line-through;border-bottom-color:var(--red)}
+.qb .bv.missed{border-bottom:2px dashed var(--red);font-weight:600}
+.bfn{align-items:center}.bcount{font:13px var(--sans);color:var(--muted);margin-right:auto}
+.bsteps{margin-top:8px}.bsteps>.qtask{margin-top:10px}
+.qstep{border-top:1px dashed var(--rule);padding-top:8px;margin-top:8px}
+.qsl{font:600 13.5px var(--sans);color:var(--accent);margin:4px 0 0}
+.qbrk.checked>.qfn,.qbrk.vchk>.bfn{display:none}
 .qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
 .qbar button{font:600 15px var(--sans);min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--accent);
   background:var(--accent);color:var(--paper);cursor:pointer}
@@ -606,7 +618,13 @@ html.night .k{color:var(--paper)}
 </aside>
 
 <div class="stephd" id="a"><div class="lab">List A · for Topic 2.1</div><h2>Three levels: too plain, right level, too heavy</h2></div>
-<p>Aim for the middle column. The right column shows heavy chains of words that careful writers do not use. A dash (—) means there is no common form at that level. Long forms that are correct English, such as <i>utilize</i> or <i>at this point in time</i>, are not here: they are in List H, with their preferred alternatives.</p>
+<p>Aim for the middle column.</p>
+<ul>
+<li>The right column shows heavy chains of words that careful writers do not use.</li>
+<li>A dash (—) means there is no common form at that level.</li>
+</ul>
+<p>Long forms that are correct English, such as <i>utilize</i> or <i>at this point in time</i>, are not here: they are in List H, with their preferred alternatives.</p>
+<p>The flashcards in <a class="xref" href="unit2.html#t2.1">Topic 2.1</a> practice this list in full sentences.</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Thai</th><th>Too plain</th><th>Right level</th><th>Too heavy (wordy)</th></tr></thead>
 <tbody>
@@ -631,10 +649,26 @@ html.night .k{color:var(--paper)}
 <tr><td lang="th">เพราะ</td><td>—</td><td>because</td><td>—</td></tr>
 <tr><td lang="th">ตอนนี้</td><td>—</td><td>now, currently</td><td>—</td></tr>
 </tbody></table></div>
-<p><b>Too plain:</b> words of speech (<i>get, thing, big, good, bad, a lot of</i>); empty boosters (<i>really, so, very very</i>); contractions (<i>don't, it's</i>); <i>you</i> for the reader; chatty questions to the reader. <b>Too heavy:</b> a chain of nouns where one word says the same; polite frames from Thai letters (<i>humbly, kindly</i>); stacked boosters. Sources: Swales and Feak (2012); Strunk (1918); Digital.gov (n.d.).</p>
+<ul>
+<li><b>Too plain:</b>
+<ul>
+<li>words of speech: <i>get, thing, big, good, bad, a lot of</i>;</li>
+<li>empty boosters: <i>really, so, very very</i>;</li>
+<li>contractions: <i>don't, it's</i>;</li>
+<li><i>you</i> for the reader, and chatty questions to the reader.</li>
+</ul></li>
+<li><b>Too heavy:</b>
+<ul>
+<li>a chain of nouns where one word says the same;</li>
+<li>polite frames from Thai letters: <i>humbly, kindly</i>;</li>
+<li>stacked boosters.</li>
+</ul></li>
+</ul>
+<p class="srcnote">Sources: Swales and Feak (2012); Strunk (1918); Digital.gov (n.d.).</p>
 
 <div class="stephd" id="b"><div class="lab">List B · for Topic 2.2</div><h2>Negative words and neutral words</h2></div>
-<p>These pairs have the same dictionary meaning. The neutral word is fair to the people or things described. Sources: APA Style bias-free language guidelines; Oxford and Longman learner dictionaries; Kyle and Puhl (2014); NPR (2021).</p>
+<p>These pairs have the same dictionary meaning. The neutral word is fair to the people or things described.</p>
+<p class="srcnote">Sources: APA Style bias-free language guidelines; Oxford and Longman learner dictionaries; Kyle and Puhl (2014); NPR (2021).</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Feels negative</th><th>Neutral</th></tr></thead>
 <tbody>
@@ -654,6 +688,7 @@ html.night .k{color:var(--paper)}
 
 <div class="stephd" id="c"><div class="lab">List C · for Topic 2.3</div><h2>Synonym groups</h2></div>
 <p>A synonym can replace a repeated general word only if it means the same in your sentence; repeating the word is never an error. Check the difference in the last column.</p>
+<p>The flashcards in <a class="xref" href="unit2.html#t2.3">Topic 2.3</a> practice this list in full sentences.</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Word</th><th>Synonyms</th><th>Be careful</th></tr></thead>
 <tbody>
@@ -674,7 +709,9 @@ html.night .k{color:var(--paper)}
 </tbody></table></div>
 
 <div class="stephd" id="d"><div class="lab">List D · for Topic 2.4</div><h2>Verb + noun collocations</h2></div>
-<p>These nouns take a fixed verb. Learn them as pairs. Sources: Academic Collocation List (Ackermann &amp; Chen, 2013); Oxford Learner's Dictionaries collocation boxes.</p>
+<p>These nouns take a fixed verb. Learn them as pairs.</p>
+<p class="srcnote">Sources: Academic Collocation List (Ackermann &amp; Chen, 2013); Oxford Learner's Dictionaries collocation boxes.</p>
+<p>The flashcards in <a class="xref" href="unit2.html#t2.4">Topic 2.4</a> practice this list in full sentences.</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Noun</th><th>Verb</th><th>Not</th></tr></thead>
 <tbody>
@@ -697,7 +734,7 @@ html.night .k{color:var(--paper)}
 </tbody></table></div>
 
 <div class="stephd" id="e"><div class="lab">List E · for Topic 2.4</div><h2>Words and their prepositions</h2></div>
-<p>A dash (—) means no preposition: the object comes straight after the verb.</p>
+<p>A dash (—) means no preposition: the object comes straight after the verb. The flashcards in <a class="xref" href="unit2.html#t2.4">Topic 2.4</a> practice this list in full sentences.</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Word</th><th>Preposition</th></tr></thead>
 <tbody>
@@ -728,7 +765,7 @@ html.night .k{color:var(--paper)}
 </tbody></table></div>
 
 <div class="stephd" id="f"><div class="lab">List F · for Topic 2.1</div><h2>Formal Thai phrases in natural English</h2></div>
-<p>Word-by-word translations of very formal Thai sound too heavy or unclear in English.</p>
+<p>Word-by-word translations of very formal Thai sound too heavy or unclear in English. The flashcards in <a class="xref" href="unit2.html#t2.1">Topic 2.1</a> practice this list in full sentences.</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Thai</th><th>Word by word</th><th>Natural English</th></tr></thead>
 <tbody>
@@ -747,7 +784,9 @@ html.night .k{color:var(--paper)}
 </tbody></table></div>
 
 <div class="stephd" id="g"><div class="lab">List G · for Topic 2.5</div><h2>One Thai word, several English words</h2></div>
-<p>Each English word is used only in its own case. The case in brackets tells you which word to use. Sources: Oxford Learner's Dictionaries usage notes; Longman Dictionary of Contemporary English.</p>
+<p>Each English word is used only in its own case. The case in brackets tells you which word to use.</p>
+<p class="srcnote">Sources: Oxford Learner's Dictionaries usage notes; Longman Dictionary of Contemporary English.</p>
+<p>The flashcards in <a class="xref" href="unit2.html#t2.5">Topic 2.5</a> practice this list in full sentences.</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Thai (case)</th><th>English</th><th>Example</th></tr></thead>
 <tbody>
@@ -794,7 +833,8 @@ html.night .k{color:var(--paper)}
 </tbody></table></div>
 
 <div class="stephd" id="h"><div class="lab">List H · for Topic 2.1</div><h2>Preferred alternatives: correct, but long or formal</h2></div>
-<p>The left column is correct English, not an error. The right column is its preferred alternative: shorter, and equally exact. Sources: Strunk (1918); APA <i>Publication Manual</i> (2020, Section 4.5); Digital.gov (n.d.); National Archives, <i>Words from the Federal Register</i>; Federal Plain Language Guidelines (2011); Oxford Learner's Dictionaries (labels "formal", and "formal or law" for <i>aforementioned</i>).</p>
+<p>The left column is correct English, not an error. The right column is its preferred alternative: shorter, and equally exact.</p>
+<p class="srcnote">Sources: Strunk (1918); APA <i>Publication Manual</i> (2020, Section 4.5); Digital.gov (n.d.); National Archives, <i>Words from the Federal Register</i>; Federal Plain Language Guidelines (2011); Oxford Learner's Dictionaries (labels "formal", and "formal or law" for <i>aforementioned</i>).</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Correct, but long or formal</th><th>Preferred alternative</th></tr></thead>
 <tbody>
@@ -824,7 +864,8 @@ html.night .k{color:var(--paper)}
 </tbody></table></div>
 
 <div class="stephd" id="i"><div class="lab">List I · for Topic 2.2</div><h2>Preferred terms for people</h2></div>
-<p>The left column is correct and common, but APA Style recommends the term on the right because it is fairer or includes everyone. Sources: APA Style bias-free language guidelines (Age, Gender, Disability); GOV.UK, inclusive language on disability (for <i>suffers from</i>). Keep <i>chairman</i> when it is an official title.</p>
+<p>The left column is correct and common, but APA Style recommends the term on the right because it is fairer or includes everyone. Keep <i>chairman</i> when it is an official title.</p>
+<p class="srcnote">Sources: APA Style bias-free language guidelines (Age, Gender, Disability); GOV.UK, inclusive language on disability (for <i>suffers from</i>).</p>
 <div class="tw"><table class="grid wrap">
 <thead><tr><th>Correct, but not preferred</th><th>Preferred term</th></tr></thead>
 <tbody>
@@ -840,7 +881,7 @@ html.night .k{color:var(--paper)}
 <tr><td>wheelchair-bound</td><td>uses a wheelchair, wheelchair user</td></tr>
 </tbody></table></div>
 
-<nav class="pnav"><a href="unit2-exam.html">← Milestone 2</a><a href="certificate.html">Certificate →</a></nav>
+<nav class="pnav"><a href="unit2-exam.html">← Milestone 2</a><a href="unit3.html">Unit 3 →</a></nav>
 </div></div>
 
 <div class="bar" role="toolbar">
@@ -1084,12 +1125,12 @@ html.night .k{color:var(--paper)}
   });
   document.querySelectorAll('.quiz').forEach(function(q){
     var out=q.querySelector('.qscore');
-    var items=Array.prototype.slice.call(q.querySelectorAll('.qb'));
+    var items=Array.prototype.slice.call(q.querySelectorAll('.qb:not(.qstep)'));
     function cap(v){ return v.charAt(0).toUpperCase()+v.slice(1); }
     // three modes: .qc = quick check (unscored, retry each item); .exam = draws items and records attempts; else scored task
     var mode=q.classList.contains('qc')?'qc':q.classList.contains('exam')?'exam':'task';
     var tpage=q.dataset.topics||'', akey='attempts-'+q.id, hist=q.querySelector('.qhist');
-    function live(){ return Array.prototype.slice.call(q.querySelectorAll('.qb')).filter(function(it){return !it.hidden}); }
+    function live(){ return Array.prototype.slice.call(q.querySelectorAll('.qb:not(.qstep)')).filter(function(it){return !it.hidden}); }
     function renum(){ live().forEach(function(it,i){ var t=it.querySelector('.qn').firstChild; if(t&&t.nodeType===3) t.nodeValue=t.nodeValue.replace(/^Item \d+/,'Item '+(i+1)); }); }
     function attempts(){ try{ return JSON.parse(load(akey))||[]; }catch(e){ return []; } }
     function bandOf(p){ return gradeOf(p); }
@@ -1244,7 +1285,7 @@ html.night .k{color:var(--paper)}
         it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); render(); };
       render();
     });
-    items.filter(function(it){return !it.classList.contains('qfix')&&!it.classList.contains('qpara')&&!it.classList.contains('qpref')}).forEach(function(it){
+    function wireA(it,after){
       var slots=Array.prototype.slice.call(it.querySelectorAll('.slot'));
       var keys=it.querySelector('.qkeys'), bCap=it.querySelector('.qcap');
       var fill, hist, shift=false;
@@ -1282,7 +1323,7 @@ html.night .k{color:var(--paper)}
           slots[i].classList.toggle('ok',ok); slots[i].classList.toggle('no',!ok); });
         it._res=res; it.classList.add('checked'); setShift(false);
         it.querySelectorAll('.rd').forEach(function(r){r.classList.add('shown')});
-        render(); done1(it);
+        render(); after(it);
       }
       it.querySelector('.qsub').addEventListener('click',submit);
       it._state=function(){ return fill.map(function(f){ return {aux:f.aux.slice(),w:f.w}; }); };
@@ -1291,6 +1332,36 @@ html.night .k{color:var(--paper)}
         slots.forEach(function(s){s.classList.remove('ok','no')});
         it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); render(); };
       render();
+    }
+    items.filter(function(it){return !it.classList.contains('qfix')&&!it.classList.contains('qpara')&&!it.classList.contains('qpref')&&!it.classList.contains('qbrk')}).forEach(function(it){ wireA(it,done1); });
+    items.filter(function(it){return it.classList.contains('qbrk')}).forEach(function(it){
+      // break down the ideas: choose the n words that carry the ideas (1 point each), then build each idea (its blanks)
+      var n=+it.dataset.n, bvs=Array.prototype.slice.call(it.querySelectorAll('.bv')), steps=Array.prototype.slice.call(it.querySelectorAll('.qstep'));
+      var cnt=it.querySelector('.bcount'), bchk=it.querySelector('.bchk'), sel=[], selScore=0;
+      function count(){ cnt.textContent=sel.length+' of '+n+' chosen'; bchk.disabled=sel.length!==n; }
+      function finish(){ if(it.classList.contains('checked')) return;
+        var res={score:selScore,max:n,blank:0};
+        steps.forEach(function(st){ var r=st._res||{score:0,max:+st.dataset.max,blank:+st.dataset.max}; res.score+=r.score; res.max+=r.max; res.blank+=r.blank; });
+        it._res=res; it.classList.add('checked');
+        Array.prototype.forEach.call(it.querySelectorAll(':scope>.qfb .rd'),function(r){r.classList.add('shown')}); done1(it); }
+      function check(){ if(it.classList.contains('vchk')) return;
+        selScore=0; bvs.forEach(function(b,i){ var on=sel.indexOf(i)>=0, ok=!!b.dataset.ok; b.disabled=true;
+          if(on&&ok){ b.classList.add('ok'); selScore++; } else if(on) b.classList.add('no'); else if(ok) b.classList.add('missed'); });
+        it.classList.add('vchk'); }
+      bvs.forEach(function(b,i){ b.addEventListener('click',function(){ if(it.classList.contains('vchk')) return;
+        var k=sel.indexOf(i); if(k>=0){ sel.splice(k,1); b.classList.remove('on'); } else if(sel.length<n){ sel.push(i); b.classList.add('on'); }
+        count(); }); });
+      it.querySelector('.bclr').addEventListener('click',function(){ sel=[]; bvs.forEach(function(b){ b.classList.remove('on'); }); count(); });
+      bchk.addEventListener('click',check);
+      steps.forEach(function(st){ wireA(st,function(){ if(steps.every(function(x){ return x._res; })) finish(); }); });
+      it._reset=function(){ sel=[]; selScore=0; it._res=null; it.classList.remove('checked','vchk');
+        bvs.forEach(function(b){ b.disabled=false; b.className='blk bv'; });
+        steps.forEach(function(st){ st._reset(); }); count();
+        Array.prototype.forEach.call(it.querySelectorAll(':scope>.qfb .rd'),function(r){r.classList.remove('shown')}); };
+      it._state=function(){ return {s:sel.slice(),k:steps.map(function(st){ return st._res?st._state():null; })}; };
+      it._restore=function(x){ x=x&&!Array.isArray(x)?x:{}; sel=(x.s||[]).slice(); sel.forEach(function(i){ if(bvs[i]) bvs[i].classList.add('on'); });
+        check(); steps.forEach(function(st,i){ st._restore((x.k||[])[i]||[]); }); finish(); };
+      count();
     });
     if(mode==='qc') items.forEach(function(it){
       var b=document.createElement('button'); b.type='button'; b.className='qretry'; b.textContent='Try again'; b.hidden=true;
@@ -1307,7 +1378,7 @@ html.night .k{color:var(--paper)}
       var show=function(list){
         items.forEach(function(it){ it._reset(); it.classList.remove('unans'); it.hidden=list.indexOf(it)<0; });
         list.forEach(function(it){ it.parentNode.appendChild(it); });
-        tasks.forEach(function(t){ var k=0; Array.prototype.forEach.call(t.querySelectorAll('.qb'),function(it){ if(!it.hidden) it.querySelector('.qn').textContent='Item '+(++k); }); });
+        tasks.forEach(function(t){ var k=0; Array.prototype.forEach.call(t.querySelectorAll('.qb:not(.qstep)'),function(it){ if(!it.hidden) it.querySelector('.qn').textContent='Item '+(++k); }); });
       };
       // draw data-per-skill questions for every skill (topic), split evenly across the tasks
       var perSkill=+q.dataset.perSkill||4;
@@ -1316,17 +1387,20 @@ html.night .k{color:var(--paper)}
       var draw=function(usedIds){ var pick=[], topics={}, credit={};
         var fresh=function(list){ var u=list.filter(function(it){ return !usedIds[it.dataset.id]; }), o=list.filter(function(it){ return usedIds[it.dataset.id]; });
           return shuffle(u).concat(shuffle(o)); };
-        var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara')&&!t.querySelector('.qpref'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
+        var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara')&&!t.querySelector('.qpref')&&!t.querySelector('.qbrk'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
+        var bTask=tasks.filter(function(t){ return t.querySelector('.qbrk'); })[0], nBrks=+q.dataset.brks||0;
         var pTask=tasks.filter(function(t){ return t.querySelector('.qpref'); })[0], nPrefs=+q.dataset.prefs||2;
         items.forEach(function(it){ topics[it.dataset.topic]=1; });
         Object.keys(topics).forEach(function(tp){ credit[tp]=perSkill; });
         if(cTask&&nParas) fresh(Array.prototype.slice.call(cTask.querySelectorAll('.qpara'))).slice(0,nParas).forEach(function(it){
           pick.push(it); credit[it.dataset.topic]-=(+it.dataset.weight||2); });
+        if(bTask&&nBrks) fresh(Array.prototype.slice.call(bTask.querySelectorAll('.qbrk'))).slice(0,nBrks).forEach(function(it){
+          pick.push(it); credit[it.dataset.topic]-=(+it.dataset.weight||3); });
         if(pTask) Object.keys(topics).forEach(function(tp){
           fresh(Array.prototype.filter.call(pTask.querySelectorAll('.qpref'),function(it){ return it.dataset.topic===tp; })).slice(0,nPrefs).forEach(function(it){
             pick.push(it); credit[tp]-=(+it.dataset.weight||1); }); });
         Object.keys(topics).forEach(function(tp){
-          var pools=abTasks.map(function(t){ return fresh(Array.prototype.filter.call(t.querySelectorAll('.qb'),function(it){ return it.dataset.topic===tp; })); });
+          var pools=abTasks.map(function(t){ return fresh(Array.prototype.filter.call(t.querySelectorAll('.qb:not(.qstep)'),function(it){ return it.dataset.topic===tp; })); });
           var got=0, k=0, guard=0;
           while(got<credit[tp] && guard<200){ var pl=pools[k%pools.length]; if(pl.length){ pick.push(pl.shift()); got++; } k++; guard++; if(pools.every(function(x){return !x.length})) break; }
         });

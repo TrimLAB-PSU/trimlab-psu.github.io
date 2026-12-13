@@ -97,6 +97,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.45;marg
 .proof .pt{font-family:var(--sans);font-size:13px;font-weight:600;font-style:italic;color:var(--muted);margin-bottom:4px}
 .qed{float:right;font-size:15px;color:var(--ink);margin-left:8px}
 .pause{background:var(--box);padding:12px 16px;border-radius:6px}
+h3.subpart{font-family:var(--sans);font-size:15.5px;font-weight:600;letter-spacing:.02em;color:var(--accent);margin:30px 0 10px;padding-top:12px;border-top:1px solid var(--rule)}
 .lesson{font-weight:600;color:var(--accent);padding:2px 0 2px 16px;border-left:3px solid var(--accent)}
 .activity,.example,.conj{border:1px solid var(--rule);border-radius:6px;padding:14px 18px 6px;margin:24px 0}
 .conj{border-style:dashed;border-color:var(--muted)}
@@ -353,6 +354,7 @@ body.xpage #bHide,body.xpage #bPrint,body.xpage #pmenu{display:none!important}
   .pform{display:block;margin:4px 0 6px}
   .qb .qline,.qb .qkeys,.qb .pkb,.qb .pset,.qb .qfn{display:none!important}
   .qb{break-inside:avoid;page-break-inside:avoid}
+  .qb.qbrk{break-inside:auto;page-break-inside:auto}.qbrk>.pform,.qbrk>.qtask,.qbrk .qstep,.qbrk>.qfb,.qbrk .qfb{break-inside:avoid;page-break-inside:avoid}.qbrk>.qtask,.qbrk>.pform{break-after:avoid}
   .qb .qn .qtop{display:none}
   body.hide .qb .qwhy{display:none}
   .pform .pline{font-size:10.5pt;line-height:2.1;margin:2px 0 4px}
@@ -366,7 +368,7 @@ body.xpage #bHide,body.xpage #bPrint,body.xpage #pmenu{display:none!important}
   body.xpage::before{content:"Milestones cannot be printed.";display:block;font:12pt sans-serif;margin:30mm 0}
 }
 .tgt{font-weight:700;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
-.refs{font-size:14.5px;line-height:1.55}.refs li{margin:.35em 0;padding-left:1.6em;text-indent:-1.6em;list-style:none}.refs{padding:0}
+.refs{font-size:14.5px;line-height:1.55}.refs li{margin:.35em 0;padding-left:1.6em;text-indent:-1.6em;list-style:none;overflow-wrap:anywhere}.refs{padding:0}
 .exwhy{display:block;margin:3px 0 2px;padding-left:10px;border-left:2px solid var(--rule);font-size:.94em;color:var(--muted)}
 .exam[data-view="front"] .xrun{display:none}
 .exam:not([data-view="front"]) .xfront{display:none}
@@ -435,6 +437,7 @@ b.grade{font-family:var(--sans);color:var(--accent)}
 .fbtns{display:flex;justify-content:center;gap:10px;margin:4px 0 8px}
 .fbtns button{font:600 15px var(--sans);min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
 .fbtns .fgot,.fbtns .fflip,.fbtns .fagain{background:var(--accent);color:var(--paper)}
+.srcnote{font:13.5px/1.5 var(--sans);color:var(--muted)}
 .fapp{margin:6px 0 0;justify-content:center}.fapl{font:13px var(--sans);color:var(--muted)}
 @media print{.flash{display:none!important}}
 .qretry{display:block;margin:8px 0 0 auto;font:600 13.5px var(--sans);min-height:40px;padding:0 18px;border-radius:20px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
@@ -462,7 +465,16 @@ a.btnlink:hover{filter:brightness(1.08)}a.btnlink.sec:hover{background:var(--hov
 .qfb{margin:10px 0 2px;padding:10px 12px;border-left:3px solid var(--red);background:rgba(250,79,40,.05);border-radius:0 6px 6px 0}
 .qfa{margin:0 0 4px}.qfa .al{font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .qwhy{margin:0;padding-left:1.2em;font-size:15px;line-height:1.55}.qwhy li{margin:.2em 0}.qwhy .rd{font-weight:400}.qwhy .rd b{font-weight:700}
-@media screen{.qb:not(.checked) .qfb{display:none}}
+@media screen{.qb:not(.checked)>.qfb{display:none}.qbrk:not(.vchk) .bsteps{display:none}}
+.bv.on{background:var(--rule);font-weight:600}
+.qb .bv.ok{color:var(--accent);font-weight:600}.qb .bv.ok::after{content:" ✓";font:13px var(--sans)}
+.qb .bv.no{color:var(--muted);text-decoration:line-through;border-bottom-color:var(--red)}
+.qb .bv.missed{border-bottom:2px dashed var(--red);font-weight:600}
+.bfn{align-items:center}.bcount{font:13px var(--sans);color:var(--muted);margin-right:auto}
+.bsteps{margin-top:8px}.bsteps>.qtask{margin-top:10px}
+.qstep{border-top:1px dashed var(--rule);padding-top:8px;margin-top:8px}
+.qsl{font:600 13.5px var(--sans);color:var(--accent);margin:4px 0 0}
+.qbrk.checked>.qfn,.qbrk.vchk>.bfn{display:none}
 .qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
 .qbar button{font:600 15px var(--sans);min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--accent);
   background:var(--accent);color:var(--paper);cursor:pointer}
@@ -600,7 +612,14 @@ html.night .k{color:var(--paper)}
 <aside class="before">
   <div class="howto">
     <h4>How the exam works</h4>
-    <p>Every attempt is worth 20 questions: 4 for each of the five skills of <a class="xref" href="unit2.html">Unit 2</a>, in four tasks. The paragraph in Task 3 counts as two questions, and two items in Task 4 count as one. They are drawn at random from a large pool, so each attempt is different. Choose your name below to see your attempts. You have 4 attempts, and no question appears twice among them; your grade is your best attempt. An attempt counts as soon as you start it and is saved as you go. When all 4 are used, you can regrade with a new round.</p>
+    <ul>
+    <li>Every attempt is worth 20 questions: 4 for each of the five skills of <a class="xref" href="unit2.html">Unit 2</a>, in four tasks. The paragraph in Task 3 counts as two questions, and two items in Task 4 count as one.</li>
+    <li>Questions are drawn at random from a large pool, so each attempt is different.</li>
+    <li>You have 4 attempts, and no question appears twice among them. Your grade is your best attempt.</li>
+    <li>An attempt counts as soon as you start it and is saved as you go.</li>
+    <li>When all 4 are used, you can regrade with a new round.</li>
+    </ul>
+    <p>Choose your name below to see your attempts.</p>
     <div class="btnrow"><a class="btnlink sec" href="unit2.html">← Back to Unit 2</a></div>
   </div>
 </aside>
@@ -639,7 +658,14 @@ html.night .k{color:var(--paper)}
 
 <div class="xtask" id="task1">
 <h2>Task 1: Error identification</h2>
-<p>Each sentence has one problem: a word that is not academic, not neutral, a word-by-word Thai phrase, or a grammar or collocation error. The item tells you which. Tap the underlined block with the problem, then choose the better alternative from four choices. Words that are not underlined are correct.</p>
+<p>Each sentence has one problem. The item tells you which kind:</p>
+<ul>
+<li>a word that is not academic;</li>
+<li>a word that is not neutral;</li>
+<li>a word-by-word Thai phrase;</li>
+<li>a grammar or collocation error.</li>
+</ul>
+<p>Tap the underlined block with the problem, then choose the better alternative from four choices. Words that are not underlined are correct.</p>
 <ul>
 <li>Each error is 2 points: 1 for finding it and 1 for fixing it.</li>
 <li>Tapping a correct block turns its underline red and costs 1 point. An item never goes below 0.</li>
@@ -868,9 +894,15 @@ html.night .k{color:var(--paper)}
 
 <div class="xtask" id="task3">
 <h2>Task 3: Writing simulator</h2>
-<p>Complete the paragraph. Tap a gap, or start from gap (1), and choose its words from the keys below the paragraph; the next gap is chosen for you. The key <b>–</b> means no word goes in that gap.</p>
+<p>Complete the paragraph. Tap a gap, or start from gap (1), and choose its words from the keys below the paragraph. The next gap is chosen for you. The key <b>–</b> means no word goes in that gap.</p>
 <ul>
-<li>Keys work as in Task 2: prefix keys (ending in <i>-</i>) add a small word in front, <b>Capitalize</b> starts the next key with a capital, <b>Undo</b> removes the last key, and <b>Clear</b> empties the gap you are on.</li>
+<li>Keys work as in Task 2:
+<ul>
+<li>prefix keys (ending in <i>-</i>) add a small word in front;</li>
+<li><b>Capitalize</b> starts the next key with a capital;</li>
+<li><b>Undo</b> removes the last key;</li>
+<li><b>Clear</b> empties the gap you are on.</li>
+</ul></li>
 <li>Press <b>Submit</b> when every gap is done. Every gap is 1 point, and capital letters count.</li>
 </ul>
 
@@ -885,7 +917,12 @@ html.night .k{color:var(--paper)}
 
 <div class="xtask" id="task4">
 <h2>Task 4: Preferred alternatives</h2>
-<p>Each underlined word is correct English, but it has a preferred alternative. We will change it: choose its preferred alternative from four choices. The underlined word itself is never a choice. Each item is worth 1 point, and two items count as one question.</p>
+<p>Each underlined word is correct English, but it has a preferred alternative.</p>
+<ul>
+<li>We will change it: choose its preferred alternative from four choices.</li>
+<li>The underlined word itself is never a choice.</li>
+<li>Each item is worth 1 point, and two items count as one question.</li>
+</ul>
 <div class="qb qpref" data-topic="2.1" data-max="1" data-weight="0.5"><div class="qn noref">Item 109<span class="qtop"> · Topic 2.1</span></div><p class="qtask"><span class="sonly">We will change the underlined word. Choose its preferred alternative.</span><span class="ponly">We will change the underlined word. Circle its preferred alternative.</span></p><div class="pform"><p class="pline">The team will <span class="pb">utilize</span> a new method.</p><p class="popts">(a) use (b) usage (c) useful (d) spend</p></div><p class="qline fline">The team will <span class="pblk">utilize</span> a new method.</p><div class="fset pset"><button type="button" class="tok po" data-ok="1">use</button><button type="button" class="tok po">usage</button><button type="button" class="tok po">useful</button><button type="button" class="tok po">spend</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd">The team will <b>use</b> a new method.</span></p><ul class="qwhy"><li><span class="rd"><b>utilize → use</b>: Both are correct; plain-language guides prefer the short word <i>use</i>.</span></li></ul></div></div>
 
 <div class="qb qpref" data-topic="2.1" data-max="1" data-weight="0.5"><div class="qn noref">Item 110<span class="qtop"> · Topic 2.1</span></div><p class="qtask"><span class="sonly">We will change the underlined word. Choose its preferred alternative.</span><span class="ponly">We will change the underlined word. Circle its preferred alternative.</span></p><div class="pform"><p class="pline">The survey will <span class="pb">commence</span> in June.</p><p class="popts">(a) begin (b) beginning (c) began (d) beginner</p></div><p class="qline fline">The survey will <span class="pblk">commence</span> in June.</p><div class="fset pset"><button type="button" class="tok po" data-ok="1">begin</button><button type="button" class="tok po">beginning</button><button type="button" class="tok po">began</button><button type="button" class="tok po">beginner</button></div><div class="qfb"><p class="qfa"><span class="al">Answer</span> <span class="rd">The survey will <b>begin</b> in June.</span></p><ul class="qwhy"><li><span class="rd"><b>commence → begin</b>: Both are correct; <i>commence</i> is formal, and <i>begin</i> says the same.</span></li></ul></div></div>
@@ -1180,12 +1217,12 @@ html.night .k{color:var(--paper)}
   });
   document.querySelectorAll('.quiz').forEach(function(q){
     var out=q.querySelector('.qscore');
-    var items=Array.prototype.slice.call(q.querySelectorAll('.qb'));
+    var items=Array.prototype.slice.call(q.querySelectorAll('.qb:not(.qstep)'));
     function cap(v){ return v.charAt(0).toUpperCase()+v.slice(1); }
     // three modes: .qc = quick check (unscored, retry each item); .exam = draws items and records attempts; else scored task
     var mode=q.classList.contains('qc')?'qc':q.classList.contains('exam')?'exam':'task';
     var tpage=q.dataset.topics||'', akey='attempts-'+q.id, hist=q.querySelector('.qhist');
-    function live(){ return Array.prototype.slice.call(q.querySelectorAll('.qb')).filter(function(it){return !it.hidden}); }
+    function live(){ return Array.prototype.slice.call(q.querySelectorAll('.qb:not(.qstep)')).filter(function(it){return !it.hidden}); }
     function renum(){ live().forEach(function(it,i){ var t=it.querySelector('.qn').firstChild; if(t&&t.nodeType===3) t.nodeValue=t.nodeValue.replace(/^Item \d+/,'Item '+(i+1)); }); }
     function attempts(){ try{ return JSON.parse(load(akey))||[]; }catch(e){ return []; } }
     function bandOf(p){ return gradeOf(p); }
@@ -1340,7 +1377,7 @@ html.night .k{color:var(--paper)}
         it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); render(); };
       render();
     });
-    items.filter(function(it){return !it.classList.contains('qfix')&&!it.classList.contains('qpara')&&!it.classList.contains('qpref')}).forEach(function(it){
+    function wireA(it,after){
       var slots=Array.prototype.slice.call(it.querySelectorAll('.slot'));
       var keys=it.querySelector('.qkeys'), bCap=it.querySelector('.qcap');
       var fill, hist, shift=false;
@@ -1378,7 +1415,7 @@ html.night .k{color:var(--paper)}
           slots[i].classList.toggle('ok',ok); slots[i].classList.toggle('no',!ok); });
         it._res=res; it.classList.add('checked'); setShift(false);
         it.querySelectorAll('.rd').forEach(function(r){r.classList.add('shown')});
-        render(); done1(it);
+        render(); after(it);
       }
       it.querySelector('.qsub').addEventListener('click',submit);
       it._state=function(){ return fill.map(function(f){ return {aux:f.aux.slice(),w:f.w}; }); };
@@ -1387,6 +1424,36 @@ html.night .k{color:var(--paper)}
         slots.forEach(function(s){s.classList.remove('ok','no')});
         it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); render(); };
       render();
+    }
+    items.filter(function(it){return !it.classList.contains('qfix')&&!it.classList.contains('qpara')&&!it.classList.contains('qpref')&&!it.classList.contains('qbrk')}).forEach(function(it){ wireA(it,done1); });
+    items.filter(function(it){return it.classList.contains('qbrk')}).forEach(function(it){
+      // break down the ideas: choose the n words that carry the ideas (1 point each), then build each idea (its blanks)
+      var n=+it.dataset.n, bvs=Array.prototype.slice.call(it.querySelectorAll('.bv')), steps=Array.prototype.slice.call(it.querySelectorAll('.qstep'));
+      var cnt=it.querySelector('.bcount'), bchk=it.querySelector('.bchk'), sel=[], selScore=0;
+      function count(){ cnt.textContent=sel.length+' of '+n+' chosen'; bchk.disabled=sel.length!==n; }
+      function finish(){ if(it.classList.contains('checked')) return;
+        var res={score:selScore,max:n,blank:0};
+        steps.forEach(function(st){ var r=st._res||{score:0,max:+st.dataset.max,blank:+st.dataset.max}; res.score+=r.score; res.max+=r.max; res.blank+=r.blank; });
+        it._res=res; it.classList.add('checked');
+        Array.prototype.forEach.call(it.querySelectorAll(':scope>.qfb .rd'),function(r){r.classList.add('shown')}); done1(it); }
+      function check(){ if(it.classList.contains('vchk')) return;
+        selScore=0; bvs.forEach(function(b,i){ var on=sel.indexOf(i)>=0, ok=!!b.dataset.ok; b.disabled=true;
+          if(on&&ok){ b.classList.add('ok'); selScore++; } else if(on) b.classList.add('no'); else if(ok) b.classList.add('missed'); });
+        it.classList.add('vchk'); }
+      bvs.forEach(function(b,i){ b.addEventListener('click',function(){ if(it.classList.contains('vchk')) return;
+        var k=sel.indexOf(i); if(k>=0){ sel.splice(k,1); b.classList.remove('on'); } else if(sel.length<n){ sel.push(i); b.classList.add('on'); }
+        count(); }); });
+      it.querySelector('.bclr').addEventListener('click',function(){ sel=[]; bvs.forEach(function(b){ b.classList.remove('on'); }); count(); });
+      bchk.addEventListener('click',check);
+      steps.forEach(function(st){ wireA(st,function(){ if(steps.every(function(x){ return x._res; })) finish(); }); });
+      it._reset=function(){ sel=[]; selScore=0; it._res=null; it.classList.remove('checked','vchk');
+        bvs.forEach(function(b){ b.disabled=false; b.className='blk bv'; });
+        steps.forEach(function(st){ st._reset(); }); count();
+        Array.prototype.forEach.call(it.querySelectorAll(':scope>.qfb .rd'),function(r){r.classList.remove('shown')}); };
+      it._state=function(){ return {s:sel.slice(),k:steps.map(function(st){ return st._res?st._state():null; })}; };
+      it._restore=function(x){ x=x&&!Array.isArray(x)?x:{}; sel=(x.s||[]).slice(); sel.forEach(function(i){ if(bvs[i]) bvs[i].classList.add('on'); });
+        check(); steps.forEach(function(st,i){ st._restore((x.k||[])[i]||[]); }); finish(); };
+      count();
     });
     if(mode==='qc') items.forEach(function(it){
       var b=document.createElement('button'); b.type='button'; b.className='qretry'; b.textContent='Try again'; b.hidden=true;
@@ -1403,7 +1470,7 @@ html.night .k{color:var(--paper)}
       var show=function(list){
         items.forEach(function(it){ it._reset(); it.classList.remove('unans'); it.hidden=list.indexOf(it)<0; });
         list.forEach(function(it){ it.parentNode.appendChild(it); });
-        tasks.forEach(function(t){ var k=0; Array.prototype.forEach.call(t.querySelectorAll('.qb'),function(it){ if(!it.hidden) it.querySelector('.qn').textContent='Item '+(++k); }); });
+        tasks.forEach(function(t){ var k=0; Array.prototype.forEach.call(t.querySelectorAll('.qb:not(.qstep)'),function(it){ if(!it.hidden) it.querySelector('.qn').textContent='Item '+(++k); }); });
       };
       // draw data-per-skill questions for every skill (topic), split evenly across the tasks
       var perSkill=+q.dataset.perSkill||4;
@@ -1412,17 +1479,20 @@ html.night .k{color:var(--paper)}
       var draw=function(usedIds){ var pick=[], topics={}, credit={};
         var fresh=function(list){ var u=list.filter(function(it){ return !usedIds[it.dataset.id]; }), o=list.filter(function(it){ return usedIds[it.dataset.id]; });
           return shuffle(u).concat(shuffle(o)); };
-        var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara')&&!t.querySelector('.qpref'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
+        var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara')&&!t.querySelector('.qpref')&&!t.querySelector('.qbrk'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
+        var bTask=tasks.filter(function(t){ return t.querySelector('.qbrk'); })[0], nBrks=+q.dataset.brks||0;
         var pTask=tasks.filter(function(t){ return t.querySelector('.qpref'); })[0], nPrefs=+q.dataset.prefs||2;
         items.forEach(function(it){ topics[it.dataset.topic]=1; });
         Object.keys(topics).forEach(function(tp){ credit[tp]=perSkill; });
         if(cTask&&nParas) fresh(Array.prototype.slice.call(cTask.querySelectorAll('.qpara'))).slice(0,nParas).forEach(function(it){
           pick.push(it); credit[it.dataset.topic]-=(+it.dataset.weight||2); });
+        if(bTask&&nBrks) fresh(Array.prototype.slice.call(bTask.querySelectorAll('.qbrk'))).slice(0,nBrks).forEach(function(it){
+          pick.push(it); credit[it.dataset.topic]-=(+it.dataset.weight||3); });
         if(pTask) Object.keys(topics).forEach(function(tp){
           fresh(Array.prototype.filter.call(pTask.querySelectorAll('.qpref'),function(it){ return it.dataset.topic===tp; })).slice(0,nPrefs).forEach(function(it){
             pick.push(it); credit[tp]-=(+it.dataset.weight||1); }); });
         Object.keys(topics).forEach(function(tp){
-          var pools=abTasks.map(function(t){ return fresh(Array.prototype.filter.call(t.querySelectorAll('.qb'),function(it){ return it.dataset.topic===tp; })); });
+          var pools=abTasks.map(function(t){ return fresh(Array.prototype.filter.call(t.querySelectorAll('.qb:not(.qstep)'),function(it){ return it.dataset.topic===tp; })); });
           var got=0, k=0, guard=0;
           while(got<credit[tp] && guard<200){ var pl=pools[k%pools.length]; if(pl.length){ pick.push(pl.shift()); got++; } k++; guard++; if(pools.every(function(x){return !x.length})) break; }
         });
