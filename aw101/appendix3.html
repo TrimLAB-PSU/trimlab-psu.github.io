@@ -322,6 +322,7 @@ body.hide figure.hasred:not(.shown) .figtap{display:block}
 .qb .qn{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--accent)}
 .qb .qtask{font:600 15px var(--sans);margin:.25em 0 .1em}
 .qb .qth{font-size:18px;margin:.15em 0 .3em}
+.qb .qpt{font:15px/1.55 var(--sans);margin:.3em 0 .45em;padding:7px 10px;border-left:3px solid var(--rule);background:rgba(127,127,127,.07);border-radius:3px}.qb .qpt .al{display:block;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .qline{font-size:18px;line-height:2.3;margin:.2em 0 .4em}
 .slot{display:inline-block;min-width:4.5em;min-height:1.6em;vertical-align:bottom;border-bottom:2px solid var(--accent-2);margin:0 3px;
   padding:0 6px;text-align:center;cursor:pointer;color:var(--accent);font-weight:600;line-height:1.5}
@@ -787,7 +788,7 @@ html.night .k{color:var(--paper)}
 </tbody></table></div>
 <p>Source: Swan (2016).</p>
 
-<nav class="pnav"><a href="unit3-exam.html">← Milestone 3</a><a href="certificate.html">Certificate →</a></nav>
+<nav class="pnav"><a href="unit3-exam.html">← Milestone 3</a><a href="unit4.html">Unit 4 →</a></nav>
 </div></div>
 
 <div class="bar" role="toolbar">
@@ -1116,7 +1117,7 @@ html.night .k{color:var(--paper)}
       }); });
       it.querySelectorAll('.fo').forEach(function(o){ o.addEventListener('click',function(){
         var e=+o.parentNode.dataset.e, b=it.querySelector('.blk[data-e="'+e+'"]'), ok=!!o.dataset.ok;
-        st.fixed[e]=ok?1:0; st.pick[e]=Array.prototype.indexOf.call(o.parentNode.children,o); st.open=-1; st.handled++; sets[e].hidden=true;
+        st.fixed[e]=ok?1:0; st.pick[e]=+o.dataset.o; st.open=-1; st.handled++; sets[e].hidden=true;   /* pick = the option's place in the source, so a new shuffle keeps old attempts right */
         b.classList.remove('open'); b.disabled=true;
         if(ok){ b.classList.add('fixed'); b.innerHTML=o.innerHTML; } else { b.classList.add('nofix'); b.innerHTML='<s>'+o.innerHTML+'</s>'; }
         if(st.handled===nE) finish();
@@ -1128,7 +1129,7 @@ html.night .k{color:var(--paper)}
       it._state=function(){ return {b:st.bad.slice(),p:JSON.parse(JSON.stringify(st.pick))}; };
       it._restore=function(x){ (x.b||[]).forEach(function(i){ if(blks[i]) blks[i].click(); });
         Object.keys(x.p||{}).forEach(function(e){ var b=it.querySelector('.blk[data-e="'+e+'"]'); if(!b) return; b.click();
-          var o=sets[e].querySelectorAll('.fo')[x.p[e]]; if(o) o.click(); });
+          var o=sets[e].querySelector('.fo[data-o="'+x.p[e]+'"]'); if(o) o.click(); });
         finish(); };
       start();
     });
@@ -1137,15 +1138,15 @@ html.night .k{color:var(--paper)}
       var blk=it.querySelector('.pblk'), opts=Array.prototype.slice.call(it.querySelectorAll('.po')), set=it.querySelector('.pset'), pick=-1;
       blk.dataset.t=blk.innerHTML;
       function finish(){ if(it.classList.contains('checked')) return;
-        set.hidden=true; it._res={score:pick>=0&&opts[pick].dataset.ok?1:0,max:1,blank:pick<0?1:0};
+        set.hidden=true; var po=pick>=0?it.querySelector('.po[data-o="'+pick+'"]'):null; it._res={score:po&&po.dataset.ok?1:0,max:1,blank:pick<0?1:0};
         it.classList.add('checked'); it.querySelectorAll('.rd').forEach(function(r){r.classList.add('shown')}); done1(it); }
       opts.forEach(function(o,i){ o.addEventListener('click',function(){ if(it.classList.contains('checked')) return;
-        pick=i; if(o.dataset.ok){ blk.classList.add('fixed'); blk.innerHTML=o.innerHTML; } else { blk.classList.add('nofix'); blk.innerHTML='<s>'+o.innerHTML+'</s>'; }
+        pick=+o.dataset.o; if(o.dataset.ok){ blk.classList.add('fixed'); blk.innerHTML=o.innerHTML; } else { blk.classList.add('nofix'); blk.innerHTML='<s>'+o.innerHTML+'</s>'; }
         finish(); }); });
       it._reset=function(){ pick=-1; it._res=null; it.classList.remove('checked'); blk.className='pblk'; blk.innerHTML=blk.dataset.t; set.hidden=false;
         it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); };
       it._state=function(){ return {p:pick}; };
-      it._restore=function(x){ if(x&&x.p>=0&&opts[x.p]) opts[x.p].click(); else finish(); };
+      it._restore=function(x){ var o=x&&x.p>=0?it.querySelector('.po[data-o="'+x.p+'"]'):null; if(o) o.click(); else finish(); };
     });
     items.filter(function(it){return it.classList.contains('qpara')}).forEach(function(it){
       // type C: a paragraph; each gap has its own keyboard; '–' means no word

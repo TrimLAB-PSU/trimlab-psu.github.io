@@ -322,6 +322,7 @@ body.hide figure.hasred:not(.shown) .figtap{display:block}
 .qb .qn{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--accent)}
 .qb .qtask{font:600 15px var(--sans);margin:.25em 0 .1em}
 .qb .qth{font-size:18px;margin:.15em 0 .3em}
+.qb .qpt{font:15px/1.55 var(--sans);margin:.3em 0 .45em;padding:7px 10px;border-left:3px solid var(--rule);background:rgba(127,127,127,.07);border-radius:3px}.qb .qpt .al{display:block;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .qline{font-size:18px;line-height:2.3;margin:.2em 0 .4em}
 .slot{display:inline-block;min-width:4.5em;min-height:1.6em;vertical-align:bottom;border-bottom:2px solid var(--accent-2);margin:0 3px;
   padding:0 6px;text-align:center;cursor:pointer;color:var(--accent);font-weight:600;line-height:1.5}
@@ -1290,7 +1291,7 @@ html.night .k{color:var(--paper)}
       }); });
       it.querySelectorAll('.fo').forEach(function(o){ o.addEventListener('click',function(){
         var e=+o.parentNode.dataset.e, b=it.querySelector('.blk[data-e="'+e+'"]'), ok=!!o.dataset.ok;
-        st.fixed[e]=ok?1:0; st.pick[e]=+o.dataset.o;   // saved by the option's place in the source, so a new shuffle keeps old attempts right st.open=-1; st.handled++; sets[e].hidden=true;
+        st.fixed[e]=ok?1:0; st.pick[e]=+o.dataset.o; st.open=-1; st.handled++; sets[e].hidden=true;   /* pick = the option's place in the source, so a new shuffle keeps old attempts right */
         b.classList.remove('open'); b.disabled=true;
         if(ok){ b.classList.add('fixed'); b.innerHTML=o.innerHTML; } else { b.classList.add('nofix'); b.innerHTML='<s>'+o.innerHTML+'</s>'; }
         if(st.handled===nE) finish();
