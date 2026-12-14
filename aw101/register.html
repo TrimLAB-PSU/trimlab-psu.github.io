@@ -463,6 +463,15 @@ a.btnlink:hover{filter:brightness(1.08)}a.btnlink.sec:hover{background:var(--hov
 .qb.checked .blk.missed{border-bottom:2px dashed var(--red)}
 .fset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:440px;margin:4px auto 10px}
 .fset[hidden]{display:none}
+.qfa .nomk{color:var(--red);font-weight:700}
+/* punctuation passages: small mark slots that keep to their word; "blank" = no mark */
+.qmarks .qcap{display:none}
+.qmarks .wg{white-space:nowrap}
+.qmarks .pslot{min-width:26px;margin:0 2px 0 1px;text-align:center;font-weight:700}
+.qmarks .pslot.blankv{font:italic 400 .8em var(--sans);color:var(--muted)}
+.qmarks .qkeys{grid-template-columns:repeat(5,minmax(0,1fr))}
+.qmarks .qkeys .tok{font-size:1.15em;font-weight:700}
+.qmarks .qkeys .tok[data-v="blank"]{font-size:.95em;font-weight:400}
 .qfb{margin:10px 0 2px;padding:10px 12px;border-left:3px solid var(--red);background:rgba(250,79,40,.05);border-radius:0 6px 6px 0}
 .qfa{margin:0 0 4px}.qfa .al{font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .qwhy{margin:0;padding-left:1.2em;font-size:15px;line-height:1.55}.qwhy li{margin:.2em 0}.qwhy .rd{font-weight:400}.qwhy .rd b{font-weight:700}
@@ -932,7 +941,13 @@ html.night .k{color:var(--paper)}
       // type B: tap the block with the error, then choose its fix. A tap on a correct block costs 1 point.
       var blks=Array.prototype.slice.call(it.querySelectorAll('.blk')), sets=it.querySelectorAll('.fset');
       var nE=sets.length, st;
-      blks.forEach(function(b){ b.dataset.t=b.innerHTML; });
+      var punc=it.classList.contains('qpunc'), pws=Array.prototype.slice.call(it.querySelectorAll('.pw'));
+      function gsp(g,pre,post){ var gw=g.parentNode, wg=gw.parentNode, n=wg.nextSibling; while(gw.firstChild!==g) gw.removeChild(gw.firstChild);
+        if(pre) gw.insertBefore(document.createTextNode(pre),g);
+        if(n&&n.nodeType===3) n.data=post||''; else if(post) wg.parentNode.insertBefore(document.createTextNode(post),n); }
+      blks.forEach(function(b){ b.dataset.t=b.innerHTML; b.dataset.c=b.className;
+        if(punc){ var gw=b.parentNode, n=gw.parentNode.nextSibling; b.dataset.pre=gw.firstChild!==b?' ':''; b.dataset.post=n&&n.nodeType===3?n.data:''; } });
+      pws.forEach(function(w){ w.dataset.t0=w.textContent; });
       function start(){ st={found:{},fixed:{},handled:0,pen:0,open:-1,bad:[],pick:{}}; }
       function finish(){
         if(it.classList.contains('checked')) return;
@@ -948,17 +963,24 @@ html.night .k{color:var(--paper)}
         if(it.classList.contains('checked')||st.open>=0||b.classList.contains('bad')) return;
         if(b.dataset.e===undefined){ b.classList.add('bad'); b.disabled=true; st.pen++; st.bad.push(blks.indexOf(b)); return; }
         var e=+b.dataset.e; if(e in st.found) return;
-        st.found[e]=1; st.open=e; b.classList.add('open'); sets[e].hidden=false;
+        st.found[e]=1; st.open=e; it.querySelectorAll('.blk[data-e="'+e+'"]').forEach(function(g){ g.classList.add('open'); }); sets[e].hidden=false;
       }); });
       it.querySelectorAll('.fo').forEach(function(o){ o.addEventListener('click',function(){
         var e=+o.parentNode.dataset.e, b=it.querySelector('.blk[data-e="'+e+'"]'), ok=!!o.dataset.ok;
+        if(it.classList.contains('checked')||st.open!==e) return;
         st.fixed[e]=ok?1:0; st.pick[e]=+o.dataset.o; st.open=-1; st.handled++; sets[e].hidden=true;   /* pick = the option's place in the source, so a new shuffle keeps old attempts right */
-        b.classList.remove('open'); b.disabled=true;
-        if(ok){ b.classList.add('fixed'); b.innerHTML=o.innerHTML; } else { b.classList.add('nofix'); b.innerHTML='<s>'+o.innerHTML+'</s>'; }
+        if(punc){ var ms=o.dataset.m.split(' ');   /* punctuation item: set the chosen mark in each linked gap, and the capital after a period */
+          it.querySelectorAll('.blk[data-e="'+e+'"]').forEach(function(g){ var m=ms[+g.dataset.k||0], nx=g.parentNode.parentNode.nextElementSibling; if(nx&&nx.classList.contains('sp')) nx=nx.nextElementSibling; var w=nx&&nx.querySelector('.pw');
+            g.classList.remove('open'); g.disabled=true; g.classList.add(ok?'fixed':'nofix'); if(ok) g.classList.toggle('none',m==='_');
+            g.innerHTML=ok?(m==='_'?'':m):'<s>'+(m==='_'?'∅':m)+'</s>'; if(ok) gsp(g,'',' ');
+            if(ok&&w&&w.classList.contains('pw')){ var x=w.dataset.w; w.textContent=m==='.'?x.charAt(0).toUpperCase()+x.slice(1):x; } }); }
+        else { b.classList.remove('open'); b.disabled=true;
+        if(ok){ b.classList.add('fixed'); b.innerHTML=o.innerHTML; } else { b.classList.add('nofix'); b.innerHTML='<s>'+o.innerHTML+'</s>'; } }
         if(st.handled===nE) finish();
       }); });
       it._reset=function(){ start(); it._res=null; it.classList.remove('checked');
-        blks.forEach(function(b){ b.innerHTML=b.dataset.t; b.disabled=false; b.className='blk'; });
+        blks.forEach(function(b){ b.innerHTML=b.dataset.t; b.disabled=false; b.className=b.dataset.c; if(punc) gsp(b,b.dataset.pre,b.dataset.post); });
+        pws.forEach(function(w){ w.textContent=w.dataset.t0; });
         sets.forEach(function(f){ f.hidden=true; });
         it.querySelectorAll('.rd').forEach(function(r){r.classList.remove('shown')}); };
       it._state=function(){ return {b:st.bad.slice(),p:JSON.parse(JSON.stringify(st.pick))}; };
@@ -986,14 +1008,15 @@ html.night .k{color:var(--paper)}
     items.filter(function(it){return it.classList.contains('qpara')}).forEach(function(it){
       // type C: a paragraph; each gap has its own keyboard; '–' means no word
       var slots=Array.prototype.slice.call(it.querySelectorAll('.pslot')), kbs=it.querySelectorAll('.gk');
-      var bCap=it.querySelector('.qcap'), gt=JSON.parse(it.dataset.gtopics||'[]');
+      var bCap=it.querySelector('.qcap'), gt=JSON.parse(it.dataset.gtopics||'[]'), marks=it.classList.contains('qmarks');
       var fill, hist, cur=0, shift=false;
       function empty(){ fill=slots.map(function(){return {aux:[],w:null}}); hist=[]; cur=0; }
       function text(f){ return f.aux.concat(f.w===null?[]:[f.w]).join(' '); }
       function done(){ return it.classList.contains('checked'); }
       function setShift(on){ shift=on; Array.prototype.forEach.call(kbs,function(k){ k.classList.toggle('shift',on); }); bCap.setAttribute('aria-pressed',on); }
       function render(){ var d=done();
-        slots.forEach(function(sl,i){ var f=fill[i]; sl.textContent=text(f); sl.classList.toggle('filled',f.w!==null);
+        slots.forEach(function(sl,i){ var f=fill[i]; sl.textContent=text(f); sl.classList.toggle('filled',f.w!==null); sl.classList.toggle('blankv',marks&&f.w==='blank');
+          if(marks){ var cw=it.querySelector('.qline .pcw[data-g="'+i+'"]'); if(cw){ var x=cw.dataset.w; cw.textContent=f.w==='.'?x.charAt(0).toUpperCase()+x.slice(1):x; } }
           sl.classList.toggle('pending',f.w===null&&f.aux.length>0); sl.classList.toggle('cur',i===cur&&!d); });
         Array.prototype.forEach.call(kbs,function(k,i){ k.hidden=d||i!==cur; });
         it.querySelectorAll('.tok,.qfn button').forEach(function(b){ b.disabled=d; });
@@ -1013,8 +1036,13 @@ html.night .k{color:var(--paper)}
         if(k!==undefined){ if(fill[k].w!==null) fill[k].w=null; else fill[k].aux.pop(); cur=k; } setShift(false); render(); });
       it.querySelector('.qclear').addEventListener('click',function(){ fill[cur]={aux:[],w:null}; hist=hist.filter(function(k){return k!==cur}); setShift(false); render(); });
       function submit(){ if(done()) return;
-        var alts=JSON.parse(it.dataset.ans), res={score:0,max:slots.length,blank:0,miss:[]};
-        slots.forEach(function(sl,i){ var got=fill[i].w===null?null:text(fill[i]), ok=got!==null&&alts[i].indexOf(got)>=0;
+        var alts=JSON.parse(it.dataset.ans), res={score:0,max:slots.length,blank:0,miss:[]}, grp=JSON.parse(it.dataset.groups||'[]'), pick={};
+        /* a group = gaps where styles differ (serial comma …): any accepted choice, but the same in each gap of the group.
+           The choice used most often in the group (ties: the first gap's) is the student's style; a gap that differs is wrong. */
+        grp.forEach(function(g,i){ if(!g||pick[g]!==undefined) return; var n={}, best=null, bn=0;
+          grp.forEach(function(h,j){ var v=fill[j].w===null?null:text(fill[j]); if(h===g&&v!==null&&alts[j].indexOf(v)>=0){ n[v]=(n[v]||0)+1; if(n[v]>bn){bn=n[v];best=v;} } });
+          pick[g]=best; });
+        slots.forEach(function(sl,i){ var got=fill[i].w===null?null:text(fill[i]), ok=got!==null&&alts[i].indexOf(got)>=0&&(!grp[i]||got===pick[grp[i]]);
           if(ok) res.score++; else { if(got===null) res.blank++; res.miss.push(gt[i]||it.dataset.topic); }
           sl.classList.toggle('ok',ok); sl.classList.toggle('no',!ok); });
         it._res=res; it.classList.add('checked'); setShift(false);
