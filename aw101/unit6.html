@@ -617,6 +617,24 @@ ul.units ol li{display:flex;gap:10px;padding:1px 0}
 ul.units ol li span:first-child{font-family:var(--sans);color:var(--accent);font-weight:600;width:2.3em;flex:none}
 ul.units ol li span:last-child{margin-left:auto;color:var(--muted);font-family:var(--sans);font-size:13.5px;flex:none;padding-left:8px}
 .soon{font-family:var(--sans);font-size:13px;color:var(--muted)}
+/* unit front page and topic pages: the list of the unit's pages; the whole unit sits in .unitall, shown only in print */
+.unitall{display:none}
+.umap{margin:26px 0 8px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}
+.umap .umh{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--accent);padding:10px 16px;border-bottom:1px solid var(--rule)}
+.umap .umh a{color:inherit}
+.umap ol{list-style:none;margin:0;padding:0}
+.umap li+li{border-top:1px solid var(--rule)}
+.umap li a{display:flex;gap:12px;align-items:baseline;padding:10px 16px;color:var(--ink);text-decoration:none}
+.umap li a:hover{background:rgba(127,127,127,.08)}
+.umap li.on a{background:rgba(127,127,127,.1)}
+.umap li.on .tt{font-weight:600}
+.umap .no{font-family:var(--sans);font-weight:600;color:var(--accent);width:2.6em;flex:none;font-size:14px}
+.umap .tt{flex:1;font-size:15.5px;line-height:1.45}
+.umap .th{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.umap .mn{font-family:var(--sans);font-size:13px;color:var(--muted);flex:none}
+.umap .umnote{font-family:var(--sans);font-size:13px;color:var(--muted);margin:0;padding:9px 16px;border-top:1px solid var(--rule)}
+.stephd .lab a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+@media print{.unitall{display:block}.umap{display:none!important}}
 @media print{.topnav,.pnav,#tmenu{display:none!important} ol.exl.two{columns:auto} .practice{break-inside:auto} .practice .tag,.practice .do{break-after:avoid}}
 
 /* ===== color themes, shared by the contents page and every unit page =====
@@ -702,7 +720,7 @@ html.night .k{color:var(--paper)}
 
 <!-- ============ 6.1 ============ -->
 
-<div class="stephd" id="t6.1"><div class="rail"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="lab">Topic 6.1 · 40 min</div><h2>The topic sentence</h2><div class="en" lang="th">ประโยคใจความสำคัญ</div></div>
+<nav class="umap noprint"><div class="umh">In this unit</div><ol><li><a href="unit6-1.html"><span class="no">6.1</span><span class="tt">The topic sentence<span class="th" lang="th">ประโยคใจความสำคัญ</span></span><span class="mn">40 min</span></a></li><li><a href="unit6-2.html"><span class="no">6.2</span><span class="tt">Supporting sentences<span class="th" lang="th">ประโยคสนับสนุน</span></span><span class="mn">40 min</span></a></li><li><a href="unit6-3.html"><span class="no">6.3</span><span class="tt">The closing sentence<span class="th" lang="th">ประโยคปิดย่อหน้า</span></span><span class="mn">30 min</span></a></li><li><a href="unit6-4.html"><span class="no">6.4</span><span class="tt">When to start a new paragraph<span class="th" lang="th">เมื่อใดควรขึ้นย่อหน้าใหม่</span></span><span class="mn">35 min</span></a></li><li><a href="unit6-5.html"><span class="no">6.5</span><span class="tt">Answering the other side<span class="th" lang="th">การตอบข้อโต้แย้ง</span></span><span class="mn">45 min</span></a></li><li><a href="unit6-6.html"><span class="no">6.6</span><span class="tt">Starting like a pro<span class="th" lang="th">เปิดย่อหน้าอย่างมืออาชีพ</span></span><span class="mn">45 min</span></a></li><li><a href="unit6-wrap.html"><span class="no">W6</span><span class="tt">Wrap-up<span class="th" lang="th">สรุปท้ายหน่วย</span></span></a></li><li><a href="unit6-exam.html"><span class="no">M6</span><span class="tt">Milestone 6<span class="th" lang="th">หมุดหมายที่ 6 · แบบทดสอบท้ายหน่วย</span></span></a></li><li><a href="appendix6.html"><span class="no">A6</span><span class="tt">Appendix 6<span class="th" lang="th">ภาคผนวก 6</span></span></a></li></ol><p class="umnote">Print from this page to print the whole unit. Print from a topic page to print only that topic.</p></nav><div class="unitall"><div class="stephd" id="t6.1"><div class="rail"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="lab">Topic 6.1 · 40 min</div><h2>The topic sentence</h2><div class="en" lang="th">ประโยคใจความสำคัญ</div></div>
 
 <p class="skill"><b>Skill</b> State the point of a paragraph in its first sentence: one main idea, with a clear scope, that the rest of the paragraph supports.</p>
 
@@ -765,7 +783,7 @@ html.night .k{color:var(--paper)}
 <li><b>Too narrow:</b> one number, with nothing left to support. <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>Mean HbA1c was 8.1% in patients over 60.</i></span></li>
 <li><b>Right:</b> one point that the sentences of this paragraph can support. <i>Older patients had poorer blood sugar control.</i></li>
 </ul>
-<p>Name three things: <b>who or what</b> (older patients), <b>the measure</b> (blood sugar control) and <b>the direction</b> (poorer). Match the strength to your evidence (<a class="xref" href="unit4.html#t4.1">Topic 4.1</a>).</p>
+<p>Name three things: <b>who or what</b> (older patients), <b>the measure</b> (blood sugar control) and <b>the direction</b> (poorer). Match the strength to your evidence (<a class="xref" href="unit4-1.html#t4.1">Topic 4.1</a>).</p>
 </div>
 
 <div class="example" id="ex-6.1-2">
@@ -825,7 +843,7 @@ html.night .k{color:var(--paper)}
 <ol>
 <li><b>Explain:</b> what the claim means, or how it happens.</li>
 <li><b>Evidence:</b> the key numbers, a source or an example.</li>
-<li><b>Meaning:</b> what the evidence shows, often with <i>this</i> + a summary noun (<a class="xref" href="unit5.html#t5.6">Topic 5.6</a>): <i>This fall …, These results suggest …</i></li>
+<li><b>Meaning:</b> what the evidence shows, often with <i>this</i> + a summary noun (<a class="xref" href="unit5-6.html#t5.6">Topic 5.6</a>): <i>This fall …, These results suggest …</i></li>
 </ol>
 <p>Not every paragraph needs all three. An explanation can come before or after the evidence; the evidence always comes before the meaning you draw from it.<button class="fnref" aria-controls="sn2" aria-expanded="false">2</button><span class="sn" id="sn2"><span class="n">2</span>Oshima and Hogue (2006), on supporting sentences; Glasman-Deal (2010), on commenting on results.</span></p>
 </div>
@@ -870,7 +888,7 @@ html.night .k{color:var(--paper)}
 <li><span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>We interviewed 30 farmers. Most participants used less fertilizer. The subjects said prices had doubled.</i></span></li>
 <li><i>We interviewed 30 farmers. Most <b>farmers</b> used less fertilizer. <b>They</b> said prices had doubled.</i></li>
 </ul>
-<p>The synonyms of <a class="xref" href="unit2.html#t2.3">Topic 2.3</a> are for ordinary words, not for key terms. To avoid repeating a key term, use <i>they</i>, <i>this group</i> or <i>these farmers</i>.</p>
+<p>The synonyms of <a class="xref" href="unit2-3.html#t2.3">Topic 2.3</a> are for ordinary words, not for key terms. To avoid repeating a key term, use <i>they</i>, <i>this group</i> or <i>these farmers</i>.</p>
 </div>
 
 <div class="box rule" id="rule-6.2-4"><div class="bt">Rule 6.2-4 Every sentence supports this point</div>
@@ -936,7 +954,7 @@ html.night .k{color:var(--paper)}
 
 <div class="box rule" id="rule-6.3-2"><div class="bt">Rule 6.3-2 Two good closings</div>
 <ul>
-<li><b>What it means,</b> with a hedge that fits the evidence (<a class="xref" href="unit4.html#t4.1">Topic 4.1</a>): <i>These findings suggest that …</i>, <i>This pattern may reflect …</i></li>
+<li><b>What it means,</b> with a hedge that fits the evidence (<a class="xref" href="unit4-1.html#t4.1">Topic 4.1</a>): <i>These findings suggest that …</i>, <i>This pattern may reflect …</i></li>
 <li><b>A link to the next point:</b> <i>Whether the effect lasts, however, is less clear.</i></li>
 </ul>
 </div>
@@ -968,7 +986,7 @@ html.night .k{color:var(--paper)}
 <li><b>A new idea</b> the paragraph does not support: <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>Therefore, the government should ban sugar.</i></span></li>
 <li><b><i>In conclusion</i> or <i>To sum up</i></b> inside the body: they belong to the end of the whole text.</li>
 </ul>
-<p>A closing can also claim too much: <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>This proves that …</i></span> after one small study (<a class="xref" href="unit4.html#t4.1">Topic 4.1</a>).</p>
+<p>A closing can also claim too much: <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>This proves that …</i></span> after one small study (<a class="xref" href="unit4-1.html#t4.1">Topic 4.1</a>).</p>
 </div>
 
 <div class="example" id="ex-6.3-2">
@@ -1030,7 +1048,7 @@ html.night .k{color:var(--paper)}
 <li><b>a new point:</b> a second finding, a second reason;</li>
 <li><b>a new stage of the work:</b> in Methods, from collecting samples to testing them;</li>
 <li><b>a move from result to meaning,</b> when the meaning needs several sentences;</li>
-<li><b>the other side with its own evidence.</b> A short answer to the other side stays inside the paragraph (<a class="xref" href="#t6.5">Topic 6.5</a>).</li>
+<li><b>the other side with its own evidence.</b> A short answer to the other side stays inside the paragraph (<a class="xref" href="unit6-5.html#t6.5">Topic 6.5</a>).</li>
 </ul>
 <p>Time words inside one stage do not start a new paragraph: <i>First, … After 24 hours, … Finally, …</i> stay together.</p>
 </div>
@@ -1131,7 +1149,7 @@ html.night .k{color:var(--paper)}
 
 <div class="box rule" id="rule-6.5-1"><div class="bt">Rule 6.5-1 Three moves</div>
 <ol>
-<li><b>Fair:</b> report the other view accurately, with a citation (<a class="xref" href="unit5.html#t5.5">Topic 5.5</a>): <i>Kato (2018) reported fewer infections with vitamin D.</i></li>
+<li><b>Fair:</b> report the other view accurately, with a citation (<a class="xref" href="unit5-5.html#t5.5">Topic 5.5</a>): <i>Kato (2018) reported fewer infections with vitamin D.</i></li>
 <li><b>Concede:</b> say what is true in it: <i>This result is promising, …</i></li>
 <li><b>Answer:</b> give your evidence: <i>… but the trial included only 45 patients.</i></li>
 </ol>
@@ -1271,9 +1289,9 @@ html.night .k{color:var(--paper)}
 
 <div class="box rule" id="rule-6.6-2"><div class="bt">Rule 6.6-2 The point first, the table in brackets</div>
 <ul>
-<li><span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>From Table 4.3, it was found that …</i></span> starts with the table and an empty phrase (<a class="xref" href="unit4.html#t4.3">Topic 4.3</a>).</li>
+<li><span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>From Table 4.3, it was found that …</i></span> starts with the table and an empty phrase (<a class="xref" href="unit4-3.html#t4.3">Topic 4.3</a>).</li>
 <li>Start with the finding, and put the table in brackets: <i>Older patients had higher HbA1c levels (Table 4.3).</i></li>
-<li>Then give only the key numbers (<a class="xref" href="#rule-6.2-2">Rule 6.2-2</a>).</li>
+<li>Then give only the key numbers (<a class="xref" href="unit6-2.html#rule-6.2-2">Rule 6.2-2</a>).</li>
 </ul>
 </div>
 
@@ -1308,6 +1326,8 @@ html.night .k{color:var(--paper)}
 </div>
 </div>
 
+
+
 <!-- ============ Putting it together: Write the paragraph (Type D) ============ -->
 
 <h3 id="write">Putting it together · Write the paragraph</h3>
@@ -1322,9 +1342,9 @@ html.night .k{color:var(--paper)}
 <div class="practice"><div class="tag">Write the paragraph</div>
 <p class="do">Each sentence is checked when you finish it, and the right version takes its place. Not scored: try each item again as often as you like.</p>
 <div class="quiz qc" id="qc6-7">
-<div class="qb qwrite" data-topic="6.1–6.6" data-max="9" data-weight="4"><div class="qn noref">Item 25<span class="qtop"> · Topic 6.1–6.6</span></div><p class="qtask"><span class="sonly">Choose the topic sentence. Then, for each sentence, choose its idea from the notes and type it.</span><span class="ponly">Write the paragraph.</span></p><script type="application/json" class="wdata">{"notes":[{"id":"c","t":"older patients may forget doses more often"},{"id":"b","t":"the gap was largest in patients over 60"},{"id":"a","t":"missed doses: 4% with text reminders, 15% without"}],"opts":[{"t":"Patient 27 missed two doses in March.","ok":false,"why":"Too narrow: one fact, with nothing left to support."},{"t":"TB is a serious disease in Thailand.","ok":false,"why":"Too wide: a whole book could support it."},{"t":"Text messages cost only 2 baht each.","ok":false,"why":"Off the point: the notes are about missed doses, not cost."},{"t":"Text message reminders helped patients take their TB drugs.","ok":true,"why":""}],"sents":[{"note":"a","segs":[{"t":"Over six months"},{"p":1,"a":[",",""]},{"t":" patients who "},{"a":["received","got"],"rows":[["get","got","getting","gets"],["received","receive","receives","receiving"]]},{"t":" reminders missed 4% of their doses"},{"p":1,"a":[","]},{"t":" "},{"a":["against","versus"],"rows":[["vertex","versus","various","verse"],["agent","gains","against","again"]]},{"t":" 15% in "},{"a":["the"],"rows":[["blank","a","the","an"]]},{"t":" other group"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"b","segs":[{"a":["this","the"],"rows":[["these","the","a","this"]]},{"t":" gap was "},{"a":["largest"],"rows":[["larger","largely","large","largest"],["smallest","smallness","small","smaller"]]},{"t":" in patients over 60"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"c","segs":[{"t":"This pattern "},{"a":["suggests"],"rows":[["suggestion","suggested","suggest","suggests"],["proven","proves","proved","prove"]]},{"p":1,"a":[""]},{"t":" "},{"a":["that",""],"rows":[["which","blank","that","what"]]},{"t":" older patients "},{"a":["may","might"],"rows":[["may","will","must","might"]]},{"t":" forget doses more often"},{"p":1,"a":["."]}],"closing":true}]}</script><div class="pform"><p class="pline">This item works on screen only.</p></div><div class="wbody"></div><div class="qfb"><p class="qfa"><span class="al">The paragraph</span> <span class="rd">Text message reminders helped patients take their TB drugs. Over six months, patients who received reminders missed 4% of their doses, against 15% in the other group. This gap was largest in patients over 60. This pattern suggests that older patients may forget doses more often.</span></p><ul class="qwhy"><li><span class="rd">Each sentence starts from the one before: the numbers, then <i>this gap</i>, then <i>this pattern</i>.</span></li></ul></div></div>
+<div class="qb qwrite" data-topic="6.1–6.6" data-max="9" data-weight="4"><div class="qn noref">Item 25<span class="qtop"> · Topic 6.1–6.6</span></div><p class="qtask"><span class="sonly">Choose the topic sentence. Then, for each sentence, choose its idea from the notes and type it.</span><span class="ponly">Write the paragraph.</span></p><script type="application/json" class="wdata">{"notes":[{"id":"c","t":"older patients may forget doses more often"},{"id":"b","t":"the gap was largest in patients over 60"},{"id":"a","t":"missed doses: 4% with text reminders, 15% without"}],"opts":[{"t":"Patient 27 missed two doses of his TB drugs in March last year.","ok":false,"why":"Too narrow: one fact, with nothing left to support."},{"t":"Text message reminders helped patients take their TB drugs.","ok":true,"why":""},{"t":"Text message reminders cost the clinic only 2 baht per message.","ok":false,"why":"Off the point: the notes are about missed doses, not cost."},{"t":"Tuberculosis remains a serious public health problem in Thailand.","ok":false,"why":"Too wide: a whole book could support it."}],"sents":[{"note":"a","segs":[{"t":"Over six months"},{"p":1,"a":[",",""]},{"t":" patients who "},{"a":["received","got"],"rows":[["get","got","getting","gets"],["received","receive","receives","receiving"]]},{"t":" reminders missed 4% of their doses"},{"p":1,"a":[","]},{"t":" "},{"a":["against","versus"],"rows":[["vertex","versus","various","verse"],["agent","gains","against","again"]]},{"t":" 15% in "},{"a":["the"],"rows":[["blank","a","the","an"]]},{"t":" other group"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"b","segs":[{"a":["this","the"],"rows":[["these","the","a","this"]]},{"t":" gap was "},{"a":["largest"],"rows":[["larger","largely","large","largest"],["smallest","smallness","small","smaller"]]},{"t":" in patients over 60"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"c","segs":[{"t":"This pattern "},{"a":["suggests"],"rows":[["suggestion","suggested","suggest","suggests"],["proven","proves","proved","prove"]]},{"p":1,"a":[""]},{"t":" "},{"a":["that",""],"rows":[["which","blank","that","what"]]},{"t":" older patients "},{"a":["may","might"],"rows":[["may","will","must","might"]]},{"t":" forget doses more often"},{"p":1,"a":["."]}],"closing":true}]}</script><div class="pform"><p class="pline">This item works on screen only.</p></div><div class="wbody"></div><div class="qfb"><p class="qfa"><span class="al">The paragraph</span> <span class="rd">Text message reminders helped patients take their TB drugs. Over six months, patients who received reminders missed 4% of their doses, against 15% in the other group. This gap was largest in patients over 60. This pattern suggests that older patients may forget doses more often.</span></p><ul class="qwhy"><li><span class="rd">Each sentence starts from the one before: the numbers, then <i>this gap</i>, then <i>this pattern</i>.</span></li></ul></div></div>
 
-<div class="qb qwrite" data-topic="6.1–6.6" data-max="15" data-weight="6"><div class="qn noref">Item 26<span class="qtop"> · Topic 6.1–6.6</span></div><p class="qtask"><span class="sonly">Choose the topic sentence. Then, for each sentence, choose its idea from the notes and type it.</span><span class="ponly">Write the paragraph.</span></p><script type="application/json" class="wdata">{"notes":[{"id":"e","t":"this difference in method: a likely reason for Lee's larger errors"},{"id":"a","t":"after humidity correction: within 5% of the reference station over 12 months (r = 0.94)"},{"id":"c","t":"Lee (2021): low-cost sensors overestimated PM2.5 by up to 30%"},{"id":"d","t":"Lee (2021): no correction for humidity"},{"id":"b","t":"without the correction: error up to 40% on humid days"}],"opts":[{"t":"Air pollution is a serious problem in many Asian cities.","ok":false,"why":"Too wide: a whole book could support it."},{"t":"On 3 March, one sensor read 41 µg/m³.","ok":false,"why":"Too narrow: one reading, with nothing left to support."},{"t":"Low-cost sensors can measure PM2.5 reliably once their readings are corrected for humidity.","ok":true,"why":""},{"t":"Low-cost sensors are cheap enough for every school to buy.","ok":false,"why":"Off the point: the notes are about accuracy, not cost."}],"sents":[{"note":"a","segs":[{"t":"After the correction"},{"p":1,"a":[",",""]},{"t":" our sensors "},{"a":["remained","stayed","were"],"rows":[["stayed","stay","stays","staying"],["remains","remained","remaining","remain"],["were","are","was","is"]]},{"t":" within 5% of "},{"a":["the"],"rows":[["a","an","blank","the"]]},{"t":" reference station over 12 months (r&nbsp;=&nbsp;0.94)"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"b","segs":[{"t":"Without this correction"},{"p":1,"a":[",",""]},{"t":" the error "},{"a":["rose","increased"],"rows":[["increase","increases","increased","increasing"],["fall","fallen","fell","falling"],["rose","rising","risen","rise"]]},{"t":" from 5% "},{"a":["to"],"rows":[["at","of","by","to"]]},{"t":" as much as 40% on humid days"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"c","segs":[{"t":"This pattern "},{"a":["is","was"],"rows":[["be","was","is","are"]]},{"t":" consistent "},{"a":["with"],"rows":[["with","for","to","by"]]},{"t":" "},{"a":["the","a"],"rows":[["an","blank","a","the"]]},{"t":" report by Lee (2021)"},{"p":1,"a":[","]},{"t":" "},{"a":["who","which"],"rows":[["which","whom","who","that"]]},{"t":" found that low-cost sensors overestimated PM2.5 by up to 30%"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"d","segs":[{"t":"Unlike our study"},{"p":1,"a":[","]},{"t":" "},{"a":["however"],"rows":[["whatever","how","however","whenever"],["thereby","therefore","there","therefor"]]},{"p":1,"a":[","]},{"t":" that study "},{"a":["did"],"rows":[["does","do","did","done"]]},{"t":" not correct "},{"a":["for"],"rows":[["of","to","for","with"]]},{"t":" humidity"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"e","segs":[{"t":"This difference in method "},{"a":["may","might"],"rows":[["will","must","may","might"]]},{"t":" "},{"a":["explain"],"rows":[["explains","explaining","explained","explain"]]},{"t":" "},{"a":["why"],"rows":[["which","how","what","why"]]},{"t":" Lee found "},{"a":["larger"],"rows":[["larger","large","largely","largest"]]},{"t":" errors than we did"},{"p":1,"a":["."]}],"closing":true}]}</script><div class="pform"><p class="pline">This item works on screen only.</p></div><div class="wbody"></div><div class="qfb"><p class="qfa"><span class="al">The paragraph</span> <span class="rd">Low-cost sensors can measure PM2.5 reliably once their readings are corrected for humidity. After the correction, our sensors remained within 5% of the reference station over 12 months (r&nbsp;=&nbsp;0.94). Without this correction, the error rose from 5% to as much as 40% on humid days. This pattern is consistent with the report by Lee (2021), who found that low-cost sensors overestimated PM2.5 by up to 30%. Unlike our study, however, that study did not correct for humidity. This difference in method may explain why Lee found larger errors than we did.</span></p><ul class="qwhy"><li><span class="rd">A Discussion paragraph: the claim, our evidence, what happens without the correction, the study that seems to disagree, and the answer to it.</span></li><li><span class="rd">Each sentence points back to the one before: <i>from 5%</i>, <i>this pattern</i>, <i>that study</i>, <i>this difference in method</i>.</span></li><li><span class="rd">Lee is named fairly (<i>found</i>; a comma before <i>who</i> or <i>which</i>, never <i>that</i>), and the answer is a feature of the study, hedged with <i>may</i>.</span></li></ul></div></div>
+<div class="qb qwrite" data-topic="6.1–6.6" data-max="15" data-weight="6"><div class="qn noref">Item 26<span class="qtop"> · Topic 6.1–6.6</span></div><p class="qtask"><span class="sonly">Choose the topic sentence. Then, for each sentence, choose its idea from the notes and type it.</span><span class="ponly">Write the paragraph.</span></p><script type="application/json" class="wdata">{"notes":[{"id":"e","t":"this difference in method: a likely reason for Lee's larger errors"},{"id":"a","t":"after humidity correction: within 5% of the reference station over 12 months (r = 0.94)"},{"id":"c","t":"Lee (2021): low-cost sensors overestimated PM2.5 by up to 30%"},{"id":"d","t":"Lee (2021): no correction for humidity"},{"id":"b","t":"without the correction: error up to 40% on humid days"}],"opts":[{"t":"Air pollution has become a serious health problem in many Asian cities.","ok":false,"why":"Too wide: a whole book could support it."},{"t":"On 3 March, one of our roadside sensors read 41 µg/m³ at noon.","ok":false,"why":"Too narrow: one reading, with nothing left to support."},{"t":"Low-cost sensors measure PM2.5 reliably once corrected for humidity.","ok":true,"why":""},{"t":"Low-cost sensors are now cheap enough for every school to install.","ok":false,"why":"Off the point: the notes are about accuracy, not cost."}],"sents":[{"note":"a","segs":[{"t":"After the correction"},{"p":1,"a":[",",""]},{"t":" our sensors "},{"a":["remained","stayed","were"],"rows":[["stayed","stay","stays","staying"],["remains","remained","remaining","remain"],["were","are","was","is"]]},{"t":" within 5% of "},{"a":["the"],"rows":[["a","an","blank","the"]]},{"t":" reference station over 12 months (r&nbsp;=&nbsp;0.94)"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"b","segs":[{"t":"Without this correction"},{"p":1,"a":[",",""]},{"t":" the error "},{"a":["rose","increased"],"rows":[["increase","increases","increased","increasing"],["fall","fallen","fell","falling"],["rose","rising","risen","rise"]]},{"t":" from 5% "},{"a":["to"],"rows":[["at","of","by","to"]]},{"t":" as much as 40% on humid days"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"c","segs":[{"t":"This pattern "},{"a":["is","was"],"rows":[["be","was","is","are"]]},{"t":" consistent "},{"a":["with"],"rows":[["with","for","to","by"]]},{"t":" "},{"a":["the","a"],"rows":[["an","blank","a","the"]]},{"t":" report by Lee (2021)"},{"p":1,"a":[","]},{"t":" "},{"a":["who","which"],"rows":[["which","whom","who","that"]]},{"t":" found that low-cost sensors overestimated PM2.5 by up to 30%"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"d","segs":[{"t":"Unlike our study"},{"p":1,"a":[","]},{"t":" "},{"a":["however"],"rows":[["whatever","how","however","whenever"],["thereby","therefore","there","therefor"]]},{"p":1,"a":[","]},{"t":" that study "},{"a":["did"],"rows":[["does","do","did","done"]]},{"t":" not correct "},{"a":["for"],"rows":[["of","to","for","with"]]},{"t":" humidity"},{"p":1,"a":[".",";"]}],"closing":false},{"note":"e","segs":[{"t":"This difference in method "},{"a":["may","might"],"rows":[["will","must","may","might"]]},{"t":" "},{"a":["explain"],"rows":[["explains","explaining","explained","explain"]]},{"t":" "},{"a":["why"],"rows":[["which","how","what","why"]]},{"t":" Lee found "},{"a":["larger"],"rows":[["larger","large","largely","largest"]]},{"t":" errors than we did"},{"p":1,"a":["."]}],"closing":true}]}</script><div class="pform"><p class="pline">This item works on screen only.</p></div><div class="wbody"></div><div class="qfb"><p class="qfa"><span class="al">The paragraph</span> <span class="rd">Low-cost sensors measure PM2.5 reliably once corrected for humidity. After the correction, our sensors remained within 5% of the reference station over 12 months (r&nbsp;=&nbsp;0.94). Without this correction, the error rose from 5% to as much as 40% on humid days. This pattern is consistent with the report by Lee (2021), who found that low-cost sensors overestimated PM2.5 by up to 30%. Unlike our study, however, that study did not correct for humidity. This difference in method may explain why Lee found larger errors than we did.</span></p><ul class="qwhy"><li><span class="rd">A Discussion paragraph: the claim, our evidence, what happens without the correction, the study that seems to disagree, and the answer to it.</span></li><li><span class="rd">Each sentence points back to the one before: <i>from 5%</i>, <i>this pattern</i>, <i>that study</i>, <i>this difference in method</i>.</span></li><li><span class="rd">Lee is named fairly (<i>found</i>; a comma before <i>who</i> or <i>which</i>, never <i>that</i>), and the answer is a feature of the study, hedged with <i>may</i>.</span></li></ul></div></div>
 </div>
 </div>
 
@@ -1334,12 +1354,12 @@ html.night .k{color:var(--paper)}
 
 <p>The student's paragraph uses every skill of this unit:</p>
 <ol>
-<li><b><a class="xref" href="#t6.6">Topic 6.6</a></b> cuts the empty warm-up (<i>Nowadays, health is very important</i>) and the empty <i>From Table 4.3, it was found that</i>.</li>
-<li><b><a class="xref" href="#t6.1">Topic 6.1</a></b> puts the point first: older patients had higher HbA1c.</li>
-<li><b><a class="xref" href="#t6.2">Topic 6.2</a></b> keeps the key term (<i>patients</i>, not <i>subjects</i>) and gives the key numbers, not all of them.</li>
-<li><b><a class="xref" href="#t6.4">Topic 6.4</a></b> starts a new paragraph for the second point: walking.</li>
-<li><b><a class="xref" href="#t6.5">Topic 6.5</a></b> uses one linker for the other side: <i>Although …</i>, with no <i>but</i>.</li>
-<li><b><a class="xref" href="#t6.3">Topic 6.3</a></b> drops <i>In conclusion</i>, which only repeated the point.</li>
+<li><b><a class="xref" href="unit6-6.html#t6.6">Topic 6.6</a></b> cuts the empty warm-up (<i>Nowadays, health is very important</i>) and the empty <i>From Table 4.3, it was found that</i>.</li>
+<li><b><a class="xref" href="unit6-1.html#t6.1">Topic 6.1</a></b> puts the point first: older patients had higher HbA1c.</li>
+<li><b><a class="xref" href="unit6-2.html#t6.2">Topic 6.2</a></b> keeps the key term (<i>patients</i>, not <i>subjects</i>) and gives the key numbers, not all of them.</li>
+<li><b><a class="xref" href="unit6-4.html#t6.4">Topic 6.4</a></b> starts a new paragraph for the second point: walking.</li>
+<li><b><a class="xref" href="unit6-5.html#t6.5">Topic 6.5</a></b> uses one linker for the other side: <i>Although …</i>, with no <i>but</i>.</li>
+<li><b><a class="xref" href="unit6-3.html#t6.3">Topic 6.3</a></b> drops <i>In conclusion</i>, which only repeated the point.</li>
 </ol>
 
 <p>Together:</p>
@@ -1368,12 +1388,12 @@ html.night .k{color:var(--paper)}
 <!-- ============ Milestone ============ -->
 
 <div class="mbox" id="task">
-<p class="mq">Milestone 6 is being prepared.</p>
+<p class="mq">Are you ready for the milestone challenge?</p>
+<div class="btnrow"><a class="btnlink" href="unit6-exam.html">Go to Milestone 6 →</a></div>
 </div>
 
-<section class="glossary"><h3>Key terms in this unit · English–Thai</h3><ul class="glist"><li><b>topic sentence</b> <span class="e" lang="th">ประโยคใจความสำคัญ</span></li><li><b>supporting sentence</b> <span class="e" lang="th">ประโยคสนับสนุน</span></li><li><b>closing sentence</b> <span class="e" lang="th">ประโยคปิดย่อหน้า</span></li><li><b>concession</b> <span class="e" lang="th">การยอมรับข้อโต้แย้ง</span></li></ul></section>
-
-<nav class="pnav"><a href="appendix5.html">← Appendix 5</a><a href="appendix6.html">Appendix 6 →</a></nav>
+<section class="glossary"><h3>Key terms in this unit · English–Thai</h3><ul class="glist"><li><b>topic sentence</b> <span class="e" lang="th">ประโยคใจความสำคัญ</span></li><li><b>supporting sentence</b> <span class="e" lang="th">ประโยคสนับสนุน</span></li><li><b>closing sentence</b> <span class="e" lang="th">ประโยคปิดย่อหน้า</span></li><li><b>concession</b> <span class="e" lang="th">การยอมรับข้อโต้แย้ง</span></li></ul></section></div>
+<nav class="pnav"><a href="appendix5.html">← Appendix 5</a><a href="unit6-1.html">Topic 6.1 →</a></nav>
 </div></div>
 
 <div class="bar" role="toolbar">
@@ -1672,7 +1692,7 @@ html.night .k{color:var(--paper)}
       if(done<its.length){ out.innerHTML='<b>'+score+'</b> '+(score===1?'point':'points')+' so far · '+done+' of '+its.length+' items done'; return; }
       var pct=score/max, topics=Object.keys(review).sort();
       out.innerHTML='<b>'+score+' / '+max+'</b> ('+Math.round(pct*100)+'%) · Grade <b class="grade">'+bandOf(pct)[0]+'</b> '+bandOf(pct)[1]+(blank?' ('+blank+' blanks left empty.)':'')+
-        (topics.length?'<br>Review in the unit:<br>'+topics.map(function(t){return '<a class="xref" href="'+tpage+'#t'+t+'">Topic '+t+'</a>'}).join(''):'');
+        (topics.length?'<br>Review in the unit:<br>'+topics.map(function(t){var p=t.split('.');return '<a class="xref" href="unit'+p[0]+'-'+p[1]+'.html#t'+t+'">Topic '+t+'</a>'}).join(''):'');
       if(mode==='exam'){ if(!q._review){ var hd=q.querySelector('.xhead');
           if(hd) hd.innerHTML='<b>Round '+q._round+' · attempt '+q._k+' of '+MAXA+'</b>'+(q._who?' · '+esc(q._who.name):'')+' · finished with grade <b class="grade">'+bandOf(pct)[0]+'</b>.';
           var xc=q.querySelector('.xcert'); if(xc) xc.hidden=false; } }
@@ -1856,6 +1876,8 @@ html.night .k{color:var(--paper)}
       // Write the paragraph (Type D). Layout: task, editor (topic sentence first), current step, keyboard, notes, solution.
       var D=JSON.parse(it.querySelector('.wdata').textContent), body=it.querySelector('.wbody'), N=D.sents.length, L='ABCDEFGH';
       var RIGHT=D.opts.filter(function(o){return o.ok})[0], st;
+      // the four topic sentences show in a new order on each page load (saved answers keep the original index)
+      var OPERM=D.opts.map(function(o,i){ return i; }); for(var oi=OPERM.length-1;oi>0;oi--){ var oj=Math.floor(Math.random()*(oi+1)), ot=OPERM[oi]; OPERM[oi]=OPERM[oj]; OPERM[oj]=ot; }
       var CARET='<span class="wcaret" aria-hidden="true"></span>';
       function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
       function lc(x){ return String(x).toLowerCase().replace(/\s+/g,' ').trim(); }
@@ -1865,7 +1887,7 @@ html.night .k{color:var(--paper)}
         if(j>0) b.push([j-1,D.sents[j-1].segs.length-1]);
         sg.forEach(function(x,i){ if(x.a&&(i<sg.length-1||j===N-1)) b.push([j,i]); }); return b; }
       function init(){ st={phase:'topic',j:0,score:0,fill:D.sents.map(function(x){ return x.segs.map(function(){ return null; }); }),
-          mark:D.sents.map(function(x){ return x.segs.map(function(){ return 0; }); }),stage:[],idea:0,cur:0,tok:[],shift:false,noteSt:{},topicSel:-1,shown:{},fb:null,lastWrong:null};
+          mark:D.sents.map(function(x){ return x.segs.map(function(){ return 0; }); }),stage:[],idea:0,cur:0,tok:[],shift:false,noteSt:{},topicSel:-1,shown:{},fb:null,lastWrong:null,log:{topic:-1,ideas:[],typed:[]},miss:{}};
         it._res=null; it.classList.remove('checked','right'); it.querySelectorAll(':scope>.qfb .rd').forEach(function(r){r.classList.remove('shown')}); render(); }
       function val(j,i){ var v=st.fill[j][i]; return v==null?null:v; }
       // a sentence starts with a capital after the topic sentence or a full stop; after ; , : it starts in lowercase
@@ -1924,7 +1946,7 @@ html.night .k{color:var(--paper)}
         if(st.fb) body.appendChild(el('p','wnote '+st.fb[0],st.fb[1]));
         // 3. the keyboard: topic options, or the keys for the current blank
         if(st.phase==='topic'){ var ob=el('div','wopts');
-          D.opts.forEach(function(o,i){ var b=el('button','wopt',o.t); b.type='button'; b.addEventListener('click',function(){ pickTopic(i); }); ob.appendChild(b); }); body.appendChild(ob); }
+          OPERM.forEach(function(i){ var o=D.opts[i], b=el('button','wopt',o.t); b.type='button'; b.addEventListener('click',function(){ pickTopic(i); }); ob.appendChild(b); }); body.appendChild(ob); }
         if(st.phase==='type'){
           var B=blanksOf(st.j), full=st.cur>=B.length, x=full?null:D.sents[B[st.cur][0]].segs[B[st.cur][1]];
           var k=el('div','qkeys wkeys'+(x&&x.p?' wkp':''),x?keysHtml(x):''); body.appendChild(k);
@@ -1939,13 +1961,13 @@ html.night .k{color:var(--paper)}
           b.disabled=st.phase!=='idea'||!!st.noteSt[n.id]; b.addEventListener('click',function(){ pickIdea(n.id); }); li.appendChild(b); ul.appendChild(li); });
         nb.appendChild(ul); body.appendChild(nb);
       }
-      function pickTopic(i){ st.topicSel=i; var o=D.opts[i];
+      function pickTopic(i){ st.topicSel=i; st.log.topic=i; var o=D.opts[i]; if(!o.ok) st.miss['6.1']=1;
         if(o.ok){ st.score++; st.fb=null; } else st.fb=['wbadn',o.why];
         st.stage[0]=o.ok?1:0;
         st.phase='idea'; st.j=0; render(); autoLast(); }
       // the last idea is the only note left: it is chosen for the student and not scored
-      function autoLast(){ if(st.j===N-1&&N>1){ var id=D.sents[st.j].note; st.noteSt[id]='ok'; st.lastWrong=null; st.phase='type'; st.cur=0; st.tok=[]; st.shift=false; render(); } }
-      function pickIdea(id){ var want=D.sents[st.j].note;
+      function autoLast(){ if(st.j===N-1&&N>1){ var id=D.sents[st.j].note; st.noteSt[id]='ok'; st.log.ideas[st.j]=id; st.lastWrong=null; st.phase='type'; st.cur=0; st.tok=[]; st.shift=false; render(); } }
+      function pickIdea(id){ var want=D.sents[st.j].note; st.log.ideas[st.j]=id; if(id!==want) st.miss['6.2']=1;
         if(id===want){ st.score++; st.idea=1; st.noteSt[id]='ok'; st.fb=null; st.lastWrong=null; }
         else { st.idea=0; st.noteSt[want]='missed'; st.lastWrong=id;
           st.fb=['wbadn','Not this note now. The next idea is <b>'+D.notes.filter(function(n){return n.id===want})[0].t+'</b>.']; }
@@ -1959,7 +1981,7 @@ html.night .k{color:var(--paper)}
         if(st.tok.length){ st.tok.pop(); render(); return; }
         if(st.cur>0){ st.cur--; var b=B[st.cur]; st.fill[b[0]][b[1]]=null; render(); } }
       function clearSent(){ blanksOf(st.j).forEach(function(b){ st.fill[b[0]][b[1]]=null; }); st.cur=0; st.tok=[]; st.shift=false; render(); }
-      function checkSent(){ var B=blanksOf(st.j), ok=0, op={};
+      function checkSent(){ var B=blanksOf(st.j), ok=0, op={}; st.log.typed[st.j]=B.map(function(b){ return st.fill[b[0]][b[1]]; });
         // which blank opens each sentence (needs a capital after a full stop, lowercase after ; , :) — judged on what was typed
         [st.j-1,st.j].forEach(function(j){ if(j>=0){ op[j]=openerOf(j); } });
         var capOf={}; [st.j-1,st.j].forEach(function(j){ if(j>=0) capOf[j]=capAt(j); });
@@ -1970,13 +1992,19 @@ html.night .k{color:var(--paper)}
           if(good){ ok++; st.mark[b[0]][b[1]]=1; st.fill[b[0]][b[1]]=x.p?raw:v; }
           else { st.mark[b[0]][b[1]]=2; st.shown[b[0]+'.'+b[1]]=raw||''; st.fill[b[0]][b[1]]=x.a[0]; } });
         var pts=ok===B.length?2:ok*2>=B.length?1:0; st.score+=pts;
+        if(ok<B.length) st.miss[D.sents[st.j].closing?'6.3':(st.j===0?'6.2':'6.5')]=1;   // typing slips: support, answer and links, or the closing
         st.stage[st.j+1]=pts+(st.j<N-1?st.idea:0); st.idea=0; st.fb=null;
         st.j++; st.cur=0; st.tok=[]; st.shift=false;
         if(st.j<N){ st.phase='idea'; render(); autoLast(); return; }
         st.phase='done'; render(); finish(); }
-      function finish(){ it._res={score:st.score,max:+it.dataset.max,blank:0}; it.classList.add('checked');
+      function finish(){ it._res={score:st.score,max:+it.dataset.max,blank:0,miss:Object.keys(st.miss)}; it.classList.add('checked');
         it.querySelectorAll(':scope>.qfb .rd').forEach(function(r){r.classList.add('shown')}); done1(it); }
-      it._reset=init; it._state=function(){ return null; }; it._restore=function(){ finish(); };
+      it._reset=init; it._state=function(){ return JSON.parse(JSON.stringify(st.log)); };
+      // replay a saved attempt: the same topic sentence, ideas and typing, checked again
+      it._restore=function(x){ init(); if(!x||x.topic==null||x.topic<0){ st.phase='done'; render(); finish(); return; }
+        pickTopic(x.topic);
+        for(var j=0;j<N&&st.phase!=='done';j++){ if(st.phase==='idea') pickIdea((x.ideas||[])[j]||D.notes[0].id);
+          var B=blanksOf(st.j), T=(x.typed||[])[j]||[]; B.forEach(function(b,k){ st.fill[b[0]][b[1]]=T[k]==null?'':T[k]; }); st.cur=B.length; checkSent(); } };
       init();
     });
     items.filter(function(it){return it.classList.contains('qmulti')}).forEach(function(it){
@@ -2093,7 +2121,7 @@ html.night .k{color:var(--paper)}
       var per=+q.dataset.per||6, tasks=Array.prototype.slice.call(q.querySelectorAll('.xtask')), head=q.querySelector('.xhead');
       var shuffle=function(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; };
       var byTopic=function(x,y){ return x.dataset.topic<y.dataset.topic?-1:x.dataset.topic>y.dataset.topic?1:0; };
-      items.forEach(function(it){ var t=(it.querySelector('.qth')||{textContent:''}).textContent+'|'+it.querySelector('.qline').textContent, h=0;
+      items.forEach(function(it){ var t=(it.querySelector('.qth')||{textContent:''}).textContent+'|'+(it.querySelector('.qline')||it.querySelector('.wdata')).textContent, h=0;
         for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; it.dataset.id=(h>>>0).toString(36); });
       var show=function(list){
         items.forEach(function(it){ it._reset(); it.classList.remove('unans'); it.hidden=list.indexOf(it)<0; });
@@ -2107,6 +2135,13 @@ html.night .k{color:var(--paper)}
       var draw=function(usedIds){ var pick=[], topics={}, credit={};
         var fresh=function(list){ var u=list.filter(function(it){ return !usedIds[it.dataset.id]; }), o=list.filter(function(it){ return usedIds[it.dataset.id]; });
           return shuffle(u).concat(shuffle(o)); };
+        // Unit 6 on: data-multi multi-step items for each skill, then data-writes Write-the-paragraph items
+        var nMulti=+q.dataset.multi||0;
+        if(nMulti){ var ms=items.filter(function(it){ return it.classList.contains('qmulti'); }), tp={};
+          ms.forEach(function(it){ tp[it.dataset.topic]=1; });
+          Object.keys(tp).sort().forEach(function(t){ fresh(ms.filter(function(it){ return it.dataset.topic===t; })).slice(0,nMulti).forEach(function(it){ pick.push(it); }); });
+          var ws=fresh(items.filter(function(it){ return it.classList.contains('qwrite'); })).slice(0,+q.dataset.writes||1);
+          return pick.sort(byTopic).concat(ws); }
         var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara')&&!t.querySelector('.qpref')&&!t.querySelector('.qbrk')&&!t.querySelector('.qflow'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
         var bTask=tasks.filter(function(t){ return t.querySelector('.qbrk,.qflow'); })[0], nBrks=+q.dataset.brks||0;
         var pTask=tasks.filter(function(t){ return t.querySelector('.qpref'); })[0], nPrefs=+q.dataset.prefs||2;

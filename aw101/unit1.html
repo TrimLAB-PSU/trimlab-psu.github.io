@@ -617,6 +617,24 @@ ul.units ol li{display:flex;gap:10px;padding:1px 0}
 ul.units ol li span:first-child{font-family:var(--sans);color:var(--accent);font-weight:600;width:2.3em;flex:none}
 ul.units ol li span:last-child{margin-left:auto;color:var(--muted);font-family:var(--sans);font-size:13.5px;flex:none;padding-left:8px}
 .soon{font-family:var(--sans);font-size:13px;color:var(--muted)}
+/* unit front page and topic pages: the list of the unit's pages; the whole unit sits in .unitall, shown only in print */
+.unitall{display:none}
+.umap{margin:26px 0 8px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}
+.umap .umh{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--accent);padding:10px 16px;border-bottom:1px solid var(--rule)}
+.umap .umh a{color:inherit}
+.umap ol{list-style:none;margin:0;padding:0}
+.umap li+li{border-top:1px solid var(--rule)}
+.umap li a{display:flex;gap:12px;align-items:baseline;padding:10px 16px;color:var(--ink);text-decoration:none}
+.umap li a:hover{background:rgba(127,127,127,.08)}
+.umap li.on a{background:rgba(127,127,127,.1)}
+.umap li.on .tt{font-weight:600}
+.umap .no{font-family:var(--sans);font-weight:600;color:var(--accent);width:2.6em;flex:none;font-size:14px}
+.umap .tt{flex:1;font-size:15.5px;line-height:1.45}
+.umap .th{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.umap .mn{font-family:var(--sans);font-size:13px;color:var(--muted);flex:none}
+.umap .umnote{font-family:var(--sans);font-size:13px;color:var(--muted);margin:0;padding:9px 16px;border-top:1px solid var(--rule)}
+.stephd .lab a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+@media print{.unitall{display:block}.umap{display:none!important}}
 @media print{.topnav,.pnav,#tmenu{display:none!important} ol.exl.two{columns:auto} .practice{break-inside:auto} .practice .tag,.practice .do{break-after:avoid}}
 
 /* ===== color themes, shared by the contents page and every unit page =====
@@ -697,7 +715,7 @@ html.night .k{color:var(--paper)}
 
 <!-- ============ 1.1 ============ -->
 
-<div class="stephd" id="t1.1"><div class="rail"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="lab">Topic 1.1 · 15 min</div><h2>Parts of speech</h2><div class="en" lang="th">ชนิดของคำ</div></div>
+<nav class="umap noprint"><div class="umh">In this unit</div><ol><li><a href="unit1-1.html"><span class="no">1.1</span><span class="tt">Parts of speech<span class="th" lang="th">ชนิดของคำ</span></span><span class="mn">15 min</span></a></li><li><a href="unit1-2.html"><span class="no">1.2</span><span class="tt">Word families<span class="th" lang="th">ตระกูลคำ</span></span><span class="mn">25 min</span></a></li><li><a href="unit1-3.html"><span class="no">1.3</span><span class="tt">Adjectives and adverbs in use<span class="th" lang="th">การใช้คำคุณศัพท์และคำกริยาวิเศษณ์</span></span><span class="mn">20 min</span></a></li><li><a href="unit1-4.html"><span class="no">1.4</span><span class="tt">Countable and uncountable nouns<span class="th" lang="th">คำนามนับได้และนับไม่ได้</span></span><span class="mn">25 min</span></a></li><li><a href="unit1-5.html"><span class="no">1.5</span><span class="tt">Articles: a, an, the or no article<span class="th" lang="th">คำนำหน้านาม</span></span><span class="mn">30 min</span></a></li><li><a href="unit1-6.html"><span class="no">1.6</span><span class="tt">Thai Corner: from การ/ความ to English<span class="th" lang="th">มุมคนไทย · จาก การ/ความ สู่ภาษาอังกฤษ</span></span><span class="mn">20 min</span></a></li><li><a href="unit1-wrap.html"><span class="no">W1</span><span class="tt">Wrap-up<span class="th" lang="th">สรุปท้ายหน่วย</span></span></a></li><li><a href="unit1-exam.html"><span class="no">M1</span><span class="tt">Milestone 1<span class="th" lang="th">หมุดหมายที่ 1 · แบบทดสอบท้ายหน่วย</span></span></a></li><li><a href="appendix1.html"><span class="no">A1</span><span class="tt">Appendix 1<span class="th" lang="th">ภาคผนวก 1</span></span></a></li></ol><p class="umnote">Print from this page to print the whole unit. Print from a topic page to print only that topic.</p></nav><div class="unitall"><div class="stephd" id="t1.1"><div class="rail"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="lab">Topic 1.1 · 15 min</div><h2>Parts of speech</h2><div class="en" lang="th">ชนิดของคำ</div></div>
 
 <p class="skill"><b>Skill</b> Fit a word to its job: write the same idea with the form the sentence needs.</p>
 
@@ -719,7 +737,7 @@ html.night .k{color:var(--paper)}
 </tbody></table></div>
 </div>
 
-<p>The four names have Thai equivalents: noun<button class="glref" aria-controls="gl1" aria-expanded="false" title="noun">TH</button><span class="gln" id="gl1"><span class="glh">noun</span><span class="glt" lang="th">คำนาม</span>Dictionaries mark it <i>n</i>. Learner dictionaries also mark it [C] countable or [U] uncountable, which you need in <a class="xref" href="#t1.4">Topic 1.4</a>.</span>, verb<button class="glref" aria-controls="gl2" aria-expanded="false" title="verb">TH</button><span class="gln" id="gl2"><span class="glh">verb</span><span class="glt" lang="th">คำกริยา</span>Marked <i>v</i>. A verb can change for tense (<i>rise, rose, risen</i>) and for a singular subject (<i>rises</i>).</span>, adjective<button class="glref" aria-controls="gl3" aria-expanded="false" title="adjective">TH</button><span class="gln" id="gl3"><span class="glh">adjective</span><span class="glt" lang="th">คำคุณศัพท์</span>Marked <i>adj</i>. English adjectives never take a plural <i>-s</i>: <i>three different methods</i>, not <i>differents</i>.</span> and adverb<button class="glref" aria-controls="gl4" aria-expanded="false" title="adverb">TH</button><span class="gln" id="gl4"><span class="glh">adverb</span><span class="glt" lang="th">คำกริยาวิเศษณ์</span>Marked <i>adv</i>. Most end in <i>-ly</i>, but not all: <i>fast, hard, well</i> are adverbs too.</span>. When you are not sure which form to use, the position of the word decides.</p>
+<p>The four names have Thai equivalents: noun<button class="glref" aria-controls="gl1" aria-expanded="false" title="noun">TH</button><span class="gln" id="gl1"><span class="glh">noun</span><span class="glt" lang="th">คำนาม</span>Dictionaries mark it <i>n</i>. Learner dictionaries also mark it [C] countable or [U] uncountable, which you need in <a class="xref" href="unit1-4.html#t1.4">Topic 1.4</a>.</span>, verb<button class="glref" aria-controls="gl2" aria-expanded="false" title="verb">TH</button><span class="gln" id="gl2"><span class="glh">verb</span><span class="glt" lang="th">คำกริยา</span>Marked <i>v</i>. A verb can change for tense (<i>rise, rose, risen</i>) and for a singular subject (<i>rises</i>).</span>, adjective<button class="glref" aria-controls="gl3" aria-expanded="false" title="adjective">TH</button><span class="gln" id="gl3"><span class="glh">adjective</span><span class="glt" lang="th">คำคุณศัพท์</span>Marked <i>adj</i>. English adjectives never take a plural <i>-s</i>: <i>three different methods</i>, not <i>differents</i>.</span> and adverb<button class="glref" aria-controls="gl4" aria-expanded="false" title="adverb">TH</button><span class="gln" id="gl4"><span class="glh">adverb</span><span class="glt" lang="th">คำกริยาวิเศษณ์</span>Marked <i>adv</i>. Most end in <i>-ly</i>, but not all: <i>fast, hard, well</i> are adverbs too.</span>. When you are not sure which form to use, the position of the word decides.</p>
 
 <div class="box rule" id="rule-1.1-2"><div class="bt">Rule 1.1-2 The position test</div>
 <ol>
@@ -770,7 +788,7 @@ html.night .k{color:var(--paper)}
 </ol>
 </div>
 
-<p>Endings often show the part of speech: <i>-ment</i> and <i>-tion</i> make nouns, <i>-ize</i> makes verbs, <i>-ive</i> makes adjectives. <a class="xref" href="#t1.2">Topic 1.2</a> lists more.</p>
+<p>Endings often show the part of speech: <i>-ment</i> and <i>-tion</i> make nouns, <i>-ize</i> makes verbs, <i>-ive</i> makes adjectives. <a class="xref" href="unit1-2.html#t1.2">Topic 1.2</a> lists more.</p>
 
 <h3 class="subpart">Review · Flashcards and quick check</h3>
 
@@ -999,7 +1017,7 @@ html.night .k{color:var(--paper)}
 
 <div class="box rule" id="rule-1.4-1"><div class="bt">Rule 1.4-1 Two kinds of noun</div>
 <ul>
-<li><b>Countable nouns</b><button class="glref" aria-controls="gl8" aria-expanded="false" title="countable noun">TH</button><span class="gln" id="gl8"><span class="glh">countable noun</span><span class="glt" lang="th">คำนามนับได้</span>Marked [C] in learner dictionaries. Some nouns are [C] in one meaning and [U] in another: <i>a paper</i> (an article) but <i>paper</i> (the material).</span> have a singular and a plural: <i>a student, two students</i>. A singular countable noun never stands alone (<a class="xref" href="#t1.5">Topic 1.5</a>).</li>
+<li><b>Countable nouns</b><button class="glref" aria-controls="gl8" aria-expanded="false" title="countable noun">TH</button><span class="gln" id="gl8"><span class="glh">countable noun</span><span class="glt" lang="th">คำนามนับได้</span>Marked [C] in learner dictionaries. Some nouns are [C] in one meaning and [U] in another: <i>a paper</i> (an article) but <i>paper</i> (the material).</span> have a singular and a plural: <i>a student, two students</i>. A singular countable noun never stands alone (<a class="xref" href="unit1-5.html#t1.5">Topic 1.5</a>).</li>
 <li><b>Uncountable nouns</b><button class="glref" aria-controls="gl9" aria-expanded="false" title="uncountable noun">TH</button><span class="gln" id="gl9"><span class="glh">uncountable noun</span><span class="glt" lang="th">คำนามนับไม่ได้</span>Marked [U]. Also called mass nouns or non-count nouns in some grammar books.</span> have no plural and take a singular verb: <i>information, research, evidence, advice, equipment, knowledge, feedback, progress, traffic, pollution</i>.</li>
 <li>To count an uncountable idea, use another word: <i>a study</i> (not <i>a research</i>), <i>a piece of evidence</i>, <i>a piece of advice</i>.<button class="fnref" aria-controls="sn3" aria-expanded="false">3</button><span class="sn" id="sn3"><span class="n">3</span><i>Research</i> is also a verb, and then <i>-s</i> is fine: <i>She researches rice diseases.</i> The noun is still uncountable.</span></li>
 <li>Some academic words have irregular plurals: <i>criterion → criteria, phenomenon → phenomena, analysis → analyses, hypothesis → hypotheses</i>.</li>
@@ -1178,7 +1196,7 @@ html.night .k{color:var(--paper)}
 
 <div class="thaic">
 <div class="tag">Thai note</div>
-<p>Thai makes nouns easily: <b><span lang="th">การ</span> + verb</b> and <b><span lang="th">ความ</span> + adjective</b>. English has no single word that does this. Each English noun has its own ending from <a class="xref" href="#t1.2">Topic 1.2</a>, and you have to learn it.</p>
+<p>Thai makes nouns easily: <b><span lang="th">การ</span> + verb</b> and <b><span lang="th">ความ</span> + adjective</b>. English has no single word that does this. Each English noun has its own ending from <a class="xref" href="unit1-2.html#t1.2">Topic 1.2</a>, and you have to learn it.</p>
 </div>
 
 <h3 class="subpart">Part 1 · การ and ความ</h3>
@@ -1194,7 +1212,7 @@ html.night .k{color:var(--paper)}
 <div class="example" id="ex-1.6-1">
 <div class="tag">Example 1.6-1 From Thai to English</div>
 <ul class="pairs">
-<li><span lang="th">การพัฒนา</span> → <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>the developing</i></span> → <span class="rd"><i>development</i></span> <span class="exwhy">The noun ending <i>-ment</i> from <a class="xref" href="#rule-1.2-1">Rule 1.2-1</a>.</span></li>
+<li><span lang="th">การพัฒนา</span> → <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>the developing</i></span> → <span class="rd"><i>development</i></span> <span class="exwhy">The noun ending <i>-ment</i> from <a class="xref" href="unit1-2.html#rule-1.2-1">Rule 1.2-1</a>.</span></li>
 <li><span lang="th">ความปลอดภัย</span> → <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>the safe</i></span> → <span class="rd"><i>safety</i></span> <span class="exwhy">The noun form of <i>safe</i>.</span></li>
 <li><span lang="th">ทำการวิเคราะห์ข้อมูล</span> → <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>We made an analysis of the data.</i></span> → <span class="rd"><i>We analyzed the data.</i></span> <span class="exwhy">One verb replaces <i>made an analysis of</i>.</span></li>
 <li><span lang="th">มีการเพิ่มขึ้นของราคา</span> → <span class="xw"><span class="mk" aria-label="wrong">✗</span> <i>There was an increasing of the price.</i></span> → <span class="rd"><i>Prices increased.</i></span> <span class="exwhy">The noun becomes the subject and <i>increase</i> becomes its verb.</span></li>
@@ -1282,14 +1300,16 @@ html.night .k{color:var(--paper)}
 </div>
 </div>
 
+
+
 <h3>Back to the opening example</h3>
 
 <p>The unit began with <span lang="th">การพัฒนาของเศรษฐกิจ</span> → <i>the developing of economy</i>. Three topics fix it:</p>
 
 <ol>
-<li><b><a class="xref" href="#t1.6">Topic 1.6</a></b> turns <i>the developing</i> into the real noun <i>development</i>.</li>
-<li><b><a class="xref" href="#t1.2">Topic 1.2</a></b> turns <i>of economy</i> into the adjective <i>economic</i>, placed before <i>development</i>.</li>
-<li><b><a class="xref" href="#t1.5">Topic 1.5</a></b> drops <i>the</i>, because the phrase is about development in general.</li>
+<li><b><a class="xref" href="unit1-6.html#t1.6">Topic 1.6</a></b> turns <i>the developing</i> into the real noun <i>development</i>.</li>
+<li><b><a class="xref" href="unit1-2.html#t1.2">Topic 1.2</a></b> turns <i>of economy</i> into the adjective <i>economic</i>, placed before <i>development</i>.</li>
+<li><b><a class="xref" href="unit1-5.html#t1.5">Topic 1.5</a></b> drops <i>the</i>, because the phrase is about development in general.</li>
 </ol>
 
 <p>The natural English phrase is <span class="rd"><i>economic development</i></span>.</p>
@@ -1303,9 +1323,8 @@ html.night .k{color:var(--paper)}
 <div class="btnrow"><a class="btnlink" href="unit1-exam.html">Go to Milestone 1 →</a></div>
 </div>
 
-<section class="glossary"><h3>Key terms in this unit · English–Thai</h3><ul class="glist"><li><b>noun</b> <span class="e" lang="th">คำนาม</span></li><li><b>verb</b> <span class="e" lang="th">คำกริยา</span></li><li><b>adjective</b> <span class="e" lang="th">คำคุณศัพท์</span></li><li><b>adverb</b> <span class="e" lang="th">คำกริยาวิเศษณ์</span></li><li><b>word family</b> <span class="e" lang="th">ตระกูลคำ</span></li><li><b>suffix</b> <span class="e" lang="th">หน่วยคำเติมท้าย, ปัจจัย</span></li><li><b>classifier</b> <span class="e" lang="th">ลักษณนาม</span></li><li><b>countable noun</b> <span class="e" lang="th">คำนามนับได้</span></li><li><b>uncountable noun</b> <span class="e" lang="th">คำนามนับไม่ได้</span></li><li><b>article</b> <span class="e" lang="th">คำนำหน้านาม</span></li><li><b>nominalization</b> <span class="e" lang="th">การทำให้เป็นคำนาม</span></li></ul></section>
-
-<nav class="pnav"><a href="register.html">← Register</a><a href="unit1-exam.html">Milestone 1 →</a></nav>
+<section class="glossary"><h3>Key terms in this unit · English–Thai</h3><ul class="glist"><li><b>noun</b> <span class="e" lang="th">คำนาม</span></li><li><b>verb</b> <span class="e" lang="th">คำกริยา</span></li><li><b>adjective</b> <span class="e" lang="th">คำคุณศัพท์</span></li><li><b>adverb</b> <span class="e" lang="th">คำกริยาวิเศษณ์</span></li><li><b>word family</b> <span class="e" lang="th">ตระกูลคำ</span></li><li><b>suffix</b> <span class="e" lang="th">หน่วยคำเติมท้าย, ปัจจัย</span></li><li><b>classifier</b> <span class="e" lang="th">ลักษณนาม</span></li><li><b>countable noun</b> <span class="e" lang="th">คำนามนับได้</span></li><li><b>uncountable noun</b> <span class="e" lang="th">คำนามนับไม่ได้</span></li><li><b>article</b> <span class="e" lang="th">คำนำหน้านาม</span></li><li><b>nominalization</b> <span class="e" lang="th">การทำให้เป็นคำนาม</span></li></ul></section></div>
+<nav class="pnav"><a href="register.html">← Register</a><a href="unit1-1.html">Topic 1.1 →</a></nav>
 </div></div>
 
 <div class="bar" role="toolbar">
@@ -1604,7 +1623,7 @@ html.night .k{color:var(--paper)}
       if(done<its.length){ out.innerHTML='<b>'+score+'</b> '+(score===1?'point':'points')+' so far · '+done+' of '+its.length+' items done'; return; }
       var pct=score/max, topics=Object.keys(review).sort();
       out.innerHTML='<b>'+score+' / '+max+'</b> ('+Math.round(pct*100)+'%) · Grade <b class="grade">'+bandOf(pct)[0]+'</b> '+bandOf(pct)[1]+(blank?' ('+blank+' blanks left empty.)':'')+
-        (topics.length?'<br>Review in the unit:<br>'+topics.map(function(t){return '<a class="xref" href="'+tpage+'#t'+t+'">Topic '+t+'</a>'}).join(''):'');
+        (topics.length?'<br>Review in the unit:<br>'+topics.map(function(t){var p=t.split('.');return '<a class="xref" href="unit'+p[0]+'-'+p[1]+'.html#t'+t+'">Topic '+t+'</a>'}).join(''):'');
       if(mode==='exam'){ if(!q._review){ var hd=q.querySelector('.xhead');
           if(hd) hd.innerHTML='<b>Round '+q._round+' · attempt '+q._k+' of '+MAXA+'</b>'+(q._who?' · '+esc(q._who.name):'')+' · finished with grade <b class="grade">'+bandOf(pct)[0]+'</b>.';
           var xc=q.querySelector('.xcert'); if(xc) xc.hidden=false; } }
@@ -1788,6 +1807,8 @@ html.night .k{color:var(--paper)}
       // Write the paragraph (Type D). Layout: task, editor (topic sentence first), current step, keyboard, notes, solution.
       var D=JSON.parse(it.querySelector('.wdata').textContent), body=it.querySelector('.wbody'), N=D.sents.length, L='ABCDEFGH';
       var RIGHT=D.opts.filter(function(o){return o.ok})[0], st;
+      // the four topic sentences show in a new order on each page load (saved answers keep the original index)
+      var OPERM=D.opts.map(function(o,i){ return i; }); for(var oi=OPERM.length-1;oi>0;oi--){ var oj=Math.floor(Math.random()*(oi+1)), ot=OPERM[oi]; OPERM[oi]=OPERM[oj]; OPERM[oj]=ot; }
       var CARET='<span class="wcaret" aria-hidden="true"></span>';
       function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
       function lc(x){ return String(x).toLowerCase().replace(/\s+/g,' ').trim(); }
@@ -1797,7 +1818,7 @@ html.night .k{color:var(--paper)}
         if(j>0) b.push([j-1,D.sents[j-1].segs.length-1]);
         sg.forEach(function(x,i){ if(x.a&&(i<sg.length-1||j===N-1)) b.push([j,i]); }); return b; }
       function init(){ st={phase:'topic',j:0,score:0,fill:D.sents.map(function(x){ return x.segs.map(function(){ return null; }); }),
-          mark:D.sents.map(function(x){ return x.segs.map(function(){ return 0; }); }),stage:[],idea:0,cur:0,tok:[],shift:false,noteSt:{},topicSel:-1,shown:{},fb:null,lastWrong:null};
+          mark:D.sents.map(function(x){ return x.segs.map(function(){ return 0; }); }),stage:[],idea:0,cur:0,tok:[],shift:false,noteSt:{},topicSel:-1,shown:{},fb:null,lastWrong:null,log:{topic:-1,ideas:[],typed:[]},miss:{}};
         it._res=null; it.classList.remove('checked','right'); it.querySelectorAll(':scope>.qfb .rd').forEach(function(r){r.classList.remove('shown')}); render(); }
       function val(j,i){ var v=st.fill[j][i]; return v==null?null:v; }
       // a sentence starts with a capital after the topic sentence or a full stop; after ; , : it starts in lowercase
@@ -1856,7 +1877,7 @@ html.night .k{color:var(--paper)}
         if(st.fb) body.appendChild(el('p','wnote '+st.fb[0],st.fb[1]));
         // 3. the keyboard: topic options, or the keys for the current blank
         if(st.phase==='topic'){ var ob=el('div','wopts');
-          D.opts.forEach(function(o,i){ var b=el('button','wopt',o.t); b.type='button'; b.addEventListener('click',function(){ pickTopic(i); }); ob.appendChild(b); }); body.appendChild(ob); }
+          OPERM.forEach(function(i){ var o=D.opts[i], b=el('button','wopt',o.t); b.type='button'; b.addEventListener('click',function(){ pickTopic(i); }); ob.appendChild(b); }); body.appendChild(ob); }
         if(st.phase==='type'){
           var B=blanksOf(st.j), full=st.cur>=B.length, x=full?null:D.sents[B[st.cur][0]].segs[B[st.cur][1]];
           var k=el('div','qkeys wkeys'+(x&&x.p?' wkp':''),x?keysHtml(x):''); body.appendChild(k);
@@ -1871,13 +1892,13 @@ html.night .k{color:var(--paper)}
           b.disabled=st.phase!=='idea'||!!st.noteSt[n.id]; b.addEventListener('click',function(){ pickIdea(n.id); }); li.appendChild(b); ul.appendChild(li); });
         nb.appendChild(ul); body.appendChild(nb);
       }
-      function pickTopic(i){ st.topicSel=i; var o=D.opts[i];
+      function pickTopic(i){ st.topicSel=i; st.log.topic=i; var o=D.opts[i]; if(!o.ok) st.miss['6.1']=1;
         if(o.ok){ st.score++; st.fb=null; } else st.fb=['wbadn',o.why];
         st.stage[0]=o.ok?1:0;
         st.phase='idea'; st.j=0; render(); autoLast(); }
       // the last idea is the only note left: it is chosen for the student and not scored
-      function autoLast(){ if(st.j===N-1&&N>1){ var id=D.sents[st.j].note; st.noteSt[id]='ok'; st.lastWrong=null; st.phase='type'; st.cur=0; st.tok=[]; st.shift=false; render(); } }
-      function pickIdea(id){ var want=D.sents[st.j].note;
+      function autoLast(){ if(st.j===N-1&&N>1){ var id=D.sents[st.j].note; st.noteSt[id]='ok'; st.log.ideas[st.j]=id; st.lastWrong=null; st.phase='type'; st.cur=0; st.tok=[]; st.shift=false; render(); } }
+      function pickIdea(id){ var want=D.sents[st.j].note; st.log.ideas[st.j]=id; if(id!==want) st.miss['6.2']=1;
         if(id===want){ st.score++; st.idea=1; st.noteSt[id]='ok'; st.fb=null; st.lastWrong=null; }
         else { st.idea=0; st.noteSt[want]='missed'; st.lastWrong=id;
           st.fb=['wbadn','Not this note now. The next idea is <b>'+D.notes.filter(function(n){return n.id===want})[0].t+'</b>.']; }
@@ -1891,7 +1912,7 @@ html.night .k{color:var(--paper)}
         if(st.tok.length){ st.tok.pop(); render(); return; }
         if(st.cur>0){ st.cur--; var b=B[st.cur]; st.fill[b[0]][b[1]]=null; render(); } }
       function clearSent(){ blanksOf(st.j).forEach(function(b){ st.fill[b[0]][b[1]]=null; }); st.cur=0; st.tok=[]; st.shift=false; render(); }
-      function checkSent(){ var B=blanksOf(st.j), ok=0, op={};
+      function checkSent(){ var B=blanksOf(st.j), ok=0, op={}; st.log.typed[st.j]=B.map(function(b){ return st.fill[b[0]][b[1]]; });
         // which blank opens each sentence (needs a capital after a full stop, lowercase after ; , :) — judged on what was typed
         [st.j-1,st.j].forEach(function(j){ if(j>=0){ op[j]=openerOf(j); } });
         var capOf={}; [st.j-1,st.j].forEach(function(j){ if(j>=0) capOf[j]=capAt(j); });
@@ -1902,13 +1923,19 @@ html.night .k{color:var(--paper)}
           if(good){ ok++; st.mark[b[0]][b[1]]=1; st.fill[b[0]][b[1]]=x.p?raw:v; }
           else { st.mark[b[0]][b[1]]=2; st.shown[b[0]+'.'+b[1]]=raw||''; st.fill[b[0]][b[1]]=x.a[0]; } });
         var pts=ok===B.length?2:ok*2>=B.length?1:0; st.score+=pts;
+        if(ok<B.length) st.miss[D.sents[st.j].closing?'6.3':(st.j===0?'6.2':'6.5')]=1;   // typing slips: support, answer and links, or the closing
         st.stage[st.j+1]=pts+(st.j<N-1?st.idea:0); st.idea=0; st.fb=null;
         st.j++; st.cur=0; st.tok=[]; st.shift=false;
         if(st.j<N){ st.phase='idea'; render(); autoLast(); return; }
         st.phase='done'; render(); finish(); }
-      function finish(){ it._res={score:st.score,max:+it.dataset.max,blank:0}; it.classList.add('checked');
+      function finish(){ it._res={score:st.score,max:+it.dataset.max,blank:0,miss:Object.keys(st.miss)}; it.classList.add('checked');
         it.querySelectorAll(':scope>.qfb .rd').forEach(function(r){r.classList.add('shown')}); done1(it); }
-      it._reset=init; it._state=function(){ return null; }; it._restore=function(){ finish(); };
+      it._reset=init; it._state=function(){ return JSON.parse(JSON.stringify(st.log)); };
+      // replay a saved attempt: the same topic sentence, ideas and typing, checked again
+      it._restore=function(x){ init(); if(!x||x.topic==null||x.topic<0){ st.phase='done'; render(); finish(); return; }
+        pickTopic(x.topic);
+        for(var j=0;j<N&&st.phase!=='done';j++){ if(st.phase==='idea') pickIdea((x.ideas||[])[j]||D.notes[0].id);
+          var B=blanksOf(st.j), T=(x.typed||[])[j]||[]; B.forEach(function(b,k){ st.fill[b[0]][b[1]]=T[k]==null?'':T[k]; }); st.cur=B.length; checkSent(); } };
       init();
     });
     items.filter(function(it){return it.classList.contains('qmulti')}).forEach(function(it){
@@ -2025,7 +2052,7 @@ html.night .k{color:var(--paper)}
       var per=+q.dataset.per||6, tasks=Array.prototype.slice.call(q.querySelectorAll('.xtask')), head=q.querySelector('.xhead');
       var shuffle=function(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; };
       var byTopic=function(x,y){ return x.dataset.topic<y.dataset.topic?-1:x.dataset.topic>y.dataset.topic?1:0; };
-      items.forEach(function(it){ var t=(it.querySelector('.qth')||{textContent:''}).textContent+'|'+it.querySelector('.qline').textContent, h=0;
+      items.forEach(function(it){ var t=(it.querySelector('.qth')||{textContent:''}).textContent+'|'+(it.querySelector('.qline')||it.querySelector('.wdata')).textContent, h=0;
         for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; it.dataset.id=(h>>>0).toString(36); });
       var show=function(list){
         items.forEach(function(it){ it._reset(); it.classList.remove('unans'); it.hidden=list.indexOf(it)<0; });
@@ -2039,6 +2066,13 @@ html.night .k{color:var(--paper)}
       var draw=function(usedIds){ var pick=[], topics={}, credit={};
         var fresh=function(list){ var u=list.filter(function(it){ return !usedIds[it.dataset.id]; }), o=list.filter(function(it){ return usedIds[it.dataset.id]; });
           return shuffle(u).concat(shuffle(o)); };
+        // Unit 6 on: data-multi multi-step items for each skill, then data-writes Write-the-paragraph items
+        var nMulti=+q.dataset.multi||0;
+        if(nMulti){ var ms=items.filter(function(it){ return it.classList.contains('qmulti'); }), tp={};
+          ms.forEach(function(it){ tp[it.dataset.topic]=1; });
+          Object.keys(tp).sort().forEach(function(t){ fresh(ms.filter(function(it){ return it.dataset.topic===t; })).slice(0,nMulti).forEach(function(it){ pick.push(it); }); });
+          var ws=fresh(items.filter(function(it){ return it.classList.contains('qwrite'); })).slice(0,+q.dataset.writes||1);
+          return pick.sort(byTopic).concat(ws); }
         var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara')&&!t.querySelector('.qpref')&&!t.querySelector('.qbrk')&&!t.querySelector('.qflow'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
         var bTask=tasks.filter(function(t){ return t.querySelector('.qbrk,.qflow'); })[0], nBrks=+q.dataset.brks||0;
         var pTask=tasks.filter(function(t){ return t.querySelector('.qpref'); })[0], nPrefs=+q.dataset.prefs||2;

@@ -617,6 +617,24 @@ ul.units ol li{display:flex;gap:10px;padding:1px 0}
 ul.units ol li span:first-child{font-family:var(--sans);color:var(--accent);font-weight:600;width:2.3em;flex:none}
 ul.units ol li span:last-child{margin-left:auto;color:var(--muted);font-family:var(--sans);font-size:13.5px;flex:none;padding-left:8px}
 .soon{font-family:var(--sans);font-size:13px;color:var(--muted)}
+/* unit front page and topic pages: the list of the unit's pages; the whole unit sits in .unitall, shown only in print */
+.unitall{display:none}
+.umap{margin:26px 0 8px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}
+.umap .umh{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--accent);padding:10px 16px;border-bottom:1px solid var(--rule)}
+.umap .umh a{color:inherit}
+.umap ol{list-style:none;margin:0;padding:0}
+.umap li+li{border-top:1px solid var(--rule)}
+.umap li a{display:flex;gap:12px;align-items:baseline;padding:10px 16px;color:var(--ink);text-decoration:none}
+.umap li a:hover{background:rgba(127,127,127,.08)}
+.umap li.on a{background:rgba(127,127,127,.1)}
+.umap li.on .tt{font-weight:600}
+.umap .no{font-family:var(--sans);font-weight:600;color:var(--accent);width:2.6em;flex:none;font-size:14px}
+.umap .tt{flex:1;font-size:15.5px;line-height:1.45}
+.umap .th{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.umap .mn{font-family:var(--sans);font-size:13px;color:var(--muted);flex:none}
+.umap .umnote{font-family:var(--sans);font-size:13px;color:var(--muted);margin:0;padding:9px 16px;border-top:1px solid var(--rule)}
+.stephd .lab a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+@media print{.unitall{display:block}.umap{display:none!important}}
 @media print{.topnav,.pnav,#tmenu{display:none!important} ol.exl.two{columns:auto} .practice{break-inside:auto} .practice .tag,.practice .do{break-after:avoid}}
 
 /* ===== color themes, shared by the contents page and every unit page =====
@@ -698,7 +716,7 @@ html.night .k{color:var(--paper)}
 
 <!-- ============ 3.1 ============ -->
 
-<div class="stephd" id="t3.1"><div class="rail"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="lab">Topic 3.1 · 30 min</div><h2>The core sentence</h2><div class="en" lang="th">ประโยคแกน</div></div>
+<nav class="umap noprint"><div class="umh">In this unit</div><ol><li><a href="unit3-1.html"><span class="no">3.1</span><span class="tt">The core sentence<span class="th" lang="th">ประโยคแกน</span></span><span class="mn">30 min</span></a></li><li><a href="unit3-2.html"><span class="no">3.2</span><span class="tt">Subject–verb agreement<span class="th" lang="th">ความสอดคล้องของประธานและกริยา</span></span><span class="mn">30 min</span></a></li><li><a href="unit3-3.html"><span class="no">3.3</span><span class="tt">Choosing the tense<span class="th" lang="th">การเลือกกาล</span></span><span class="mn">40 min</span></a></li><li><a href="unit3-4.html"><span class="no">3.4</span><span class="tt">Active and passive<span class="th" lang="th">กรรตุวาจกและกรรมวาจก</span></span><span class="mn">45 min</span></a></li><li><a href="unit3-5.html"><span class="no">3.5</span><span class="tt">Relative and noun clauses<span class="th" lang="th">อนุประโยคขยายนามและอนุประโยคนาม</span></span><span class="mn">50 min</span></a></li><li><a href="unit3-6.html"><span class="no">3.6</span><span class="tt">Breaking long sentences<span class="th" lang="th">การแยกประโยคยาว</span></span><span class="mn">40 min</span></a></li><li><a href="unit3-wrap.html"><span class="no">W3</span><span class="tt">Wrap-up<span class="th" lang="th">สรุปท้ายหน่วย</span></span></a></li><li><a href="unit3-exam.html"><span class="no">M3</span><span class="tt">Milestone 3<span class="th" lang="th">หมุดหมายที่ 3 · แบบทดสอบท้ายหน่วย</span></span></a></li><li><a href="appendix3.html"><span class="no">A3</span><span class="tt">Appendix 3<span class="th" lang="th">ภาคผนวก 3</span></span></a></li></ol><p class="umnote">Print from this page to print the whole unit. Print from a topic page to print only that topic.</p></nav><div class="unitall"><div class="stephd" id="t3.1"><div class="rail"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="lab">Topic 3.1 · 30 min</div><h2>The core sentence</h2><div class="en" lang="th">ประโยคแกน</div></div>
 
 <p class="skill"><b>Skill</b> Write sentences that have a subject and a full verb, using <i>It</i> or <i>There</i> when Thai has no subject.</p>
 
@@ -1182,7 +1200,7 @@ html.night .k{color:var(--paper)}
 <li><b>Use the passive when the doer is unknown or does not matter.</b><br><i>The museum was built in 1902.</i> (Who built it is not the point.)</li>
 <li><b>The passive is common in methods, where the action matters most.</b><br><i>The samples were stored at 4 °C.</i></li>
 <li><b>Use the active when the doer matters.</b><br><i>Farmers in Nan Province grow most of the rice.</i></li>
-<li><b>Preferred alternative: when you did the action, use <i>I</i> or <i>we</i>.</b><br><i>It was found that…</i> is correct, but APA Style prefers <i>We found that…</i> (<i>I</i> for one author, <i>we</i> for two or more).<br>In this book, ≈ marks a correct form that has a preferred alternative (<a class="xref" href="unit2.html#rule-2.1-3">Rule 2.1-3</a>).<button class="fnref" aria-controls="sn7" aria-expanded="false">7</button><span class="sn" id="sn7"><span class="n">7</span>APA Style, "Active and passive voice" and "First-person pronouns" (American Psychological Association, n.d.): use the active voice in most cases; use <i>I</i> or <i>we</i> for your own actions; the passive is fine when the focus is on what was done. Some fields still prefer the passive in methods, so the passive is never marked wrong in this book.</span></li>
+<li><b>Preferred alternative: when you did the action, use <i>I</i> or <i>we</i>.</b><br><i>It was found that…</i> is correct, but APA Style prefers <i>We found that…</i> (<i>I</i> for one author, <i>we</i> for two or more).<br>In this book, ≈ marks a correct form that has a preferred alternative (<a class="xref" href="unit2-1.html#rule-2.1-3">Rule 2.1-3</a>).<button class="fnref" aria-controls="sn7" aria-expanded="false">7</button><span class="sn" id="sn7"><span class="n">7</span>APA Style, "Active and passive voice" and "First-person pronouns" (American Psychological Association, n.d.): use the active voice in most cases; use <i>I</i> or <i>we</i> for your own actions; the passive is fine when the focus is on what was done. Some fields still prefer the passive in methods, so the passive is never marked wrong in this book.</span></li>
 </ol>
 </div>
 
@@ -1445,7 +1463,7 @@ html.night .k{color:var(--paper)}
 
 <ul>
 <li><b>long</b>, so the reader loses the main idea;</li>
-<li><b>full of errors</b> from <a class="xref" href="#t3.1">Topics 3.1</a> to 3.5: missing subjects, wrong agreement, comma splices.</li>
+<li><b>full of errors</b> from <a class="xref" href="unit3-1.html#t3.1">Topics 3.1</a> to 3.5: missing subjects, wrong agreement, comma splices.</li>
 </ul>
 
 <div class="thaic">
@@ -1483,7 +1501,7 @@ html.night .k{color:var(--paper)}
 
 <div class="practice" id="pr-3.6-A"><div class="tag">Practice 3.6-A Say it in English</div>
 <p class="do"><span class="sonly">Think of your answer, say it or write it, then tap the gray slot to compare. Other good answers are possible.</span><span class="ponly">Think of your answer and write it. The answers are in the version printed with answers.</span></p>
-<p class="do">Say the Thai in English with the patterns of <a class="xref" href="#rule-3.6-1">Rule 3.6-1</a>.</p>
+<p class="do">Say the Thai in English with the patterns of <a class="xref" href="unit3-6.html#rule-3.6-1">Rule 3.6-1</a>.</p>
 <ol class="exl">
 <li><span lang="th">ฝนตกหนักทำให้ราคาผักสูงขึ้น</span> <span class="ans"><span class="al">Answer</span><span class="rd">Heavy rain <u>causes vegetable prices to rise</u>. (or <u>makes vegetable prices rise</u>.)</span></span></li>
 <li><span lang="th">ค่าแรงที่สูงขึ้นส่งผลให้ราคาอาหารสูงขึ้น</span> <span class="ans"><span class="al">Answer</span><span class="rd">Higher wages <u>resulted in</u> higher food prices.</span></span></li>
@@ -1509,7 +1527,7 @@ html.night .k{color:var(--paper)}
 <li><b>Mark every verb.</b> Each verb is usually one idea.</li>
 <li><b>List the ideas, and find the main one.</b></li>
 <li><b>Write one short sentence per idea, in order:</b> what → how → result.</li>
-<li><b>Join some back together</b> with <i>who / which</i> (<a class="xref" href="#t3.5">Topic 3.5</a>) or <i>, and / , but / , so</i> (<a class="xref" href="#t3.1">Topic 3.1</a>).</li>
+<li><b>Join some back together</b> with <i>who / which</i> (<a class="xref" href="unit3-5.html#t3.5">Topic 3.5</a>) or <i>, and / , but / , so</i> (<a class="xref" href="unit3-1.html#t3.1">Topic 3.1</a>).</li>
 </ol>
 </div>
 
@@ -1554,11 +1572,11 @@ The main idea is (c).</li>
 
 <h3 class="subpart">Part 3 · Find the idea words</h3>
 
-<p>Step 1 of <a class="xref" href="#rule-3.6-2">Rule 3.6-2</a> says: mark every verb. In Thai-English, some verbs only hold the sentence together, and some actions hide in nouns. Before you break a sentence, sort its words.</p>
+<p>Step 1 of <a class="xref" href="unit3-6.html#rule-3.6-2">Rule 3.6-2</a> says: mark every verb. In Thai-English, some verbs only hold the sentence together, and some actions hide in nouns. Before you break a sentence, sort its words.</p>
 
 <div class="box rule" id="rule-3.6-3"><div class="bt">Rule 3.6-3 Idea words and glue words</div>
 <ol>
-<li><b>An idea word carries the action or the state of one idea.</b><br>It is a full verb (<i>bought</i>, <i>work</i>, or <i>were</i> in <i>most farmers were in debt</i>), or a verb hidden in a noun (<a class="xref" href="unit1.html#t1.6">Topic 1.6</a>): <i>the collection of</i> → <i>collect</i>.</li>
+<li><b>An idea word carries the action or the state of one idea.</b><br>It is a full verb (<i>bought</i>, <i>work</i>, or <i>were</i> in <i>most farmers were in debt</i>), or a verb hidden in a noun (<a class="xref" href="unit1-6.html#t1.6">Topic 1.6</a>): <i>the collection of</i> → <i>collect</i>.</li>
 <li><b>A glue word does not carry an idea.</b> It only links or frames one:
 <ul>
 <li><i>make</i> + someone/something + V, or <i>cause</i> + someone/something + <i>to</i> V (<span lang="th">ทำให้</span>): the idea is the V. <i>made drivers <u>pay</u> more</i>, <i>caused sales to <u>drop</u></i></li>
@@ -1595,12 +1613,12 @@ The main idea is (c).</li>
 <ul>
 <li><i>, which / , who</i> with a comma: extra information. <i>…, which raised their costs</i> → <i>This raised their costs.</i></li>
 <li><i>and</i> + a new subject: <i>…, and most children walk to school</i> → <i>Most children walk to school.</i></li>
-<li>Glue words (<a class="xref" href="#rule-3.6-3">Rule 3.6-3</a>): they disappear.</li>
+<li>Glue words (<a class="xref" href="unit3-6.html#rule-3.6-3">Rule 3.6-3</a>): they disappear.</li>
 </ul></li>
 <li><b>Keep: the clause stays in its sentence.</b> Its verb is not an idea word.
 <ul>
 <li><i>because, although, when, if</i> + a clause: the reason, contrast, time or condition of the idea. <i>Prices rose <u>because rainfall was low</u>.</i></li>
-<li><i>who / that</i> with no comma, telling which one (<a class="xref" href="#t3.5">Topic 3.5</a>): <i>students <u>who live on campus</u></i>.</li>
+<li><i>who / that</i> with no comma, telling which one (<a class="xref" href="unit3-5.html#t3.5">Topic 3.5</a>): <i>students <u>who live on campus</u></i>.</li>
 </ul></li>
 <li><b>Keep the rest of the sentence too:</b> numbers and the citation in parentheses stay with their idea.</li>
 </ol>
@@ -1650,15 +1668,17 @@ The main idea is (c).</li>
 </div>
 </div>
 
+
+
 <h3>Back to the opening example</h3>
 
 <p>The unit began with <i>In this study found that most of the farmers in Nan Province which have low income has debt, it make their life difficult.</i> Four topics fix it:</p>
 
 <ol>
-<li><b><a class="xref" href="#t3.1">Topic 3.1</a></b> gives it a subject (<i>This study found</i>) and removes the comma splice.</li>
-<li><b><a class="xref" href="#t3.2">Topic 3.2</a></b> makes <i>has</i> agree with <i>farmers</i>.</li>
-<li><b><a class="xref" href="#t3.5">Topic 3.5</a></b> would change <i>which</i> to <i>who</i>; here the clause becomes the adjective <i>low-income</i>.</li>
-<li><b><a class="xref" href="#t3.6">Topic 3.6</a></b> breaks it into two sentences.</li>
+<li><b><a class="xref" href="unit3-1.html#t3.1">Topic 3.1</a></b> gives it a subject (<i>This study found</i>) and removes the comma splice.</li>
+<li><b><a class="xref" href="unit3-2.html#t3.2">Topic 3.2</a></b> makes <i>has</i> agree with <i>farmers</i>.</li>
+<li><b><a class="xref" href="unit3-5.html#t3.5">Topic 3.5</a></b> would change <i>which</i> to <i>who</i>; here the clause becomes the adjective <i>low-income</i>.</li>
+<li><b><a class="xref" href="unit3-6.html#t3.6">Topic 3.6</a></b> breaks it into two sentences.</li>
 </ol>
 
 <p>→ <span class="rd"><i>This study found that most low-income farmers in Nan Province were in debt. Their debt made their lives difficult.</i></span></p>
@@ -1695,9 +1715,8 @@ The main idea is (c).</li>
 <div class="btnrow"><a class="btnlink" href="unit3-exam.html">Go to Milestone 3 →</a></div>
 </div>
 
-<section class="glossary"><h3>Key terms in this unit · English–Thai</h3><ul class="glist"><li><b>clause</b> <span class="e" lang="th">อนุประโยค</span></li><li><b>comma splice</b> <span class="e" lang="th">การเชื่อมประโยคด้วยจุลภาคอย่างเดียว</span></li><li><b>agreement</b> <span class="e" lang="th">ความสอดคล้อง</span></li><li><b>bare form (V)</b> <span class="e" lang="th">กริยารูปเดิม ไม่ผัน</span></li><li><b>past participle (V3)</b> <span class="e" lang="th">กริยาช่องที่ 3</span></li><li><b>present perfect</b> <span class="e" lang="th">ปัจจุบันสมบูรณ์ (have/has + V3)</span></li><li><b>active voice</b> <span class="e" lang="th">กรรตุวาจก</span></li><li><b>passive voice</b> <span class="e" lang="th">กรรมวาจก</span></li><li><b>relative clause</b> <span class="e" lang="th">อนุประโยคขยายนาม</span></li><li><b>noun clause</b> <span class="e" lang="th">อนุประโยคนาม</span></li></ul></section>
-
-<nav class="pnav"><a href="appendix2.html">← Appendix 2</a><a href="unit3-exam.html">Milestone 3 →</a></nav>
+<section class="glossary"><h3>Key terms in this unit · English–Thai</h3><ul class="glist"><li><b>clause</b> <span class="e" lang="th">อนุประโยค</span></li><li><b>comma splice</b> <span class="e" lang="th">การเชื่อมประโยคด้วยจุลภาคอย่างเดียว</span></li><li><b>agreement</b> <span class="e" lang="th">ความสอดคล้อง</span></li><li><b>bare form (V)</b> <span class="e" lang="th">กริยารูปเดิม ไม่ผัน</span></li><li><b>past participle (V3)</b> <span class="e" lang="th">กริยาช่องที่ 3</span></li><li><b>present perfect</b> <span class="e" lang="th">ปัจจุบันสมบูรณ์ (have/has + V3)</span></li><li><b>active voice</b> <span class="e" lang="th">กรรตุวาจก</span></li><li><b>passive voice</b> <span class="e" lang="th">กรรมวาจก</span></li><li><b>relative clause</b> <span class="e" lang="th">อนุประโยคขยายนาม</span></li><li><b>noun clause</b> <span class="e" lang="th">อนุประโยคนาม</span></li></ul></section></div>
+<nav class="pnav"><a href="appendix2.html">← Appendix 2</a><a href="unit3-1.html">Topic 3.1 →</a></nav>
 </div></div>
 
 <div class="bar" role="toolbar">
@@ -1996,7 +2015,7 @@ The main idea is (c).</li>
       if(done<its.length){ out.innerHTML='<b>'+score+'</b> '+(score===1?'point':'points')+' so far · '+done+' of '+its.length+' items done'; return; }
       var pct=score/max, topics=Object.keys(review).sort();
       out.innerHTML='<b>'+score+' / '+max+'</b> ('+Math.round(pct*100)+'%) · Grade <b class="grade">'+bandOf(pct)[0]+'</b> '+bandOf(pct)[1]+(blank?' ('+blank+' blanks left empty.)':'')+
-        (topics.length?'<br>Review in the unit:<br>'+topics.map(function(t){return '<a class="xref" href="'+tpage+'#t'+t+'">Topic '+t+'</a>'}).join(''):'');
+        (topics.length?'<br>Review in the unit:<br>'+topics.map(function(t){var p=t.split('.');return '<a class="xref" href="unit'+p[0]+'-'+p[1]+'.html#t'+t+'">Topic '+t+'</a>'}).join(''):'');
       if(mode==='exam'){ if(!q._review){ var hd=q.querySelector('.xhead');
           if(hd) hd.innerHTML='<b>Round '+q._round+' · attempt '+q._k+' of '+MAXA+'</b>'+(q._who?' · '+esc(q._who.name):'')+' · finished with grade <b class="grade">'+bandOf(pct)[0]+'</b>.';
           var xc=q.querySelector('.xcert'); if(xc) xc.hidden=false; } }
@@ -2180,6 +2199,8 @@ The main idea is (c).</li>
       // Write the paragraph (Type D). Layout: task, editor (topic sentence first), current step, keyboard, notes, solution.
       var D=JSON.parse(it.querySelector('.wdata').textContent), body=it.querySelector('.wbody'), N=D.sents.length, L='ABCDEFGH';
       var RIGHT=D.opts.filter(function(o){return o.ok})[0], st;
+      // the four topic sentences show in a new order on each page load (saved answers keep the original index)
+      var OPERM=D.opts.map(function(o,i){ return i; }); for(var oi=OPERM.length-1;oi>0;oi--){ var oj=Math.floor(Math.random()*(oi+1)), ot=OPERM[oi]; OPERM[oi]=OPERM[oj]; OPERM[oj]=ot; }
       var CARET='<span class="wcaret" aria-hidden="true"></span>';
       function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
       function lc(x){ return String(x).toLowerCase().replace(/\s+/g,' ').trim(); }
@@ -2189,7 +2210,7 @@ The main idea is (c).</li>
         if(j>0) b.push([j-1,D.sents[j-1].segs.length-1]);
         sg.forEach(function(x,i){ if(x.a&&(i<sg.length-1||j===N-1)) b.push([j,i]); }); return b; }
       function init(){ st={phase:'topic',j:0,score:0,fill:D.sents.map(function(x){ return x.segs.map(function(){ return null; }); }),
-          mark:D.sents.map(function(x){ return x.segs.map(function(){ return 0; }); }),stage:[],idea:0,cur:0,tok:[],shift:false,noteSt:{},topicSel:-1,shown:{},fb:null,lastWrong:null};
+          mark:D.sents.map(function(x){ return x.segs.map(function(){ return 0; }); }),stage:[],idea:0,cur:0,tok:[],shift:false,noteSt:{},topicSel:-1,shown:{},fb:null,lastWrong:null,log:{topic:-1,ideas:[],typed:[]},miss:{}};
         it._res=null; it.classList.remove('checked','right'); it.querySelectorAll(':scope>.qfb .rd').forEach(function(r){r.classList.remove('shown')}); render(); }
       function val(j,i){ var v=st.fill[j][i]; return v==null?null:v; }
       // a sentence starts with a capital after the topic sentence or a full stop; after ; , : it starts in lowercase
@@ -2248,7 +2269,7 @@ The main idea is (c).</li>
         if(st.fb) body.appendChild(el('p','wnote '+st.fb[0],st.fb[1]));
         // 3. the keyboard: topic options, or the keys for the current blank
         if(st.phase==='topic'){ var ob=el('div','wopts');
-          D.opts.forEach(function(o,i){ var b=el('button','wopt',o.t); b.type='button'; b.addEventListener('click',function(){ pickTopic(i); }); ob.appendChild(b); }); body.appendChild(ob); }
+          OPERM.forEach(function(i){ var o=D.opts[i], b=el('button','wopt',o.t); b.type='button'; b.addEventListener('click',function(){ pickTopic(i); }); ob.appendChild(b); }); body.appendChild(ob); }
         if(st.phase==='type'){
           var B=blanksOf(st.j), full=st.cur>=B.length, x=full?null:D.sents[B[st.cur][0]].segs[B[st.cur][1]];
           var k=el('div','qkeys wkeys'+(x&&x.p?' wkp':''),x?keysHtml(x):''); body.appendChild(k);
@@ -2263,13 +2284,13 @@ The main idea is (c).</li>
           b.disabled=st.phase!=='idea'||!!st.noteSt[n.id]; b.addEventListener('click',function(){ pickIdea(n.id); }); li.appendChild(b); ul.appendChild(li); });
         nb.appendChild(ul); body.appendChild(nb);
       }
-      function pickTopic(i){ st.topicSel=i; var o=D.opts[i];
+      function pickTopic(i){ st.topicSel=i; st.log.topic=i; var o=D.opts[i]; if(!o.ok) st.miss['6.1']=1;
         if(o.ok){ st.score++; st.fb=null; } else st.fb=['wbadn',o.why];
         st.stage[0]=o.ok?1:0;
         st.phase='idea'; st.j=0; render(); autoLast(); }
       // the last idea is the only note left: it is chosen for the student and not scored
-      function autoLast(){ if(st.j===N-1&&N>1){ var id=D.sents[st.j].note; st.noteSt[id]='ok'; st.lastWrong=null; st.phase='type'; st.cur=0; st.tok=[]; st.shift=false; render(); } }
-      function pickIdea(id){ var want=D.sents[st.j].note;
+      function autoLast(){ if(st.j===N-1&&N>1){ var id=D.sents[st.j].note; st.noteSt[id]='ok'; st.log.ideas[st.j]=id; st.lastWrong=null; st.phase='type'; st.cur=0; st.tok=[]; st.shift=false; render(); } }
+      function pickIdea(id){ var want=D.sents[st.j].note; st.log.ideas[st.j]=id; if(id!==want) st.miss['6.2']=1;
         if(id===want){ st.score++; st.idea=1; st.noteSt[id]='ok'; st.fb=null; st.lastWrong=null; }
         else { st.idea=0; st.noteSt[want]='missed'; st.lastWrong=id;
           st.fb=['wbadn','Not this note now. The next idea is <b>'+D.notes.filter(function(n){return n.id===want})[0].t+'</b>.']; }
@@ -2283,7 +2304,7 @@ The main idea is (c).</li>
         if(st.tok.length){ st.tok.pop(); render(); return; }
         if(st.cur>0){ st.cur--; var b=B[st.cur]; st.fill[b[0]][b[1]]=null; render(); } }
       function clearSent(){ blanksOf(st.j).forEach(function(b){ st.fill[b[0]][b[1]]=null; }); st.cur=0; st.tok=[]; st.shift=false; render(); }
-      function checkSent(){ var B=blanksOf(st.j), ok=0, op={};
+      function checkSent(){ var B=blanksOf(st.j), ok=0, op={}; st.log.typed[st.j]=B.map(function(b){ return st.fill[b[0]][b[1]]; });
         // which blank opens each sentence (needs a capital after a full stop, lowercase after ; , :) — judged on what was typed
         [st.j-1,st.j].forEach(function(j){ if(j>=0){ op[j]=openerOf(j); } });
         var capOf={}; [st.j-1,st.j].forEach(function(j){ if(j>=0) capOf[j]=capAt(j); });
@@ -2294,13 +2315,19 @@ The main idea is (c).</li>
           if(good){ ok++; st.mark[b[0]][b[1]]=1; st.fill[b[0]][b[1]]=x.p?raw:v; }
           else { st.mark[b[0]][b[1]]=2; st.shown[b[0]+'.'+b[1]]=raw||''; st.fill[b[0]][b[1]]=x.a[0]; } });
         var pts=ok===B.length?2:ok*2>=B.length?1:0; st.score+=pts;
+        if(ok<B.length) st.miss[D.sents[st.j].closing?'6.3':(st.j===0?'6.2':'6.5')]=1;   // typing slips: support, answer and links, or the closing
         st.stage[st.j+1]=pts+(st.j<N-1?st.idea:0); st.idea=0; st.fb=null;
         st.j++; st.cur=0; st.tok=[]; st.shift=false;
         if(st.j<N){ st.phase='idea'; render(); autoLast(); return; }
         st.phase='done'; render(); finish(); }
-      function finish(){ it._res={score:st.score,max:+it.dataset.max,blank:0}; it.classList.add('checked');
+      function finish(){ it._res={score:st.score,max:+it.dataset.max,blank:0,miss:Object.keys(st.miss)}; it.classList.add('checked');
         it.querySelectorAll(':scope>.qfb .rd').forEach(function(r){r.classList.add('shown')}); done1(it); }
-      it._reset=init; it._state=function(){ return null; }; it._restore=function(){ finish(); };
+      it._reset=init; it._state=function(){ return JSON.parse(JSON.stringify(st.log)); };
+      // replay a saved attempt: the same topic sentence, ideas and typing, checked again
+      it._restore=function(x){ init(); if(!x||x.topic==null||x.topic<0){ st.phase='done'; render(); finish(); return; }
+        pickTopic(x.topic);
+        for(var j=0;j<N&&st.phase!=='done';j++){ if(st.phase==='idea') pickIdea((x.ideas||[])[j]||D.notes[0].id);
+          var B=blanksOf(st.j), T=(x.typed||[])[j]||[]; B.forEach(function(b,k){ st.fill[b[0]][b[1]]=T[k]==null?'':T[k]; }); st.cur=B.length; checkSent(); } };
       init();
     });
     items.filter(function(it){return it.classList.contains('qmulti')}).forEach(function(it){
@@ -2417,7 +2444,7 @@ The main idea is (c).</li>
       var per=+q.dataset.per||6, tasks=Array.prototype.slice.call(q.querySelectorAll('.xtask')), head=q.querySelector('.xhead');
       var shuffle=function(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i]; a[i]=a[j]; a[j]=t; } return a; };
       var byTopic=function(x,y){ return x.dataset.topic<y.dataset.topic?-1:x.dataset.topic>y.dataset.topic?1:0; };
-      items.forEach(function(it){ var t=(it.querySelector('.qth')||{textContent:''}).textContent+'|'+it.querySelector('.qline').textContent, h=0;
+      items.forEach(function(it){ var t=(it.querySelector('.qth')||{textContent:''}).textContent+'|'+(it.querySelector('.qline')||it.querySelector('.wdata')).textContent, h=0;
         for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; it.dataset.id=(h>>>0).toString(36); });
       var show=function(list){
         items.forEach(function(it){ it._reset(); it.classList.remove('unans'); it.hidden=list.indexOf(it)<0; });
@@ -2431,6 +2458,13 @@ The main idea is (c).</li>
       var draw=function(usedIds){ var pick=[], topics={}, credit={};
         var fresh=function(list){ var u=list.filter(function(it){ return !usedIds[it.dataset.id]; }), o=list.filter(function(it){ return usedIds[it.dataset.id]; });
           return shuffle(u).concat(shuffle(o)); };
+        // Unit 6 on: data-multi multi-step items for each skill, then data-writes Write-the-paragraph items
+        var nMulti=+q.dataset.multi||0;
+        if(nMulti){ var ms=items.filter(function(it){ return it.classList.contains('qmulti'); }), tp={};
+          ms.forEach(function(it){ tp[it.dataset.topic]=1; });
+          Object.keys(tp).sort().forEach(function(t){ fresh(ms.filter(function(it){ return it.dataset.topic===t; })).slice(0,nMulti).forEach(function(it){ pick.push(it); }); });
+          var ws=fresh(items.filter(function(it){ return it.classList.contains('qwrite'); })).slice(0,+q.dataset.writes||1);
+          return pick.sort(byTopic).concat(ws); }
         var abTasks=tasks.filter(function(t){ return !t.querySelector('.qpara')&&!t.querySelector('.qpref')&&!t.querySelector('.qbrk')&&!t.querySelector('.qflow'); }), cTask=tasks.filter(function(t){ return t.querySelector('.qpara'); })[0];
         var bTask=tasks.filter(function(t){ return t.querySelector('.qbrk,.qflow'); })[0], nBrks=+q.dataset.brks||0;
         var pTask=tasks.filter(function(t){ return t.querySelector('.qpref'); })[0], nPrefs=+q.dataset.prefs||2;
